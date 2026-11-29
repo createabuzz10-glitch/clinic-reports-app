@@ -1006,18 +1006,24 @@
       document.getElementById('mrScopePill').textContent = sc === 'all' ? 'All-Time' : 'Filtered';
       renderMRList();
     }
-    function getFilteredBills() {
+        function getFilteredBills() {
       const q = (document.getElementById('billSearch').value || '').trim().toLowerCase();
       const f = document.getElementById('billFrom').value, t = document.getElementById('billTo').value;
-      return allBillsCache.filter(b => {
+      const list = allBillsCache.filter(b => {
         if (billStatusFilter === 'paid' && !b.isPaid) return false;
         if (billStatusFilter === 'unpaid' && b.isPaid) return false;
         const textOk = !q || (b.mrName || '').toLowerCase().includes(q) || String(b.billNo || '').toLowerCase().includes(q) || (b.medicineName || '').toLowerCase().includes(q) || (b.txnNo || '').toLowerCase().includes(q);
-        const fromOk = !f || (b.date && b.date >= f);
-        const toOk = !t || (b.date && b.date <= t);
+        const cmpDate = (billStatusFilter === 'paid') ? (b.paymentDate || b.date) : b.date;
+        const fromOk = !f || (cmpDate && cmpDate >= f);
+        const toOk = !t || (cmpDate && cmpDate <= t);
         return textOk && fromOk && toOk;
       });
+      if (billStatusFilter === 'paid') {
+        list.sort((a, b) => (b.paymentDate || b.date || '').localeCompare(a.paymentDate || a.date || ''));
+      }
+      return list;
     }
+
     function renderDuesMonthly() {
       const ym = document.getElementById('duesMonth').value;
       const stockIn = allBillsCache.filter(b => b.date && b.date.startsWith(ym)).reduce((s, b) => s + (b.amount || 0), 0);
