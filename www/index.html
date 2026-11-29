@@ -579,3 +579,543 @@
       markUpdated();
       return j.data;
     }
+    function toggleOtherProc() {
+      document.getElementById('pProcOtherWrap').classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other');
+    }
+    function addMedRow(m) {
+      const box = document.getElementById('medRows');
+      const div = document.createElement('div');
+      div.className = 'med-card';
+      div.innerHTML = `<div class="med-grid">
+        <input type="text" class="m-name" list="stockMedList" placeholder="दवा का नाम" value="${esc(m ? m.name : '')}" />
+        <input type="text" class="m-days" placeholder="Days" value="${esc(m ? m.days : '5 Days')}" />
+        <select class="m-freq">
+          <option value="1-0-1">1-0-1 (सुबह-शाम)</option><option value="1-1-1">1-1-1 (तीन बार)</option>
+          <option value="0-0-1">0-0-1 (रात में)</option><option value="1-0-0">1-0-0 (सुबह)</option><option value="SOS">SOS</option>
+        </select>
+        <select class="m-time">
+          <option value="After Food">After Food</option><option value="Before Breakfast">Before Breakfast</option>
+          <option value="Before Food">Before Food</option><option value="Empty Stomach">Empty Stomach</option>
+          <option value="At Bedtime">At Bedtime</option><option value="After Steam">After Steam</option>
+          <option value="Before Steam">Before Steam</option><option value="Any Time / Nil">Any Time / Nil</option>
+        </select>
+        <button type="button" class="btn sm sec" onclick="this.closest('.med-card').remove()">✕</button>
+      </div>`;
+      box.appendChild(div);
+      if (m && m.frequency) div.querySelector('.m-freq').value = m.frequency;
+      if (m && m.timing) div.querySelector('.m-time').value = m.timing;
+    }
+
+    async function lookupRepeatPatient() {
+      if (editingRowIndex) return;
+      const mob = document.getElementById('pMobile').value.replace(/\D/g, '');
+      const hint = document.getElementById('repeatHint');
+      if (mob.length < 10) { hint.textContent = ''; return; }
+      try {
+        const res = await apiGet({ action: 'findPatient', mobile: mob });
+        if (res && res.found) {
+          if (!document.getElementById('pName').value.trim()) document.getElementById('pName').value = res.patientName || '';
+          if (!document.getElementById('pAge').value.trim()) document.getElementById('pAge').value = res.age || '';
+          if (res.gender) document.getElementById('pGender').value = res.gender;
+          hint.textContent = `✓ Repeat Patient (Last visit: ${res.lastVisitDate || '-'})`;
+        } else { hint.textContent = ''; }
+      } catch (e) { hint.textContent = ''; }
+    }
+
+    function drawChart(items) {
+      recentChartItems = items || [];
+      const c = document.getElementById('salesCanvas'), dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, c.getBoundingClientRect().width || 500), h = 165;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+      const cs = getComputedStyle(document.documentElement);
+      const colAccent = cs.getPropertyValue('--accent').trim() || '#22d3ee';
+      const colGreen = cs.getPropertyValue('--emerald').trim() || '#34d399';
+      const colMuted = cs.getPropertyValue('--muted').trim() || '#94a3b8';
+      const list = recentChartItems.slice(0, 7).reverse(); chartBars = [];
+      if (!list.length) { ctx.fillStyle = colMuted; ctx.fillText('No chart data', 16, 82); return; }
+      const maxV = Math.max(...list.map(x => Math.max(x.expectedNetSales || 0, x.cashCollected || 0)), 100);
+      const slotW = (w - 24) / list.length;
+      list.forEach((d, i) => {
+        const cx = 12 + i * slotW + slotW / 2, bw = Math.min(18, Math.max(7, slotW * 0.28));
+        const nh = ((d.expectedNetSales || 0) / maxV) * 115, ch = ((d.cashCollected || 0) / maxV) * 115;
+        ctx.fillStyle = colAccent; ctx.fillRect(cx - bw - 2, 134 - nh, bw, nh);
+        ctx.fillStyle = colGreen; ctx.fillRect(cx + 2, 134 - ch, bw, ch);
+        ctx.fillStyle = colMuted; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText((d.date || '').slice(5), cx, 154);
+        chartBars.push({ x: cx - slotW / 2, w: slotW, item: d });
+      });
+    }
+    function handleChartClick(ev) {
+      const x = ev.clientX - ev.target.getBoundingClientRect().left;
+      const hit = chartBars.find(b => x >= b.x && x <= b.x + b.w);
+      if (hit) document.getElementById('chartHint').textContent = `${hit.item.date}: Sale ${inr(hit.item.expectedNetSales)} | Cash ${inr(hit.item.cashCollected)}`;
+    }
+
+    function renderTopMeds(list, targetId) {
+      const el = document.getElementById(targetId);
+      const sorted = [...(list || [])].sort((a, b) => (Number(b.netSale10 || 0) - Number(a.netSale10 || 0))).slice(0, 5);
+      if (!sorted.length) { el.innerHTML = '<span style="color:var(--muted);font-size:12px;">कोई टॉप मेडिसिन डेटा उपलब्ध नहीं है।</span>'; return; }
+      const maxVal = Math.max(...sorted.map(x => Number(x.netSale10 || 0)), 1);
+      el.innerHTML = sorted.map((m, idx) => {
+        const val = Number(m.netSale10 || 0), pct = Math.max(6, Math.round((val / maxVal) * 100));
+        const qtyStr = `${m.strips ? m.strips + ' Strip ' : ''}${m.tablets ? m.tablets + ' Tab' : ''}`.trim();
+        return `<div class="item" style="padding:6px 0;"><div class="row" style="justify-content:space-between;"><span><strong>#${idx + 1} ${esc(m.name)}</strong> <span style="font-size:11px;color:var(--muted);">(${esc(qtyStr || '-')})</span></span><strong style="color:var(--emerald);">${inr(val)}</strong></div><div class="top-bar-wrap"><div class="top-bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+    }
+    function renderSoldMeds() {
+      const q = (document.getElementById('soldFilter').value || '').trim().toLowerCase();
+      const list = soldMedsCache.filter(m => !q || m.name.toLowerCase().includes(q));
+      document.getElementById('soldMedsBody').innerHTML = list.length
+        ? list.map(m => `<tr><td><strong>${esc(m.name)}</strong></td><td>${m.strips ? m.strips + ' Strip ' : ''}${m.tablets ? m.tablets + ' Tab' : ''}</td><td>${inr(m.grossMrp)}</td><td style="color:var(--emerald);font-weight:700;">${inr(m.netSale10)}</td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:var(--muted);">इस तारीख की कोई दवाई बिक्री नहीं मिली।</td></tr>';
+    }
+    function renderDoctorTable(docs, tbodyId) {
+      const d = docs || {};
+      document.getElementById(tbodyId).innerHTML = ['Dr. Gaurav Mahajan', 'Dr. Jasjyot Kaur'].map(k => {
+        const x = d[k] || { patients:0, consultCash:0, consultOnline:0, procCash:0, procOnline:0, medCash:0, medOnline:0, total:0 };
+        return `<tr><td><strong>${esc(k)}</strong></td><td>${x.patients}</td><td>${inr((x.consultCash||0)+(x.consultOnline||0))}</td><td style="color:var(--rose);">${inr((x.procCash||0)+(x.procOnline||0))}</td><td>${inr((x.medCash||0)+(x.medOnline||0))}</td><td style="color:var(--emerald);font-weight:800;">${inr(x.total)}</td></tr>`;
+      }).join('');
+    }
+    function renderAccountTable(accs, tbodyId) {
+      const aMap = accs || {};
+      document.getElementById(tbodyId).innerHTML = ['Cash', 'Dr. Gaurav Mahajan', 'Dr. Jasjyot Kaur', 'Ajay', 'HUF'].map(k => {
+        const a = aMap[k] || { consult:0, procedure:0, med:0, cash:0, online:0, total:0 };
+        return `<tr><td><strong>${esc(k)}</strong></td><td>${inr(a.consult)}</td><td style="color:var(--rose);">${inr(a.procedure||0)}</td><td>${inr(a.med)}</td><td>${inr(a.cash)}</td><td style="color:var(--accent);">${inr(a.online)}</td><td style="color:var(--emerald);font-weight:800;">${inr(a.total)}</td></tr>`;
+      }).join('');
+    }
+
+    function renderDatePatients() {
+      const q = (document.getElementById('patFilter').value || '').trim().toLowerCase();
+      const list = datePatientsCache.filter(p => !q || (p.patientName || '').toLowerCase().includes(q) || (p.doctorName || '').toLowerCase().includes(q) || (p.diagnosis || '').toLowerCase().includes(q) || (p.procName || '').toLowerCase().includes(q));
+      document.getElementById('datePatientsList').innerHTML = list.length
+        ? list.map(p => `<div class="item">
+            <div class="row" style="justify-content:space-between;">
+              <strong style="color:var(--accent);">${esc(p.patientName)} (${esc(p.age || '-')})</strong>
+              <div class="row" style="gap:4px;">
+                <span style="color:var(--emerald);font-weight:700;">${inr(p.totalPaid)}</span>
+                <button class="btn xs sec no-print" onclick="editPatient(${p.rowIndex})">✏️</button>
+                <button class="btn xs sec no-print" style="color:var(--rose);" onclick="deletePatient(${p.rowIndex}, '${esc(p.patientName)}')">🗑️</button>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--purple);margin-top:2px;">👨‍⚕️ ${esc(p.doctorName)} ${p.mobile ? '• 📞 ' + esc(p.mobile) : ''}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Consult: ${inr(p.consultFee)} (${esc(p.consultMode)} → ${esc(p.consultPaidTo)}) | Med: ${inr(p.medAmount)} (${esc(p.medMode)} → ${esc(p.medPaidTo)})</div>
+            ${(p.procFee > 0 || p.procName) ? `<div style="font-size:12px;color:var(--rose);margin-top:2px;">🩺 Procedure: ${esc(p.procName || 'Procedure')} — ${inr(p.procFee)} (${esc(p.procMode)} → ${esc(p.procPaidTo)})</div>` : ''}
+            ${p.diagnosis ? `<div style="margin-top:3px;"><strong>Diagnosis:</strong> ${esc(p.diagnosis)}</div>` : ''}
+            ${p.medicinesDosage ? `<div style="margin-top:2px;color:var(--emerald);"><strong>Meds:</strong> ${esc(p.medicinesDosage)}</div>` : ''}
+          </div>`).join('')
+        : '<span style="color:var(--muted);font-size:13px;">कोई पेशेंट एंट्री नहीं मिली।</span>';
+    }
+
+    function editPatient(rowIndex) {
+      const p = datePatientsCache.find(x => x.rowIndex === rowIndex);
+      if (!p) return;
+      editingRowIndex = rowIndex;
+      document.getElementById('formTitle').textContent = `✏️ Edit Patient: ${p.patientName}`;
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('savePatBtn').textContent = 'Update Patient Record';
+      document.getElementById('pDoctor').value = p.doctorName || 'Dr. Gaurav Mahajan';
+      document.getElementById('pMobile').value = p.mobile || '';
+      document.getElementById('pName').value = p.patientName || '';
+      document.getElementById('pAge').value = p.age || '';
+      document.getElementById('pGender').value = p.gender || 'Male';
+      document.getElementById('pDiagnosis').value = p.diagnosis || '';
+      document.getElementById('cFee').value = p.consultFee || 0;
+      document.getElementById('cMode').value = p.consultMode || 'Cash';
+      document.getElementById('cPaidTo').value = p.consultPaidTo || 'Cash';
+      document.getElementById('mFee').value = p.medAmount || 0;
+      document.getElementById('mMode').value = p.medMode || 'Cash';
+      document.getElementById('mPaidTo').value = p.medPaidTo || 'Cash';
+      document.getElementById('pFee').value = p.procFee || 0;
+      document.getElementById('pMode').value = p.procMode || 'Cash';
+      document.getElementById('pPaidTo').value = p.procPaidTo || 'Cash';
+      const procSel = document.getElementById('pProcSelect');
+      const opts = Array.from(procSel.options).map(o => o.value);
+      if (!p.procName) { procSel.value = ''; }
+      else if (opts.includes(p.procName)) { procSel.value = p.procName; }
+      else { procSel.value = 'Other'; document.getElementById('pProcOther').value = p.procName; }
+      toggleOtherProc();
+      document.getElementById('patientFormCard').scrollIntoView({ behavior: 'smooth' });
+      toast('Edit mode on — बदलाव करके Update दबाएं');
+    }
+
+    function cancelEdit() {
+      editingRowIndex = null;
+      document.getElementById('formTitle').textContent = 'नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('savePatBtn').textContent = 'Save Patient Record';
+      document.getElementById('repeatHint').textContent = '';
+      document.getElementById('patientForm').reset();
+      document.getElementById('pProcOtherWrap').classList.add('hidden');
+      document.getElementById('medRows').innerHTML = '';
+      addMedRow();
+    }
+
+    async function deletePatient(rowIndex, name) {
+      if (!confirm(`क्या आप "${name}" का रिकॉर्ड डिलीट करना चाहते हैं?`)) return;
+      try {
+        await apiPost({ action: 'deletePatient', rowIndex });
+        toast('रिकॉर्ड डिलीट हो गया!');
+        loadDashboard();
+      } catch (e) { toast('Delete Error: ' + e.message); }
+    }
+
+    function renderDashboardData(d) {
+      dailyCache = d;
+      document.getElementById('sTotal').textContent = inr(d.totalDailySale);
+      document.getElementById('sConsult').textContent = inr(d.consultTotal);
+      document.getElementById('sProc').textContent = inr(d.procTotal || 0);
+      document.getElementById('sMedActual').textContent = inr(d.medicineTotal);
+      document.getElementById('sMedCashSub').textContent = `Cash: ${inr(d.medicineCashOnly)}`;
+      document.getElementById('sAllCash').textContent = inr(d.totalCashCollection);
+      document.getElementById('sOnline').textContent = inr(d.onlineTotal);
+      document.getElementById('sPatCount').textContent = d.patientCount;
+      setSplitBar('d', d.totalCashCollection, d.onlineTotal);
+      document.getElementById('dExpMed').textContent = inr(d.expectedMedSale10 || 0);
+      document.getElementById('dRoundDiff').textContent = `${inr(d.roundingDiff || 0)} (${d.roundingPct || 0}%)`;
+      renderDoctorTable(d.doctors, 'dailyDocBody');
+      renderAccountTable(d.accounts, 'dailyAccBody');
+      soldMedsCache = d.soldMedicines || [];
+      document.getElementById('soldCountPill').textContent = `${soldMedsCache.length} items`;
+      renderSoldMeds();
+      renderTopMeds(soldMedsCache, 'topSoldList');
+      drawChart(d.recentCollections || []);
+      datePatientsCache = d.patients || [];
+      renderDatePatients();
+    }
+
+    async function loadDashboard() {
+      const dt = document.getElementById('reportDate').value;
+      document.getElementById('dateBadge').textContent = dt;
+      const cached = cacheGet('dash_' + dt);
+      if (cached) { renderDashboardData(cached.data); markUpdated(cached.ts); }
+      try {
+        const d = await apiGet({ action: 'dashboard', date: dt });
+        cacheSet('dash_' + dt, d);
+        renderDashboardData(d);
+      } catch (e) { if (!cached) toast('Load Error: ' + e.message); }
+    }
+
+    async function submitPatient(ev) {
+      ev.preventDefault();
+      const meds = [];
+      document.querySelectorAll('#medRows .med-card').forEach(r => {
+        const name = r.querySelector('.m-name').value.trim();
+        if (name) meds.push({ name, days: r.querySelector('.m-days').value.trim(), frequency: r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value });
+      });
+      const selProc = document.getElementById('pProcSelect').value;
+      const procName = selProc === 'Other' ? document.getElementById('pProcOther').value.trim() : selProc;
+      const entry = {
+        date: document.getElementById('reportDate').value,
+        doctorName: document.getElementById('pDoctor').value,
+        patientName: document.getElementById('pName').value.trim(),
+        mobile: document.getElementById('pMobile').value.trim(),
+        age: document.getElementById('pAge').value.trim(),
+        gender: document.getElementById('pGender').value,
+        diagnosis: document.getElementById('pDiagnosis').value.trim(),
+        medicines: meds,
+        consultFee: document.getElementById('cFee').value,
+        consultMode: document.getElementById('cMode').value,
+        consultPaidTo: document.getElementById('cPaidTo').value,
+        procName,
+        procFee: document.getElementById('pFee').value,
+        procMode: document.getElementById('pMode').value,
+        procPaidTo: document.getElementById('pPaidTo').value,
+        medAmount: document.getElementById('mFee').value,
+        medMode: document.getElementById('mMode').value,
+        medPaidTo: document.getElementById('mPaidTo').value
+      };
+      try {
+        if (editingRowIndex) {
+          await apiPost({ action: 'updatePatient', rowIndex: editingRowIndex, entry });
+          toast('पेशेंट रिकॉर्ड अपडेट हो गया!');
+        } else {
+          await apiPost({ action: 'addPatient', entry });
+          toast('पेशेंट रिकॉर्ड सेव हो गया!');
+        }
+        cancelEdit();
+        loadDashboard();
+      } catch (e) { toast('Save Error: ' + e.message); }
+    }
+
+    function setQuickRange(days) {
+      const now = new Date();
+      document.getElementById('rangeFrom').value = fmtISO(new Date(now.getTime() - (days - 1) * 86400000));
+      document.getElementById('rangeTo').value = fmtISO(now);
+      loadRange();
+    }
+    function setReportMode(mode) {
+      reportMode = mode;
+      document.getElementById('btnModeMonth').classList.toggle('active', mode === 'monthly');
+      document.getElementById('btnModeRange').classList.toggle('active', mode === 'range');
+      document.getElementById('monthPickerRow').classList.toggle('hidden', mode !== 'monthly');
+      document.getElementById('rangePickerRow').classList.toggle('hidden', mode !== 'range');
+      if (mode === 'monthly') loadMonthly(); else loadRange();
+    }
+    function renderReportSummary(d, prev, labelText, pillText) {
+      monthlyCache = d; prevMonthlyCache = prev;
+      const curMed = Number(d.totalOpdMed) || 0;
+      const curGrand = (Number(d.totalCash) || 0) + (Number(d.totalOnline) || 0);
+      document.getElementById('mConsult').textContent = inr(d.totalConsult);
+      document.getElementById('mProc').textContent = inr(d.totalProcedure || 0);
+      document.getElementById('mMeds').textContent = inr(curMed);
+      document.getElementById('mCash').textContent = inr(d.totalCash);
+      document.getElementById('mOnline').textContent = inr(d.totalOnline);
+      document.getElementById('mPatients').textContent = d.patientCount;
+      document.getElementById('mGrand').textContent = inr(curGrand);
+      document.getElementById('mPeriodPill').textContent = pillText;
+      document.getElementById('mExpMed').textContent = inr(d.expectedMedSale10 || 0);
+      document.getElementById('mRoundDiff').textContent = `${inr(d.roundingDiff || 0)} (${d.roundingPct || 0}%)`;
+      document.getElementById('mActiveDays').textContent = d.activeDays || 0;
+      document.getElementById('mDailyAvg').textContent = inr(d.dailyAvg || 0);
+      document.getElementById('mHighestDay').textContent = d.highestDay ? `${d.highestDay.date} (${inr(d.highestDay.amount)})` : '--';
+      setSplitBar('m', d.totalCash, d.totalOnline);
+
+      if (prev) {
+        const prevMed = Number(prev.totalOpdMed) || 0;
+        const prevGrand = (Number(prev.totalCash) || 0) + (Number(prev.totalOnline) || 0);
+        const prevYm = prev.month || 'Prev';
+        document.getElementById('mConsultCmp').innerHTML = `vs ${prevYm}: ${pctBadge(d.totalConsult, prev.totalConsult)}`;
+        document.getElementById('mProcCmp').innerHTML = `vs ${prevYm}: ${pctBadge(d.totalProcedure || 0, prev.totalProcedure || 0)}`;
+        document.getElementById('mMedsCmp').innerHTML = `vs ${prevYm}: ${pctBadge(curMed, prevMed)}`;
+        document.getElementById('mPatCmp').innerHTML = `vs ${prevYm}: ${pctBadge(d.patientCount, prev.patientCount)}`;
+        document.getElementById('mGrandCmp').innerHTML = `vs ${prevYm}: ${pctBadge(curGrand, prevGrand)}`;
+        document.getElementById('prevMonthCmpLabel').textContent = 'पिछले महीने से तुलना (vs Prev Month):';
+        document.getElementById('prevMonthCmpText').innerHTML = `${inr(prevGrand)} → ${inr(curGrand)} (${pctBadge(curGrand, prevGrand)})`;
+      } else {
+        ['mConsultCmp','mProcCmp','mMedsCmp','mPatCmp','mGrandCmp'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+        document.getElementById('prevMonthCmpLabel').textContent = labelText;
+        document.getElementById('prevMonthCmpText').textContent = `${d.patientCount} Patients • ${inr(curGrand)}`;
+      }
+      renderDoctorTable(d.doctors, 'monthlyDocBody');
+      renderAccountTable(d.accounts, 'monthlyAccBody');
+      renderTopMeds(soldMedsCache, 'monthlyTopMedsList');
+    }
+    async function loadMonthly() {
+      const ym = document.getElementById('reportMonth').value, prevYm = getPrevMonthStr(ym);
+      const cached = cacheGet('mon_' + ym);
+      if (cached) { renderReportSummary(cached.data.cur, cached.data.prev, 'Month: ' + ym, ym); markUpdated(cached.ts); }
+      try {
+        const [d, prev] = await Promise.all([apiGet({ action: 'monthly', month: ym }), prevYm ? apiGet({ action: 'monthly', month: prevYm }).catch(() => null) : Promise.resolve(null)]);
+        cacheSet('mon_' + ym, { cur: d, prev });
+        renderReportSummary(d, prev, 'Month: ' + ym, ym);
+      } catch (e) { if (!cached) toast('Monthly Error: ' + e.message); }
+    }
+    async function loadRange() {
+      const f = document.getElementById('rangeFrom').value, t = document.getElementById('rangeTo').value;
+      if (!f || !t) return toast('From aur To date dono chunein');
+      const key = `rng_${f}_${t}`, cached = cacheGet(key);
+      if (cached) { renderReportSummary(cached.data, null, `Range: ${f} to ${t}`, `${f} → ${t}`); markUpdated(cached.ts); }
+      try {
+        const d = await apiGet({ action: 'range', from: f, to: t });
+        cacheSet(key, d);
+        renderReportSummary(d, null, `Range: ${d.fromDate} to ${d.toDate}`, `${d.fromDate} → ${d.toDate}`);
+      } catch (e) { if (!cached) toast('Range Error: ' + e.message); }
+          }    function shareDailyWA() {
+      if (!dailyCache) return toast('पहले Daily डेटा लोड होने दें');
+      const dt = document.getElementById('reportDate').value, d = dailyCache;
+      const txt = `*Mahajan ENT Clinic — Daily Summary*\n📅 Date: ${dt}\n━━━━━━━━━━━━━━\n👥 Patients: ${d.patientCount}\n💰 Total Sale: ${inr(d.totalDailySale)}\n🩺 Consultation: ${inr(d.consultTotal)}\n🔬 Procedure: ${inr(d.procTotal || 0)}\n💊 Medicine Actual: ${inr(d.medicineTotal)} (Cash: ${inr(d.medicineCashOnly)})\n💵 Total Cash: ${inr(d.totalCashCollection)}\n📱 Online/UPI: ${inr(d.onlineTotal)}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+    function shareMonthlyWA() {
+      if (!monthlyCache) return toast('पहले रिपोर्ट डेटा लोड होने दें');
+      const title = reportMode === 'range' ? `${document.getElementById('rangeFrom').value} to ${document.getElementById('rangeTo').value}` : document.getElementById('reportMonth').value;
+      const d = monthlyCache, docs = d.doctors || {};
+      const g = docs['Dr. Gaurav Mahajan'] || { patients:0, total:0 }, j = docs['Dr. Jasjyot Kaur'] || { patients:0, total:0 };
+      const grand = (Number(d.totalCash) || 0) + (Number(d.totalOnline) || 0);
+      const txt = `*Mahajan ENT Clinic — Report*\n📆 Period: ${title}\n━━━━━━━━━━━━━━\n👥 Patients: ${d.patientCount}\n💰 Grand Collection: ${inr(grand)}\n💵 Cash: ${inr(d.totalCash)} | 📱 UPI: ${inr(d.totalOnline)}\n🩺 Consult: ${inr(d.totalConsult)} | 🔬 Proc: ${inr(d.totalProcedure || 0)}\n💊 Medicine: ${inr(d.totalOpdMed)}\n\n*Doctor-Wise:*\n• Dr. Gaurav: ${g.patients} pts — ${inr(g.total)}\n• Dr. Jasjyot: ${j.patients} pts — ${inr(j.total)}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    async function printReport() {
+      if (typeof html2pdf === 'undefined') return toast('PDF tool load ho raha hai, 2 sec baad try karein');
+      const activeTab = ['daily','monthly','stock','dues'].find(k => !document.getElementById('tab-' + k).classList.contains('hidden')) || 'daily';
+      const el = document.getElementById('tab-' + activeTab);
+      const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#070b14';
+      const fileName = `Mahajan_ENT_${activeTab}_${new Date().toISOString().slice(0,10)}.pdf`;
+      toast('PDF ban raha hai...');
+      const opt = { margin: 6, filename: fileName, image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: bg }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+      try {
+        const cap = window.Capacitor && window.Capacitor.Plugins;
+        if (cap && cap.Filesystem && cap.Share) {
+          const dataUri = await html2pdf().set(opt).from(el).outputPdf('datauristring');
+          const saved = await cap.Filesystem.writeFile({ path: fileName, data: dataUri.split(',')[1], directory: 'CACHE' });
+          await cap.Share.share({ title: 'Mahajan ENT Clinic Report', url: saved.uri, dialogTitle: 'PDF Open ya Share karein' });
+        } else {
+          await html2pdf().set(opt).from(el).save();
+          toast('PDF download ho gaya!');
+        }
+      } catch (e) { if (e.name !== 'AbortError') toast('PDF Error: ' + e.message); }
+    }
+
+    function renderStockData(d) {
+      stockCache = d;
+      document.getElementById('stkMrp').textContent = inr(d.totalMrpValue);
+      document.getElementById('stkSale10').textContent = inr(d.discountedSaleValue10);
+      document.getElementById('stkProfit').textContent = inr(d.estimatedProfitAfter10Disc);
+      document.getElementById('stockMedList').innerHTML = (d.medicineNames || []).map(n => `<option value="${esc(n)}"></option>`).join('');
+      renderStockTable();
+    }
+    async function loadStock() {
+      const cached = cacheGet('stock');
+      if (cached) renderStockData(cached.data);
+      try { const d = await apiGet({ action: 'stock' }); cacheSet('stock', d); renderStockData(d); }
+      catch (e) { if (!cached) toast('Stock Error: ' + e.message); }
+    }
+    function renderStockTable() {
+      if (!stockCache) return;
+      const q = (document.getElementById('stockFilter').value || '').trim().toLowerCase();
+      const list = (stockCache.items || []).filter(i => !q || i.name.toLowerCase().includes(q));
+      document.getElementById('stockTableBody').innerHTML = list.slice(0, 120).map(i => `<tr>
+        <td><strong>${esc(i.name)}</strong></td><td>${i.currentStock}</td><td>${inr(i.mrp)}</td>
+        <td style="color:var(--accent);">${inr(i.rateAfter10)}</td><td>${i.purchasePrice > 0 ? inr(i.purchasePrice) : '-'}</td>
+        <td style="color:${i.profitPerStrip === null ? 'var(--muted)' : (i.profitPerStrip >= 0 ? 'var(--emerald)' : 'var(--rose)')};font-weight:700;">${i.profitPerStrip === null ? '-' : inr(i.profitPerStrip)}</td>
+      </tr>`).join('');
+    }
+
+    // TAB 4: STOCK-IN MONTHLY, BILLS & MR
+    function setBillStatus(st) {
+      billStatusFilter = st;
+      ['all','paid','unpaid'].forEach(k => document.getElementById('st' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === st));
+      renderBillsList();
+    }
+    function setBillQuickRange(days) {
+      const now = new Date();
+      document.getElementById('billFrom').value = fmtISO(new Date(now.getTime() - (days - 1) * 86400000));
+      document.getElementById('billTo').value = fmtISO(now);
+      renderBillsList();
+    }
+    function setBillQuickMonth() {
+      const ym = document.getElementById('duesMonth').value || fmtISO(new Date()).slice(0, 7);
+      const [y, m] = ym.split('-').map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      document.getElementById('billFrom').value = `${ym}-01`;
+      document.getElementById('billTo').value = `${ym}-${String(lastDay).padStart(2, '0')}`;
+      renderBillsList();
+    }
+    function clearBillFilters() {
+      document.getElementById('billSearch').value = '';
+      document.getElementById('billFrom').value = '';
+      document.getElementById('billTo').value = '';
+      setBillStatus('all');
+    }
+    function setMRScope(sc) {
+      mrScope = sc;
+      document.getElementById('mrScopeAll').classList.toggle('active', sc === 'all');
+      document.getElementById('mrScopeFilt').classList.toggle('active', sc === 'filtered');
+      document.getElementById('mrScopePill').textContent = sc === 'all' ? 'All-Time' : 'Filtered';
+      renderMRList();
+    }
+    function getFilteredBills() {
+      const q = (document.getElementById('billSearch').value || '').trim().toLowerCase();
+      const f = document.getElementById('billFrom').value, t = document.getElementById('billTo').value;
+      return allBillsCache.filter(b => {
+        if (billStatusFilter === 'paid' && !b.isPaid) return false;
+        if (billStatusFilter === 'unpaid' && b.isPaid) return false;
+        const textOk = !q || (b.mrName || '').toLowerCase().includes(q) || String(b.billNo || '').toLowerCase().includes(q) || (b.medicineName || '').toLowerCase().includes(q) || (b.txnNo || '').toLowerCase().includes(q);
+        const fromOk = !f || (b.date && b.date >= f);
+        const toOk = !t || (b.date && b.date <= t);
+        return textOk && fromOk && toOk;
+      });
+    }
+    function renderDuesMonthly() {
+      const ym = document.getElementById('duesMonth').value;
+      const stockIn = allBillsCache.filter(b => b.date && b.date.startsWith(ym)).reduce((s, b) => s + (b.amount || 0), 0);
+      const paid = allBillsCache.filter(b => b.isPaid && ((b.paymentDate && b.paymentDate.startsWith(ym)) || (!b.paymentDate && b.date && b.date.startsWith(ym)))).reduce((s, b) => s + (b.amount || 0), 0);
+      const medSold = Number(monthlyMedSalesMap[ym]) || 0;
+      document.getElementById('dmStockIn').textContent = inr(stockIn);
+      document.getElementById('dmPaid').textContent = inr(paid);
+      document.getElementById('dmMedSold').textContent = inr(medSold);
+      document.getElementById('dmNetFlow').textContent = inr(medSold - paid);
+    }
+    function renderBillsList() {
+      const list = getFilteredBills();
+      const tot = list.reduce((s, b) => s + (b.amount || 0), 0);
+      const paid = list.filter(b => b.isPaid).reduce((s, b) => s + (b.amount || 0), 0);
+      const unpaid = tot - paid;
+      document.getElementById('billsCountPill').textContent = `${list.length} bills`;
+      document.getElementById('billFiltTotal').textContent = inr(tot);
+      document.getElementById('billFiltPaid').textContent = inr(paid);
+      document.getElementById('billFiltUnpaid').textContent = inr(unpaid);
+      document.getElementById('billsList').innerHTML = list.length
+        ? list.slice(0, 120).map(b => `<div class="item">
+            <div class="row" style="justify-content:space-between;">
+              <span><strong>${esc(b.medicineName || b.mrName)}</strong> <span class="${b.isPaid ? 'tag-paid' : 'tag-unpaid'}">${b.isPaid ? 'PAID' : 'UNPAID'}</span></span>
+              <span style="color:${b.isPaid ? 'var(--emerald)' : 'var(--rose)'};font-weight:800;">${inr(b.amount)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Date: ${esc(b.date || '-')} • MR: ${esc(b.mrName || '-')} • Bill: ${esc(b.billNo || '-')}</div>
+            ${b.isPaid ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Paid: ${esc(b.paymentDateRaw || b.paymentDate || '-')}${b.txnNo ? ' • ' + esc(b.txnNo) : ''}</div>` : ''}
+          </div>`).join('')
+        : '<span style="color:var(--muted);font-size:13px;">इस फ़िल्टर में कोई बिल नहीं मिला।</span>';
+      if (mrScope === 'filtered') renderMRList();
+    }
+    function renderMRList() {
+      const q = (document.getElementById('mrFilter').value || '').trim().toLowerCase();
+      let source = mrCache;
+      if (mrScope === 'filtered') {
+        const map = {};
+        getFilteredBills().forEach(b => {
+          const k = b.mrName || 'Unknown MR';
+          if (!map[k]) map[k] = { mrName: k, totalAmount: 0, paidAmount: 0, unpaidAmount: 0, billCount: 0, medicines: new Set() };
+          map[k].totalAmount += (b.amount || 0); map[k].billCount += 1;
+          if (b.isPaid) map[k].paidAmount += (b.amount || 0); else map[k].unpaidAmount += (b.amount || 0);
+          if (b.medicineName) map[k].medicines.add(b.medicineName);
+        });
+        source = Object.values(map).map(m => ({ ...m, medicines: Array.from(m.medicines).sort() })).sort((a, b) => b.totalAmount - a.totalAmount);
+      }
+      const list = source.filter(m => !q || m.mrName.toLowerCase().includes(q) || (m.medicines || []).some(x => x.toLowerCase().includes(q)));
+      document.getElementById('mrSummaryList').innerHTML = list.length
+        ? list.map(m => `<div class="item">
+            <div class="row" style="justify-content:space-between;"><strong style="color:var(--accent);">${esc(m.mrName)}</strong><span style="color:var(--emerald);font-weight:800;">Total: ${inr(m.totalAmount)}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Bills: ${m.billCount} • Paid: ${inr(m.paidAmount)} • <span style="color:var(--rose);">Unpaid: ${inr(m.unpaidAmount)}</span></div>
+            <div style="font-size:12px;color:var(--text);margin-top:4px;"><strong>Medicines:</strong> ${esc((m.medicines || []).join(', ') || '-')}</div>
+          </div>`).join('')
+        : '<span style="color:var(--muted);font-size:13px;">कोई MR डेटा नहीं मिला।</span>';
+    }
+    function renderDuesData(d) {
+      document.getElementById('dueUnpaid').textContent = inr(d.totalUnpaid);
+      document.getElementById('dueTotalAll').textContent = inr(d.totalBilledAll);
+      allBillsCache = d.allBills || d.unpaidBills || [];
+      monthlyMedSalesMap = d.monthlyMedSales || {};
+      mrCache = d.mrSummary || [];
+      renderDuesMonthly();
+      renderBillsList();
+      renderMRList();
+    }
+    async function loadDues() {
+      const cached = cacheGet('dues');
+      if (cached) renderDuesData(cached.data);
+      try { const d = await apiGet({ action: 'dues' }); cacheSet('dues', d); renderDuesData(d); }
+      catch (e) { if (!cached) toast('MR/Dues Error: ' + e.message); }
+    }
+
+    async function searchHistory() {
+      const q = document.getElementById('historyQuery').value.trim();
+      try {
+        const d = await apiGet({ action: 'history', q });
+        document.getElementById('historyResults').innerHTML = (d.records || []).length
+          ? d.records.map(r => `<div class="item">
+              <strong style="color:var(--accent);">${esc(r.patientName)}</strong> (${esc(r.date)}) • ${esc(r.doctorName)}<br>
+              <span style="font-size:12px;color:var(--muted);">Consult: ${inr(r.consultFee)} (${esc(r.consultPaidTo)}) | Med: ${inr(r.medAmount)} (${esc(r.medPaidTo)})</span>
+              ${(r.procFee > 0 || r.procName) ? `<div style="font-size:12px;color:var(--rose);"><strong>Procedure:</strong> ${esc(r.procName || 'Procedure')} — ${inr(r.procFee)} (${esc(r.procPaidTo)})</div>` : ''}
+              ${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}
+              ${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}
+            </div>`).join('')
+          : '<span style="color:var(--muted);font-size:13px;">कोई रिकॉर्ड नहीं मिला।</span>';
+      } catch (e) { toast('Search Error: ' + e.message); }
+    }
+
+    function refreshAll() {
+      toast('Refreshing data...');
+      loadDashboard(); loadStock(); loadDues();
+      if (!document.getElementById('tab-monthly').classList.contains('hidden')) {
+        reportMode === 'monthly' ? loadMonthly() : loadRange();
+      }
+    }
+
+    applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue');
+    updateOnlineStatus();
+    setToday(); addMedRow(); refreshAll();
+  </script>
+</body>
+</html>
