@@ -1051,7 +1051,8 @@
             </div>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">Date: ${esc(b.date || '-')} • MR: ${esc(b.mrName || '-')} • Bill: ${esc(b.billNo || '-')}</div>
             ${b.isPaid ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Paid: ${esc(b.paymentDateRaw || b.paymentDate || '-')}${b.txnNo ? ' • ' + esc(b.txnNo) : ''}</div>` : ''}
-          </div>`).join('')
+            ${(b.stockOutDate || b.stockOutDateTime) ? `<div style="font-size:11px;color:var(--rose);margin-top:2px;font-weight:700;">🔴 Stock Out: ${esc(b.stockOutDate || b.stockOutDateTime)}</div>` : ''}
+         </div>`).join('')
         : '<span style="color:var(--muted);font-size:13px;">इस फ़िल्टर में कोई बिल नहीं मिला।</span>';
       if (mrScope === 'filtered') renderMRList();
     }
