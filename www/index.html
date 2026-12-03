@@ -31,74 +31,87 @@
 
     * { box-sizing:border-box; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
     body { margin:0; color:var(--text); background-color:var(--bg); background-image:radial-gradient(circle at 12% 10%,var(--glow1),transparent 36%),radial-gradient(circle at 88% 14%,var(--glow2),transparent 38%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:100% 100%,100% 100%,26px 26px,26px 26px; padding-bottom:86px; min-height:100vh; transition:background-color .25s,color .25s; overscroll-behavior-y:contain; }
-    .offline-bar { display:none; background:#e11d48; color:#fff; text-align:center; padding:6px 10px; font-size:12px; font-weight:700; position:sticky; top:0; z-index:50; }
+    .offline-bar { display:none; background:#e11d48; color:#fff; text-align:center; padding:6px 10px; font-size: 0.86rem; font-weight:700; position:sticky; top:0; z-index:50; }
     .offline-bar.show { display:block; }
-    .ptr-bar { height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--accent); background:var(--surface2); transition:height .18s ease; }
+    .ptr-bar { height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size: 0.86rem; font-weight:700; color:var(--accent); background:var(--surface2); transition:height .18s ease; }
     header { position:sticky; top:0; z-index:30; backdrop-filter:blur(14px); background:var(--header-bg); border-bottom:1px solid var(--border); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .brand { margin:0; font-size:17px; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .sub { margin:2px 0 0; font-size:11px; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .upd-tag { font-size:10px; padding:1px 7px; border-radius:999px; background:var(--surface2); border:1px solid var(--border); color:var(--accent); font-weight:700; }
+    .brand { margin:0; font-size: 1.22rem; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { margin:2px 0 0; font-size: 0.79rem; color:var(--muted); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .upd-tag { font-size: 0.72rem; padding:1px 7px; border-radius:999px; background:var(--surface2); border:1px solid var(--border); color:var(--accent); font-weight:700; }
     .container { max-width:960px; margin:12px auto; padding:0 10px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:13px; margin-bottom:12px; box-shadow:var(--shadow); }
     .head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
-    .title { margin:0; font-size:15px; font-weight:700; }
-    .pill { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--surface2); color:var(--accent); border:1px solid var(--border); }
+    .title { margin:0; font-size: 1.08rem; font-weight:700; }
+    .pill { font-size: 0.79rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--surface2); color:var(--accent); border:1px solid var(--border); }
     .kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
     .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
     @media (max-width:600px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } }
     .kpi { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:10px; position:relative; overflow:hidden; }
     .kpi::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; }
     .kpi.cyan::before { background:var(--cyan); } .kpi.emerald::before { background:var(--emerald); } .kpi.purple::before { background:var(--purple); } .kpi.amber::before { background:var(--amber); } .kpi.rose::before { background:var(--rose); } .kpi.indigo::before { background:var(--indigo); }
-    .kpi-l { font-size:11px; color:var(--muted); font-weight:600; }
-    .kpi-v { font-size:17px; font-weight:800; margin-top:4px; }
-    .kpi-sub { font-size:10px; font-weight:700; margin-top:3px; color:var(--muted); }
+    .kpi-l { font-size: 0.79rem; color:var(--muted); font-weight:600; }
+    .kpi-v { font-size: 1.22rem; font-weight:800; margin-top:4px; }
+    .kpi-sub { font-size: 0.72rem; font-weight:700; margin-top:3px; color:var(--muted); }
     .kpi.cyan .kpi-v { color:var(--cyan); } .kpi.emerald .kpi-v { color:var(--emerald); } .kpi.purple .kpi-v { color:var(--purple); } .kpi.amber .kpi-v { color:var(--amber); } .kpi.rose .kpi-v { color:var(--rose); } .kpi.indigo .kpi-v { color:var(--indigo); }
     .split-bar { height:10px; border-radius:999px; overflow:hidden; display:flex; background:var(--surface2); border:1px solid var(--border); margin:8px 0 4px; }
     .split-cash { background:var(--emerald); height:100%; transition:width .4s; }
     .split-upi { background:var(--indigo); height:100%; transition:width .4s; }
-    .split-meta { display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); }
-    .cmp-box { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:9px 11px; margin-top:8px; font-size:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+    .split-meta { display:flex; justify-content:space-between; font-size: 0.79rem; font-weight:700; color:var(--muted); }
+    .cmp-box { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:9px 11px; margin-top:8px; font-size: 0.86rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
     .badge-up { color:var(--emerald); font-weight:800; } .badge-down { color:var(--rose); font-weight:800; }
-    .tag-paid { font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:rgba(16,185,129,0.18); color:var(--emerald); }
-    .tag-unpaid { font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:rgba(244,63,94,0.18); color:var(--rose); }
+    .tag-paid { font-size: 0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:rgba(16,185,129,0.18); color:var(--emerald); }
+    .tag-unpaid { font-size: 0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:rgba(244,63,94,0.18); color:var(--rose); }
     .seg-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px; }
     .seg-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px; }
-    .seg-btn { padding:7px 6px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; }
+    .seg-btn { padding:7px 6px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); font-size: 0.86rem; font-weight:700; cursor:pointer; }
     .seg-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--btn-text); border-color:transparent; }
-    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:600; }
-    input, select, textarea { width:100%; padding:8px 10px; border-radius:9px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); font-size:13px; }
+    label { display:block; font-size: 0.79rem; color:var(--muted); margin-bottom:3px; font-weight:600; }
+    input, select, textarea { width:100%; padding:8px 10px; border-radius:9px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); font-size: 0.93rem; }
     textarea { min-height:56px; resize:vertical; }
-    .btn { border:none; border-radius:9px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; color:var(--btn-text); background:linear-gradient(135deg,var(--accent),var(--accent2)); }
+    .btn { border:none; border-radius:9px; padding:8px 12px; font-size: 0.93rem; font-weight:700; cursor:pointer; color:var(--btn-text); background:linear-gradient(135deg,var(--accent),var(--accent2)); }
     .btn.sec { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
     .btn.pur { background:linear-gradient(135deg,var(--purple),var(--indigo)); color:#fff; }
     .btn.wa { background:#16a34a; color:#fff; } .btn.pdf { background:#e11d48; color:#fff; }
-    .btn.sm { padding:5px 9px; font-size:12px; } .btn.xs { padding:3px 7px; font-size:11px; }
+    .btn.sm { padding:5px 9px; font-size: 0.86rem; } .btn.xs { padding:3px 7px; font-size: 0.79rem; }
     .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .med-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px; margin-bottom:8px; }
     .med-grid { display:grid; grid-template-columns:1.8fr 0.9fr 1.1fr 1.2fr auto; gap:6px; align-items:center; }
     @media (max-width:640px) { .med-grid { grid-template-columns:1fr 1fr; } }
     .pay-box { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:10px; margin-top:8px; }
-    .item { padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
+    .item { padding:9px 0; border-bottom:1px solid var(--border); font-size: 0.93rem; }
     .item:last-child { border-bottom:none; }
     .top-bar-wrap { height:6px; background:var(--surface2); border-radius:99px; overflow:hidden; margin-top:4px; }
     .top-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--emerald)); border-radius:99px; }
-    table { width:100%; border-collapse:collapse; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size: 0.86rem; }
     th, td { text-align:left; padding:7px 5px; border-bottom:1px solid var(--border); }
     th { color:var(--accent); background:var(--surface2); }
     canvas.chart { width:100%; height:165px; display:block; border-radius:10px; background:var(--surface2); border:1px solid var(--border); }
     .nav { position:fixed; bottom:0; left:0; right:0; z-index:30; backdrop-filter:blur(14px); background:var(--header-bg); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(4,1fr); padding:6px; gap:4px; }
-    .nav-btn { background:transparent; color:var(--muted); border:1px solid transparent; border-radius:10px; padding:7px 4px; font-size:11px; font-weight:700; cursor:pointer; }
+    .nav-btn { background:transparent; color:var(--muted); border:1px solid transparent; border-radius:10px; padding:7px 4px; font-size: 0.79rem; font-weight:700; cursor:pointer; }
     .nav-btn.active { color:var(--accent); background:var(--surface2); border-color:var(--border); }
     .hidden { display:none !important; }
-    .toast { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); background:var(--surface); color:var(--accent); border:1px solid var(--accent); padding:7px 14px; border-radius:999px; font-size:12px; font-weight:700; z-index:60; display:none; box-shadow:var(--shadow); }
+    .toast { position:fixed; bottom:76px; left:50%; transform:translateX(-50%); background:var(--surface); color:var(--accent); border:1px solid var(--accent); padding:7px 14px; border-radius:999px; font-size: 0.86rem; font-weight:700; z-index:60; display:none; box-shadow:var(--shadow); }
     .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.62); z-index:70; display:none; align-items:flex-end; justify-content:center; padding:12px; }
     .modal-bg.open { display:flex; }
     .modal { width:100%; max-width:520px; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:14px; max-height:82vh; overflow-y:auto; box-shadow:0 16px 40px rgba(0,0,0,0.45); }
     .theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px; }
-    .t-chip { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:11px; border:1px solid var(--border); background:var(--surface2); color:var(--text); cursor:pointer; font-size:12px; font-weight:700; text-align:left; }
+    .t-chip { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:11px; border:1px solid var(--border); background:var(--surface2); color:var(--text); cursor:pointer; font-size: 0.86rem; font-weight:700; text-align:left; }
     .t-chip.active { border:2px solid var(--accent); }
     .t-dot { width:18px; height:18px; border-radius:50%; flex-shrink:0; border:2px solid rgba(255,255,255,0.4); }
     @media print { header,.nav,.toast,.modal-bg,.offline-bar,.ptr-bar,.no-print,#patientForm { display:none !important; } body { background:#fff !important; color:#000 !important; padding:0 !important; } .card { box-shadow:none !important; border:1px solid #cbd5e1 !important; break-inside:avoid; background:#fff !important; } .kpi { border:1px solid #cbd5e1 !important; background:#f8fafc !important; } .kpi-v,th,td,.title { color:#0f172a !important; } }
+
+    html { font-size: 14px; }
+    body { font-size: 1rem; }
+    body.compact-mode .card { padding: 9px 10px; margin-bottom: 8px; border-radius: 12px; }
+    body.compact-mode .kpi { padding: 7px 8px; }
+    body.compact-mode .kpi-v { font-size: 1.05rem; }
+    body.compact-mode .item { padding: 6px 0; }
+    body.compact-mode input, body.compact-mode select, body.compact-mode textarea { padding: 6px 8px; font-size: 0.86rem; }
+    body.compact-mode .btn { padding: 6px 9px; font-size: 0.84rem; }
+    .split-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+    .med-row-2 { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:6px; }
+    @media (max-width:640px) { .med-row-2 { grid-template-columns:repeat(2,1fr); } }
+
   </style>
 </head>
 <body>
@@ -114,6 +127,8 @@
       </div>
     </div>
     <div class="row no-print" style="gap:6px;">
+      <button class="btn sm sec" onclick="cycleFontScale()" id="fontBtn" title="Font Size">🔤 N</button>
+      <button class="btn sm sec" onclick="toggleCompactMode()" id="compactBtn" title="Compact View">📐</button>
       <button class="btn sm sec" onclick="toggleQuickMode()" id="modeBtn" title="Light/Dark">🌓</button>
       <button class="btn sm sec" onclick="openThemeModal()" title="12 Themes">🎨</button>
       <button class="btn sm sec" onclick="refreshAll()" id="refreshBtn">↻</button>
@@ -167,7 +182,7 @@
 
       <div class="card">
         <div class="head"><h3 class="title">🏆 Top-Selling Medicines (आज)</h3><span class="pill">Top 5</span></div>
-        <div id="topSoldList"><span style="color:var(--muted);font-size:12px;">लोड हो रहा है...</span></div>
+        <div id="topSoldList"><span style="color:var(--muted);font-size: 0.86rem;">लोड हो रहा है...</span></div>
       </div>
 
       <div class="card">
@@ -195,13 +210,20 @@
             <div>
               <label>Mobile No. (पुराना मरीज़ Auto-Fill)</label>
               <input type="tel" id="pMobile" placeholder="10 digit नंबर डालें" onblur="lookupRepeatPatient()" />
-              <div id="repeatHint" style="font-size:11px;color:var(--emerald);margin-top:2px;font-weight:700;"></div>
+              <div id="repeatHint" style="font-size: 0.79rem;color:var(--emerald);margin-top:2px;font-weight:700;"></div>
             </div>
             <div><label>Patient Name *</label><input type="text" id="pName" required placeholder="मरीज़ का नाम" /></div>
             <div><label>Age</label><input type="text" id="pAge" placeholder="जैसे: 28 Y" /></div>
             <div><label>Gender</label><select id="pGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
           </div>
-          <div style="margin-top:8px;"><label>Diagnosis / Notes</label><textarea id="pDiagnosis" placeholder="डायग्नोसिस या नोट्स..."></textarea></div>
+          <div style="margin-top:8px;">
+  <label>Diagnosis / Notes (पुराने में से चुनें या नया टाइप करें)</label>
+  <input type="text" id="pDiagnosis" list="diagDatalist" placeholder="कीवर्ड टाइप करें या लिस्ट से चुनें..." style="margin-bottom:5px;" />
+  <datalist id="diagDatalist"></datalist>
+  <select id="diagQuickSelect" onchange="onDiagDropdownPick(this.value)">
+    <option value="">-- पुराने Diagnosis से चुनें --</option>
+  </select>
+</div>
           <div style="margin-top:8px;">
             <div class="row" style="justify-content:space-between; margin-bottom:6px;">
               <label style="margin:0;">Medicines (Name • Days • Dose • Timing)</label>
@@ -211,16 +233,22 @@
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--purple); font-size:12px;">1. Consultation Payment (कंसल्टेशन फीस)</label>
+            <label style="color:var(--purple); font-size: 0.86rem;">1. Consultation Payment (कंसल्टेशन फीस)</label>
             <div class="kpi-grid">
               <div><label>Amount (₹)</label><input type="number" step="0.01" id="cFee" value="0" /></div>
-              <div><label>Mode</label><select id="cMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div>
+              <div><label>Mode</label><select id="cMode" onchange="toggleSplitBox('c')"><option>Cash</option><option>UPI</option><option>Split</option><option>Card</option><option>Other</option></select></div>
+              <div id="cSplitBox" class="hidden" style="grid-column:1/-1;">
+                <div class="split-grid">
+                  <div><label>Cash (₹)</label><input type="number" step="0.01" id="cCashAmt" value="0" /></div>
+                  <div><label>Online/UPI (₹)</label><input type="number" step="0.01" id="cUpiAmt" value="0" /></div>
+                </div>
+              </div>
               <div><label>Paid To</label><select id="cPaidTo"><option>Cash</option><option>Dr. Gaurav Mahajan</option><option>Dr. Jasjyot Kaur</option><option>Ajay</option><option>HUF</option></select></div>
             </div>
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--rose); font-size:12px;">2. Procedure Payment (प्रोसीजर फीस - Optional)</label>
+            <label style="color:var(--rose); font-size: 0.86rem;">2. Procedure Payment (प्रोसीजर फीस - Optional)</label>
             <div class="grid-2" style="margin-bottom:6px;">
               <div>
                 <label>Procedure Name</label>
@@ -239,16 +267,28 @@
             </div>
             <div class="kpi-grid">
               <div><label>Amount (₹)</label><input type="number" step="0.01" id="pFee" value="0" /></div>
-              <div><label>Mode</label><select id="pMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div>
+              <div><label>Mode</label><select id="pMode" onchange="toggleSplitBox('p')"><option>Cash</option><option>UPI</option><option>Split</option><option>Card</option><option>Other</option></select></div>
+              <div id="pSplitBox" class="hidden" style="grid-column:1/-1;">
+                <div class="split-grid">
+                  <div><label>Cash (₹)</label><input type="number" step="0.01" id="pCashAmt" value="0" /></div>
+                  <div><label>Online/UPI (₹)</label><input type="number" step="0.01" id="pUpiAmt" value="0" /></div>
+                </div>
+              </div>
               <div><label>Paid To</label><select id="pPaidTo"><option>Cash</option><option>Dr. Gaurav Mahajan</option><option>Dr. Jasjyot Kaur</option><option>Ajay</option><option>HUF</option></select></div>
             </div>
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--emerald); font-size:12px;">3. Medicine Payment (दवाई के पैसे)</label>
+            <label style="color:var(--emerald); font-size: 0.86rem;">3. Medicine Payment (दवाई के पैसे)</label>
             <div class="kpi-grid">
               <div><label>Amount (₹)</label><input type="number" step="0.01" id="mFee" value="0" /></div>
-              <div><label>Mode</label><select id="mMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div>
+              <div><label>Mode</label><select id="mMode" onchange="toggleSplitBox('m')"><option>Cash</option><option>UPI</option><option>Split</option><option>Card</option><option>Other</option></select></div>
+              <div id="mSplitBox" class="hidden" style="grid-column:1/-1;">
+                <div class="split-grid">
+                  <div><label>Cash (₹)</label><input type="number" step="0.01" id="mCashAmt" value="0" /></div>
+                  <div><label>Online/UPI (₹)</label><input type="number" step="0.01" id="mUpiAmt" value="0" /></div>
+                </div>
+              </div>
               <div><label>Paid To</label><select id="mPaidTo"><option>Cash</option><option>Dr. Gaurav Mahajan</option><option>Dr. Jasjyot Kaur</option><option>Ajay</option><option>HUF</option></select></div>
             </div>
           </div>
@@ -579,16 +619,95 @@
       markUpdated();
       return j.data;
     }
+
+    const FONT_SCALES = [
+      { code: 'N', label: 'Normal', mult: 1 },
+      { code: 'L', label: 'Large', mult: 1.16 },
+      { code: 'XL', label: 'XL', mult: 1.32 }
+    ];
+    let fontIdx = Number(localStorage.getItem('clinic_rep_font') || 0) || 0;
+    let compactOn = localStorage.getItem('clinic_rep_compact') === '1';
+
+    function applyRepDisplay() {
+      const f = FONT_SCALES[fontIdx % FONT_SCALES.length];
+      document.documentElement.style.fontSize = (14 * f.mult) + 'px';
+      const fb = document.getElementById('fontBtn');
+      if (fb) fb.textContent = '🔤 ' + f.code;
+      document.body.classList.toggle('compact-mode', compactOn);
+      const cb = document.getElementById('compactBtn');
+      if (cb) cb.style.borderColor = compactOn ? 'var(--accent)' : '';
+    }
+    function cycleFontScale() {
+      fontIdx = (fontIdx + 1) % FONT_SCALES.length;
+      localStorage.setItem('clinic_rep_font', String(fontIdx));
+      applyRepDisplay();
+      toast('Font: ' + FONT_SCALES[fontIdx].label);
+    }
+    function toggleCompactMode() {
+      compactOn = !compactOn;
+      localStorage.setItem('clinic_rep_compact', compactOn ? '1' : '0');
+      applyRepDisplay();
+      toast('Compact Mode: ' + (compactOn ? 'ON' : 'OFF'));
+    }
+
+    function applyShiftDoctorDefault() {
+      if (editingRowIndex) return;
+      const hr = new Date().getHours();
+      // 09:00 to 15:59 (9 AM to 4 PM) -> Dr. Jasjyot Kaur; 16:00 to 23:59 (4 PM to 12 AM) -> Dr. Gaurav Mahajan
+      const docSel = document.getElementById('pDoctor');
+      if (!docSel) return;
+      docSel.value = (hr >= 9 && hr < 16) ? 'Dr. Jasjyot Kaur' : 'Dr. Gaurav Mahajan';
+    }
+
+    function toggleSplitBox(prefix) {
+      const mode = document.getElementById(prefix + 'Mode').value;
+      const box = document.getElementById(prefix + 'SplitBox');
+      if (box) box.classList.toggle('hidden', mode !== 'Split');
+    }
+
+    function refreshDiagnosisOptions(patientsList) {
+      const set = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem('ent_past_diagnoses') || '[]');
+        saved.forEach(x => { if (x && x.trim()) set.add(x.trim()); });
+      } catch (e) {}
+      (patientsList || []).forEach(p => {
+        if (p && p.diagnosis && p.diagnosis.trim()) set.add(p.diagnosis.trim());
+      });
+      const arr = Array.from(set).sort((a, b) => a.localeCompare(b));
+      try { localStorage.setItem('ent_past_diagnoses', JSON.stringify(arr.slice(0, 120))); } catch (e) {}
+      const dl = document.getElementById('diagDatalist');
+      const sel = document.getElementById('diagQuickSelect');
+      if (dl) dl.innerHTML = arr.map(d => `<option value="${esc(d)}"></option>`).join('');
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">-- पुराने Diagnosis से चुनें --</option>' +
+          arr.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+        if (cur) sel.value = cur;
+      }
+    }
+    function onDiagDropdownPick(val) {
+      if (!val) return;
+      const inp = document.getElementById('pDiagnosis');
+      if (inp) inp.value = val;
+    }
+
     function toggleOtherProc() {
       document.getElementById('pProcOtherWrap').classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other');
+    }
+    function buildCountOpts(includeHalf, maxN, defaultVal) {
+      let h = includeHalf ? '<option value="Half"' + (String(defaultVal) === 'Half' ? ' selected' : '') + '>Half</option>' : '';
+      for (let i = 1; i <= maxN; i++) {
+        h += '<option value="' + i + '"' + (String(defaultVal) === String(i) ? ' selected' : '') + '>' + i + '</option>';
+      }
+      return h;
     }
     function addMedRow(m) {
       const box = document.getElementById('medRows');
       const div = document.createElement('div');
       div.className = 'med-card';
       div.innerHTML = `<div class="med-grid">
-        <input type="text" class="m-name" list="stockMedList" placeholder="दवा का नाम" value="${esc(m ? m.name : '')}" />
-        <input type="text" class="m-days" placeholder="Days" value="${esc(m ? m.days : '5 Days')}" />
+        <input type="text" class="m-name" list="stockMedList" placeholder="दवा का नाम" value="${esc(m ? m.name : '')}" style="grid-column:span 2;" />
         <select class="m-freq">
           <option value="1-0-1">1-0-1 (सुबह-शाम)</option><option value="1-1-1">1-1-1 (तीन बार)</option>
           <option value="0-0-1">0-0-1 (रात में)</option><option value="1-0-0">1-0-0 (सुबह)</option><option value="SOS">SOS</option>
@@ -600,10 +719,18 @@
           <option value="Before Steam">Before Steam</option><option value="Any Time / Nil">Any Time / Nil</option>
         </select>
         <button type="button" class="btn sm sec" onclick="this.closest('.med-card').remove()">✕</button>
+      </div>
+      <div class="med-row-2">
+        <div><label>Dose Qty</label><select class="m-dose-num">${buildCountOpts(true, 30, m && m.doseNum ? m.doseNum : '1')}</select></div>
+        <div><label>Dose Unit</label><select class="m-dose-unit"><option value="Tablet">Tablet</option><option value="Puff">Puff</option><option value="Puffs">Puffs</option><option value="Drop">Drop</option><option value="ml">ml</option></select></div>
+        <div><label>Duration</label><select class="m-dur-num">${buildCountOpts(false, 30, m && m.durNum ? m.durNum : '5')}</select></div>
+        <div><label>Period</label><select class="m-dur-unit"><option value="Days" selected>Days</option><option value="Week">Week</option><option value="Month">Month</option></select></div>
       </div>`;
       box.appendChild(div);
       if (m && m.frequency) div.querySelector('.m-freq').value = m.frequency;
       if (m && m.timing) div.querySelector('.m-time').value = m.timing;
+      if (m && m.doseUnit) div.querySelector('.m-dose-unit').value = m.doseUnit;
+      if (m && m.durUnit) div.querySelector('.m-dur-unit').value = m.durUnit;
     }
 
     async function lookupRepeatPatient() {
@@ -655,12 +782,12 @@
     function renderTopMeds(list, targetId) {
       const el = document.getElementById(targetId);
       const sorted = [...(list || [])].sort((a, b) => (Number(b.netSale10 || 0) - Number(a.netSale10 || 0))).slice(0, 5);
-      if (!sorted.length) { el.innerHTML = '<span style="color:var(--muted);font-size:12px;">कोई टॉप मेडिसिन डेटा उपलब्ध नहीं है।</span>'; return; }
+      if (!sorted.length) { el.innerHTML = '<span style="color:var(--muted);font-size: 0.86rem;">कोई टॉप मेडिसिन डेटा उपलब्ध नहीं है।</span>'; return; }
       const maxVal = Math.max(...sorted.map(x => Number(x.netSale10 || 0)), 1);
       el.innerHTML = sorted.map((m, idx) => {
         const val = Number(m.netSale10 || 0), pct = Math.max(6, Math.round((val / maxVal) * 100));
         const qtyStr = `${m.strips ? m.strips + ' Strip ' : ''}${m.tablets ? m.tablets + ' Tab' : ''}`.trim();
-        return `<div class="item" style="padding:6px 0;"><div class="row" style="justify-content:space-between;"><span><strong>#${idx + 1} ${esc(m.name)}</strong> <span style="font-size:11px;color:var(--muted);">(${esc(qtyStr || '-')})</span></span><strong style="color:var(--emerald);">${inr(val)}</strong></div><div class="top-bar-wrap"><div class="top-bar-fill" style="width:${pct}%"></div></div></div>`;
+        return `<div class="item" style="padding:6px 0;"><div class="row" style="justify-content:space-between;"><span><strong>#${idx + 1} ${esc(m.name)}</strong> <span style="font-size: 0.79rem;color:var(--muted);">(${esc(qtyStr || '-')})</span></span><strong style="color:var(--emerald);">${inr(val)}</strong></div><div class="top-bar-wrap"><div class="top-bar-fill" style="width:${pct}%"></div></div></div>`;
       }).join('');
     }
     function renderSoldMeds() {
@@ -698,13 +825,13 @@
                 <button class="btn xs sec no-print" style="color:var(--rose);" onclick="deletePatient(${p.rowIndex}, '${esc(p.patientName)}')">🗑️</button>
               </div>
             </div>
-            <div style="font-size:12px;color:var(--purple);margin-top:2px;">👨‍⚕️ ${esc(p.doctorName)} ${p.mobile ? '• 📞 ' + esc(p.mobile) : ''}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Consult: ${inr(p.consultFee)} (${esc(p.consultMode)} → ${esc(p.consultPaidTo)}) | Med: ${inr(p.medAmount)} (${esc(p.medMode)} → ${esc(p.medPaidTo)})</div>
-            ${(p.procFee > 0 || p.procName) ? `<div style="font-size:12px;color:var(--rose);margin-top:2px;">🩺 Procedure: ${esc(p.procName || 'Procedure')} — ${inr(p.procFee)} (${esc(p.procMode)} → ${esc(p.procPaidTo)})</div>` : ''}
+            <div style="font-size: 0.86rem;color:var(--purple);margin-top:2px;">👨‍⚕️ ${esc(p.doctorName)} ${p.mobile ? '• 📞 ' + esc(p.mobile) : ''}</div>
+            <div style="font-size: 0.86rem;color:var(--muted);margin-top:2px;">Consult: ${inr(p.consultFee)} (${esc(p.consultMode)} → ${esc(p.consultPaidTo)}) | Med: ${inr(p.medAmount)} (${esc(p.medMode)} → ${esc(p.medPaidTo)})</div>
+            ${(p.procFee > 0 || p.procName) ? `<div style="font-size: 0.86rem;color:var(--rose);margin-top:2px;">🩺 Procedure: ${esc(p.procName || 'Procedure')} — ${inr(p.procFee)} (${esc(p.procMode)} → ${esc(p.procPaidTo)})</div>` : ''}
             ${p.diagnosis ? `<div style="margin-top:3px;"><strong>Diagnosis:</strong> ${esc(p.diagnosis)}</div>` : ''}
             ${p.medicinesDosage ? `<div style="margin-top:2px;color:var(--emerald);"><strong>Meds:</strong> ${esc(p.medicinesDosage)}</div>` : ''}
           </div>`).join('')
-        : '<span style="color:var(--muted);font-size:13px;">कोई पेशेंट एंट्री नहीं मिली।</span>';
+        : '<span style="color:var(--muted);font-size: 0.93rem;">कोई पेशेंट एंट्री नहीं मिली।</span>';
     }
 
     function editPatient(rowIndex) {
@@ -747,6 +874,8 @@
       document.getElementById('repeatHint').textContent = '';
       document.getElementById('patientForm').reset();
       document.getElementById('pProcOtherWrap').classList.add('hidden');
+      ['c','p','m'].forEach(k => { const sb = document.getElementById(k+'SplitBox'); if (sb) sb.classList.add('hidden'); });
+      applyShiftDoctorDefault();
       document.getElementById('medRows').innerHTML = '';
       addMedRow();
     }
@@ -781,6 +910,7 @@
       renderTopMeds(soldMedsCache, 'topSoldList');
       drawChart(d.recentCollections || []);
       datePatientsCache = d.patients || [];
+      refreshDiagnosisOptions(datePatientsCache);
       renderDatePatients();
     }
 
@@ -801,7 +931,14 @@
       const meds = [];
       document.querySelectorAll('#medRows .med-card').forEach(r => {
         const name = r.querySelector('.m-name').value.trim();
-        if (name) meds.push({ name, days: r.querySelector('.m-days').value.trim(), frequency: r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value });
+        if (name) {
+          const dNum = r.querySelector('.m-dose-num').value;
+          const dUnit = r.querySelector('.m-dose-unit').value;
+          const durNum = r.querySelector('.m-dur-num').value;
+          const durUnit = r.querySelector('.m-dur-unit').value;
+          const daysStr = `${durNum} ${durUnit} (${dNum} ${dUnit})`;
+          meds.push({ name, days: daysStr, doseNum: dNum, doseUnit: dUnit, durNum, durUnit, frequency: r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value });
+        }
       });
       const selProc = document.getElementById('pProcSelect').value;
       const procName = selProc === 'Other' ? document.getElementById('pProcOther').value.trim() : selProc;
@@ -816,13 +953,19 @@
         medicines: meds,
         consultFee: document.getElementById('cFee').value,
         consultMode: document.getElementById('cMode').value,
+        consultCash: document.getElementById('cCashAmt').value,
+        consultOnline: document.getElementById('cUpiAmt').value,
         consultPaidTo: document.getElementById('cPaidTo').value,
         procName,
         procFee: document.getElementById('pFee').value,
         procMode: document.getElementById('pMode').value,
+        procCash: document.getElementById('pCashAmt').value,
+        procOnline: document.getElementById('pUpiAmt').value,
         procPaidTo: document.getElementById('pPaidTo').value,
         medAmount: document.getElementById('mFee').value,
         medMode: document.getElementById('mMode').value,
+        medCash: document.getElementById('mCashAmt').value,
+        medOnline: document.getElementById('mUpiAmt').value,
         medPaidTo: document.getElementById('mPaidTo').value
       };
       try {
@@ -1049,11 +1192,11 @@
               <span><strong>${esc(b.medicineName || b.mrName)}</strong> <span class="${b.isPaid ? 'tag-paid' : 'tag-unpaid'}">${b.isPaid ? 'PAID' : 'UNPAID'}</span></span>
               <span style="color:${b.isPaid ? 'var(--emerald)' : 'var(--rose)'};font-weight:800;">${inr(b.amount)}</span>
             </div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Date: ${esc(b.date || '-')} • MR: ${esc(b.mrName || '-')} • Bill: ${esc(b.billNo || '-')}</div>
-            ${b.isPaid ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Paid: ${esc(b.paymentDateRaw || b.paymentDate || '-')}${b.txnNo ? ' • ' + esc(b.txnNo) : ''}</div>` : ''}
-            ${(b.stockOutDate || b.stockOutDateTime) ? `<div style="font-size:11px;color:var(--rose);margin-top:2px;font-weight:700;">🔴 Stock Out: ${esc(b.stockOutDate || b.stockOutDateTime)}</div>` : ''}
+            <div style="font-size: 0.86rem;color:var(--muted);margin-top:2px;">Date: ${esc(b.date || '-')} • MR: ${esc(b.mrName || '-')} • Bill: ${esc(b.billNo || '-')}</div>
+            ${b.isPaid ? `<div style="font-size: 0.79rem;color:var(--accent);margin-top:2px;">Paid: ${esc(b.paymentDateRaw || b.paymentDate || '-')}${b.txnNo ? ' • ' + esc(b.txnNo) : ''}</div>` : ''}
+            ${(b.stockOutDate || b.stockOutDateTime) ? `<div style="font-size: 0.79rem;color:var(--rose);margin-top:2px;font-weight:700;">🔴 Stock Out: ${esc(b.stockOutDate || b.stockOutDateTime)}</div>` : ''}
          </div>`).join('')
-        : '<span style="color:var(--muted);font-size:13px;">इस फ़िल्टर में कोई बिल नहीं मिला।</span>';
+        : '<span style="color:var(--muted);font-size: 0.93rem;">इस फ़िल्टर में कोई बिल नहीं मिला।</span>';
       if (mrScope === 'filtered') renderMRList();
     }
     function renderMRList() {
@@ -1074,10 +1217,10 @@
       document.getElementById('mrSummaryList').innerHTML = list.length
         ? list.map(m => `<div class="item">
             <div class="row" style="justify-content:space-between;"><strong style="color:var(--accent);">${esc(m.mrName)}</strong><span style="color:var(--emerald);font-weight:800;">Total: ${inr(m.totalAmount)}</span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Bills: ${m.billCount} • Paid: ${inr(m.paidAmount)} • <span style="color:var(--rose);">Unpaid: ${inr(m.unpaidAmount)}</span></div>
-            <div style="font-size:12px;color:var(--text);margin-top:4px;"><strong>Medicines:</strong> ${esc((m.medicines || []).join(', ') || '-')}</div>
+            <div style="font-size: 0.86rem;color:var(--muted);margin-top:2px;">Bills: ${m.billCount} • Paid: ${inr(m.paidAmount)} • <span style="color:var(--rose);">Unpaid: ${inr(m.unpaidAmount)}</span></div>
+            <div style="font-size: 0.86rem;color:var(--text);margin-top:4px;"><strong>Medicines:</strong> ${esc((m.medicines || []).join(', ') || '-')}</div>
           </div>`).join('')
-        : '<span style="color:var(--muted);font-size:13px;">कोई MR डेटा नहीं मिला।</span>';
+        : '<span style="color:var(--muted);font-size: 0.93rem;">कोई MR डेटा नहीं मिला।</span>';
     }
     function renderDuesData(d) {
       document.getElementById('dueUnpaid').textContent = inr(d.totalUnpaid);
@@ -1103,12 +1246,12 @@
         document.getElementById('historyResults').innerHTML = (d.records || []).length
           ? d.records.map(r => `<div class="item">
               <strong style="color:var(--accent);">${esc(r.patientName)}</strong> (${esc(r.date)}) • ${esc(r.doctorName)}<br>
-              <span style="font-size:12px;color:var(--muted);">Consult: ${inr(r.consultFee)} (${esc(r.consultPaidTo)}) | Med: ${inr(r.medAmount)} (${esc(r.medPaidTo)})</span>
-              ${(r.procFee > 0 || r.procName) ? `<div style="font-size:12px;color:var(--rose);"><strong>Procedure:</strong> ${esc(r.procName || 'Procedure')} — ${inr(r.procFee)} (${esc(r.procPaidTo)})</div>` : ''}
+              <span style="font-size: 0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} (${esc(r.consultPaidTo)}) | Med: ${inr(r.medAmount)} (${esc(r.medPaidTo)})</span>
+              ${(r.procFee > 0 || r.procName) ? `<div style="font-size: 0.86rem;color:var(--rose);"><strong>Procedure:</strong> ${esc(r.procName || 'Procedure')} — ${inr(r.procFee)} (${esc(r.procPaidTo)})</div>` : ''}
               ${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}
               ${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}
             </div>`).join('')
-          : '<span style="color:var(--muted);font-size:13px;">कोई रिकॉर्ड नहीं मिला।</span>';
+          : '<span style="color:var(--muted);font-size: 0.93rem;">कोई रिकॉर्ड नहीं मिला।</span>';
       } catch (e) { toast('Search Error: ' + e.message); }
     }
 
@@ -1121,15 +1264,17 @@
     }
 
     applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue');
+    applyRepDisplay();
+    refreshDiagnosisOptions([]);
     updateOnlineStatus();
-    setToday(); addMedRow(); refreshAll();
+    setToday(); applyShiftDoctorDefault(); addMedRow(); refreshAll();
   </script>
   <!-- Hard Reload / App Update Button -->
 <script>
 (function() {
   const btn = document.createElement('button');
   btn.textContent = '⚡ Update App';
-  btn.style.cssText = 'position:fixed;bottom:72px;right:12px;z-index:9999;padding:6px 12px;font-size:12px;font-weight:600;border:none;border-radius:20px;background:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);opacity:0.85;';
+  btn.style.cssText = 'position:fixed;bottom:72px;right:12px;z-index:9999;padding:6px 12px;font-size: 0.86rem;font-weight:600;border:none;border-radius:20px;background:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);opacity:0.85;';
   btn.onclick = async () => {
     btn.textContent = 'Updating...';
     if ('caches' in window) {
