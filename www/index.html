@@ -219,8 +219,13 @@
       <div class="card no-print" id="patientFormCard">
         <div class="head">
           <h3 class="title" id="formTitle">नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)</h3>
-          <button type="button" class="btn xs sec hidden" id="cancelEditBtn" onclick="cancelEdit()">✕ Cancel Edit</button>
+          <div class="row" style="gap:5px;">
+            <button type="button" class="btn xs" style="background:linear-gradient(135deg,#059669,#0284c7);color:#fff;" onclick="triggerAiRxScan()">🤖 AI Rx Scan</button>
+            <button type="button" class="btn xs sec" onclick="openAiRxKeyModal()" title="Set Gemini API Key">🔑 Key</button>
+            <button type="button" class="btn xs sec hidden" id="cancelEditBtn" onclick="cancelEdit()">✕ Cancel Edit</button>
+          </div>
         </div>
+        <div id="aiRxStatusBox" class="hidden" style="margin-bottom:8px;"></div>
         <form id="patientForm" onsubmit="submitPatient(event)">
           <div style="margin-bottom:8px;">
             <label style="color:var(--accent);">Doctor Name (किस डॉक्टर ने देखा) *</label>
@@ -592,6 +597,42 @@
       <div class="row" style="margin-top:10px;">
         <button class="btn" style="flex:1;" onclick="saveMonthAdjustment()">💾 Save Adjustment</button>
         <button class="btn sec" onclick="clearMonthAdjustment()">🗑️ Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN GALLERY INPUT FOR AI RX SCAN -->
+  <input type="file" id="aiRxPhotoInput" accept="image/*" style="display:none;" onchange="handleAiRxPhotoSelected(this)" />
+
+  <!-- IN-APP LIVE CAMERA MODAL (Camera + Gallery) -->
+  <div id="aiRxCamModal" class="modal-bg" onclick="if(event.target===this) closeAiRxCameraModal()">
+    <div class="modal" style="text-align:center;">
+      <div class="head">
+        <h3 class="title">📷 AI Live Rx Camera</h3>
+        <button type="button" class="btn sm sec" onclick="closeAiRxCameraModal()">✕</button>
+      </div>
+      <video id="aiRxCamVideo" autoplay playsinline style="width:100%;max-height:340px;border-radius:10px;background:#000;object-fit:cover;"></video>
+      <div id="aiRxCamStatus" style="font-size:0.8rem;font-weight:700;margin-top:6px;color:var(--muted);">Camera starting...</div>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="btn" style="flex:1.6;background:linear-gradient(135deg,#059669,#10b981);color:#fff;" onclick="captureAiRxCameraPhoto()">📸 Click & Scan</button>
+        <button type="button" class="btn sec" style="flex:0.8;" onclick="pickAiRxPhotoFromGallery()">🖼️ Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEMINI API KEY MODAL -->
+  <div id="aiRxKeyModal" class="modal-bg" onclick="if(event.target===this) closeAiRxKeyModal()">
+    <div class="modal">
+      <div class="head">
+        <h3 class="title">🤖 Gemini AI Scan Setup</h3>
+        <button type="button" class="btn sm sec" onclick="closeAiRxKeyModal()">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px 0;">अपनी Gemini API Key यहाँ पेस्ट करें (यह सिर्फ़ आपके फ़ोन में सेव होगी, GitHub पर नहीं)।</p>
+      <label>🔑 Gemini API Key:</label>
+      <input type="password" id="aiRxApiKeyInput" placeholder="Gemini API key paste karein..." />
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="btn" style="flex:1;" onclick="saveAiRxApiKey()">💾 Save Key</button>
+        <button type="button" class="btn sec" onclick="clearAiRxApiKey()">🗑️ Clear</button>
       </div>
     </div>
   </div>
@@ -1104,6 +1145,195 @@
     }
 
     function refreshAll() { toast('Refreshing data...'); loadDashboard(); loadStock(); loadDues(); if (!document.getElementById('tab-monthly').classList.contains('hidden')) { reportMode === 'monthly' ? loadMonthly() : loadRange(); } }
+
+    // ==========================================
+    // GEMINI AI RX SCAN (DIAGNOSIS + PATIENT + MEDICINES)
+    // ==========================================
+    let aiRxCamStream = null;
+    function getSavedAiRxKey() { try { return (localStorage.getItem('mahajan_gemini_api_key') || '').trim(); } catch (e) { return ''; } }
+    function openAiRxKeyModal() {
+      const inp = document.getElementById('aiRxApiKeyInput');
+      if (inp) inp.value = getSavedAiRxKey();
+      document.getElementById('aiRxKeyModal').classList.add('open');
+    }
+    function closeAiRxKeyModal() { document.getElementById('aiRxKeyModal').classList.remove('open'); }
+    function saveAiRxApiKey() {
+      const val = (document.getElementById('aiRxApiKeyInput').value || '').trim();
+      if (!val) return toast('Kripya valid Gemini API key daalein');
+      try { localStorage.setItem('mahajan_gemini_api_key', val); } catch (e) {}
+      closeAiRxKeyModal();
+      toast('✅ Gemini API Key save ho gayi!');
+    }
+    function clearAiRxApiKey() {
+      try { localStorage.removeItem('mahajan_gemini_api_key'); } catch (e) {}
+      const inp = document.getElementById('aiRxApiKeyInput');
+      if (inp) inp.value = '';
+      toast('🗑️ API Key clear ho gayi');
+    }
+
+    function triggerAiRxScan() {
+      if (!getSavedAiRxKey()) { openAiRxKeyModal(); return; }
+      openAiRxCameraModal();
+    }
+
+    async function openAiRxCameraModal() {
+      const modal = document.getElementById('aiRxCamModal');
+      const st = document.getElementById('aiRxCamStatus');
+      modal.classList.add('open');
+      st.textContent = '📷 Camera start ho raha hai...';
+      try {
+        aiRxCamStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 1600 }, height: { ideal: 1200 } }
+        });
+        document.getElementById('aiRxCamVideo').srcObject = aiRxCamStream;
+        st.textContent = '✅ Parcha saamne rakhein aur "Click & Scan" dabayein (Gallery mein save nahi hoga)';
+      } catch (err) {
+        st.textContent = '⚠️ Camera nahi khula (' + err.message + '). Neeche 🖼️ Gallery button use karein.';
+      }
+    }
+
+    function closeAiRxCameraModal() {
+      if (aiRxCamStream) { aiRxCamStream.getTracks().forEach(t => t.stop()); aiRxCamStream = null; }
+      const vid = document.getElementById('aiRxCamVideo');
+      if (vid) vid.srcObject = null;
+      document.getElementById('aiRxCamModal').classList.remove('open');
+    }
+
+    function pickAiRxPhotoFromGallery() {
+      closeAiRxCameraModal();
+      const inp = document.getElementById('aiRxPhotoInput');
+      if (inp) { inp.value = ''; inp.click(); }
+    }
+
+    function captureAiRxCameraPhoto() {
+      const vid = document.getElementById('aiRxCamVideo');
+      if (!vid || !vid.videoWidth || !vid.videoHeight) return toast('Camera ready nahi hai, 1 sec ruk kar dabayein');
+      const maxDim = 1280;
+      let w = vid.videoWidth, h = vid.videoHeight;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(vid, 0, 0, w, h);
+      const b64 = canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+      closeAiRxCameraModal();
+      runAiRxScanWithBase64(b64);
+    }
+
+    function compressRxImgToBase64(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality || 0.78).split(',')[1]);
+          };
+          img.onerror = () => reject(new Error('Image load failed'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAiRxPhotoSelected(inp) {
+      if (!inp.files || !inp.files[0]) return;
+      try {
+        const b64 = await compressRxImgToBase64(inp.files[0], 1280, 0.78);
+        runAiRxScanWithBase64(b64);
+      } catch (err) { toast('Image error: ' + err.message); }
+    }
+
+    function matchStockMedName(rawName) {
+      const q = String(rawName || '').trim().toLowerCase();
+      if (!q) return '';
+      const list = (stockCache && Array.isArray(stockCache.medicineNames)) ? stockCache.medicineNames : [];
+      if (!list.length) return String(rawName || '').trim();
+      const exact = list.find(n => n.trim().toLowerCase() === q);
+      if (exact) return exact;
+      const sub = list.find(n => { const nl = n.trim().toLowerCase(); return nl.length >= 3 && (nl.includes(q) || q.includes(nl)); });
+      if (sub) return sub;
+      const fw = q.split(/\s+/)[0];
+      if (fw && fw.length >= 4) {
+        const fMatch = list.find(n => n.trim().toLowerCase().includes(fw));
+        if (fMatch) return fMatch;
+      }
+      return String(rawName || '').trim();
+    }
+
+    async function runAiRxScanWithBase64(b64) {
+      const box = document.getElementById('aiRxStatusBox');
+      box.classList.remove('hidden');
+      box.innerHTML = '<div class="info-alert">🤖 AI parcha padh raha hai (Diagnosis + Medicines)... 3-5 sec rukhein...</div>';
+      try {
+        const apiKey = getSavedAiRxKey();
+        if (!apiKey) throw new Error('Gemini API key set nahi hai.');
+        const medList = (stockCache && Array.isArray(stockCache.medicineNames)) ? stockCache.medicineNames.slice(0, 60).join(', ') : '';
+        const promptText = 'You are an ENT clinic prescription OCR assistant in India. Extract patient details, TOP-WRITTEN DIAGNOSIS, and prescribed medicines with exact dosage and duration from this prescription photo. Return ONLY valid JSON with this exact schema: ' +
+          '{"patientName":"string","age":"string","gender":"Male|Female|Other","mobile":"string","diagnosis":"string","medicines":[{"name":"string","frequency":"1-0-1|1-1-1|1-1-1-1|0-0-1|1-0-0|SOS|Custom string","timing":"After Food|Before Breakfast|Before Food|Empty Stomach|At Bedtime|After Steam|Before Steam|Any Time / Nil","doseNum":"1","doseUnit":"Tab|Cap|ml|Drop|Drops|Spray|Puff|Puffs|Sachet","durNum":"5","durUnit":"Days|Week|Month"}]}. ' +
+          'Rules: 1) Carefully read the top section of the prescription for Diagnosis / Chief Complaints (e.g., ASOM, CSOM, Allergic Rhinitis, DNS, Sinusitis, Otitis Externa, Pharyngitis, Vertigo, Wax, etc.) and put it in "diagnosis". ' +
+          '2) Map abbreviations: BD -> "1-0-1", TDS -> "1-1-1", QID -> "1-1-1-1", HS / 0-0-1 -> frequency "0-0-1" & timing "At Bedtime", OD / 1-0-0 -> "1-0-0", SOS -> "SOS". ' +
+          '3) Match medicine names to this clinic inventory list if close: [' + medList + ']. ' +
+          '4) For durations like 7 days -> durNum:"7", durUnit:"Days"; 1 week -> durNum:"1", durUnit:"Week"; 10 days -> durNum:"10", durUnit:"Days".';
+
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(apiKey);
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }],
+            generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) throw new Error((data && data.error && data.error.message) || ('HTTP ' + resp.status));
+        const rawText = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+        const parsed = JSON.parse(rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim());
+        applyAiRxToReportForm(parsed);
+        box.innerHTML = '<div class="info-alert">✅ AI Scan Complete! Diagnosis, Patient Details aur Medicines auto-fill ho gayi hain — check karke Save dabayein.</div>';
+      } catch (err) {
+        box.innerHTML = '<div class="warn-alert">❌ AI Scan Error: ' + esc(err.message) + '</div>';
+      }
+    }
+
+    function applyAiRxToReportForm(d) {
+      if (!d) return;
+      if (d.patientName) document.getElementById('pName').value = String(d.patientName).trim();
+      if (d.age) document.getElementById('pAge').value = String(d.age).trim();
+      if (d.gender && ['Male','Female','Other'].includes(d.gender)) document.getElementById('pGender').value = d.gender;
+      if (d.mobile) {
+        const mob = String(d.mobile).replace(/\D/g, '').slice(-10);
+        if (mob) document.getElementById('pMobile').value = mob;
+      }
+      if (d.diagnosis) document.getElementById('pDiagnosis').value = String(d.diagnosis).trim();
+
+      const meds = Array.isArray(d.medicines) ? d.medicines : [];
+      if (meds.length) {
+        document.getElementById('medRows').innerHTML = '';
+        meds.forEach(m => {
+          if (!m || !m.name) return;
+          addMedRow({
+            name: matchStockMedName(m.name),
+            frequency: m.frequency || '1-0-1',
+            timing: m.timing || 'After Food',
+            doseNum: m.doseNum ? String(m.doseNum) : '1',
+            doseUnit: m.doseUnit || 'Tab',
+            durNum: m.durNum ? String(m.durNum) : '5',
+            durUnit: m.durUnit || 'Days'
+          });
+        });
+      }
+    }
 
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
