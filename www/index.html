@@ -673,7 +673,7 @@
 
     function cacheSet(key, data) { try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
     function cacheGet(key) { try { const raw = localStorage.getItem(CACHE_PREFIX + key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-    function applyTheme(id) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); document.getElementById('modeBtn').textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
+    function applyTheme(id, skipCloud) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); if (!skipCloud) pushReportSettingsToCloud(); document.getElementById('modeBtn').textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
     function toggleQuickMode() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const next = cur.startsWith('light-') ? cur.replace('light-', 'dark-') : cur.replace('dark-', 'light-'); const allIds = [...THEMES.light, ...THEMES.dark].map(t => t.id); applyTheme(allIds.includes(next) ? next : (cur.startsWith('light-') ? 'dark-blue' : 'light-red')); }
     function renderThemePicker() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const mk = list => list.map(t => `<button class="t-chip ${cur === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')"><span class="t-dot" style="background:${t.color};"></span>${t.name}</button>`).join(''); document.getElementById('lightThemesGrid').innerHTML = mk(THEMES.light); document.getElementById('darkThemesGrid').innerHTML = mk(THEMES.dark); }
     function openThemeModal() { renderThemePicker(); document.getElementById('themeModal').classList.add('open'); }
@@ -1046,7 +1046,7 @@
     function getAllRxTemplates() { let custom = {}; try { custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); } catch (e) {} return Object.assign({}, DEFAULT_RX_TEMPLATES, custom); }
     function populateDiagTemplatesDropdown() { const sel = document.getElementById('diagTemplateSel'); if (!sel) return; const all = getAllRxTemplates(); sel.innerHTML = '<option value="">⚡ Favorite Rx Template लोड करें...</option>' + Object.keys(all).map(k => `<option value="${esc(k)}">${esc(k)} (${all[k].length} meds)</option>`).join(''); }
     function applyDiagTemplate(key) { if (!key) return; const all = getAllRxTemplates(); if (!all[key]) return; if (!document.getElementById('pDiagnosis').value.trim()) document.getElementById('pDiagnosis').value = key; document.getElementById('medRows').innerHTML = ''; all[key].forEach(m => addMedRow(m)); toast('✓ Template loaded: ' + key); }
-    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (name) meds.push({ name, frequency: r.querySelector('.m-freq').value === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value, doseNum: r.querySelector('.m-dose-num').value === 'Custom' ? r.querySelector('.m-dose-custom').value.trim() : r.querySelector('.m-dose-num').value, doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateDiagTemplatesDropdown(); toast('✓ Rx Template saved: ' + diag); }
+    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (name) meds.push({ name, frequency: r.querySelector('.m-freq').value === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value, doseNum: r.querySelector('.m-dose-num').value === 'Custom' ? r.querySelector('.m-dose-custom').value.trim() : r.querySelector('.m-dose-num').value, doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
 
     function openPrescriptionModal() {
       const pName = (document.getElementById('pName').value || 'Patient').trim(), pAge = (document.getElementById('pAge').value || '').trim(), pGen = document.getElementById('pGender').value, doc = document.getElementById('pDoctor').value, dt = document.getElementById('reportDate').value, diag = (document.getElementById('pDiagnosis').value || '').trim();
@@ -1079,8 +1079,8 @@
     function getMonthAdjustment() { try { return JSON.parse(localStorage.getItem(getMonthAdjKey()) || 'null'); } catch (e) { return null; } }
     function openAdjustmentModal() { const a = getMonthAdjustment() || { cash: 0, online: 0, pts: 0, note: '' }; document.getElementById('adjCash').value = a.cash || 0; document.getElementById('adjOnline').value = a.online || 0; document.getElementById('adjPts').value = a.pts || 0; document.getElementById('adjNote').value = a.note || ''; document.getElementById('adjModal').classList.add('open'); }
     function closeAdjustmentModal() { document.getElementById('adjModal').classList.remove('open'); }
-    function saveMonthAdjustment() { const obj = { cash: parseFloat(document.getElementById('adjCash').value) || 0, online: parseFloat(document.getElementById('adjOnline').value) || 0, pts: parseInt(document.getElementById('adjPts').value, 10) || 0, note: document.getElementById('adjNote').value.trim() }; localStorage.setItem(getMonthAdjKey(), JSON.stringify(obj)); closeAdjustmentModal(); loadMonthly(); toast('✓ Manual Adjustment saved!'); }
-    function clearMonthAdjustment() { localStorage.removeItem(getMonthAdjKey()); closeAdjustmentModal(); loadMonthly(); toast('Adjustment cleared'); }
+    function saveMonthAdjustment() { const obj = { cash: parseFloat(document.getElementById('adjCash').value) || 0, online: parseFloat(document.getElementById('adjOnline').value) || 0, pts: parseInt(document.getElementById('adjPts').value, 10) || 0, note: document.getElementById('adjNote').value.trim() }; localStorage.setItem(getMonthAdjKey(), JSON.stringify(obj)); closeAdjustmentModal(); pushReportSettingsToCloud(); loadMonthly(); toast('✓ Manual Adjustment saved!'); }
+    function clearMonthAdjustment() { localStorage.removeItem(getMonthAdjKey()); closeAdjustmentModal(); pushReportSettingsToCloud(); loadMonthly(); toast('Adjustment cleared'); }
 
     function renderMonthlyAnalytics(d) {
       const adj = (reportMode === 'monthly') ? getMonthAdjustment() : null;
@@ -1335,13 +1335,59 @@
       }
     }
 
+
+    // ==========================================
+    // CLOUD AUTO-SYNC FOR REPORT APP SETTINGS (App_Settings TAB)
+    // ==========================================
+    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact'];
+    let _repCloudTimer = null;
+
+    function pushReportSettingsToCloud() {
+      if (!navigator.onLine) return;
+      clearTimeout(_repCloudTimer);
+      _repCloudTimer = setTimeout(() => {
+        const settings = {};
+        REPORT_CLOUD_KEYS.forEach(k => {
+          const v = localStorage.getItem(k);
+          if (v !== null) settings[k] = v;
+        });
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('ent_adj_')) settings[k] = localStorage.getItem(k);
+        }
+        apiPost({ action: 'saveAppSettings', settings }).catch(() => {});
+      }, 800);
+    }
+
+    async function syncReportSettingsFromCloud() {
+      if (!navigator.onLine) return;
+      try {
+        const data = await apiGet({ action: 'fetchAppSettings' });
+        if (!data || typeof data !== 'object') return;
+        let changed = false;
+        Object.keys(data).forEach(k => {
+          if (REPORT_CLOUD_KEYS.includes(k) || k.startsWith('ent_adj_')) {
+            if (data[k] !== undefined && data[k] !== null && data[k] !== '' && localStorage.getItem(k) !== String(data[k])) {
+              localStorage.setItem(k, String(data[k]));
+              changed = true;
+            }
+          }
+        });
+        if (changed) {
+          populateDiagTemplatesDropdown();
+          refreshDiagnosisOptions([]);
+          applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
+        }
+      } catch (e) {}
+    }
+
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
     applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue');
     applyRepDisplay();
     refreshDiagnosisOptions([]);
     updateOnlineStatus();
-    setToday(); applyShiftDoctorDefault(); addMedRow(); refreshAll();
+    setToday(); applyShiftDoctorDefault(); addMedRow(); refreshAll(); syncReportSettingsFromCloud();
   </script>
   <!-- Hard Reload / App Update Button -->
   <script>
