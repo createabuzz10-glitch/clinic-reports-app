@@ -191,10 +191,7 @@
         <div style="overflow-x:auto;"><table><thead><tr><th>Medicine</th><th>Qty</th><th>MRP Val</th><th>10% Sale</th></tr></thead><tbody id="soldMedsBody"></tbody></table></div>
       </div>
 
-      <div class="card">
-        <div class="head"><h3 class="title">Recent Sales vs Cash</h3><span class="pill" id="chartHint">Tap bar</span></div>
-        <canvas id="salesCanvas" class="chart" height="165" onclick="handleChartClick(event)"></canvas>
-      </div>
+
 
       <div class="card no-print" id="patientFormCard">
         <div class="head">
@@ -695,12 +692,34 @@
     function toggleOtherProc() {
       document.getElementById('pProcOtherWrap').classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other');
     }
-    function buildCountOpts(includeHalf, maxN, defaultVal) {
+    function buildCountOpts(includeHalf, maxN, defaultVal, includeCustom) {
       let h = includeHalf ? '<option value="Half"' + (String(defaultVal) === 'Half' ? ' selected' : '') + '>Half</option>' : '';
       for (let i = 1; i <= maxN; i++) {
         h += '<option value="' + i + '"' + (String(defaultVal) === String(i) ? ' selected' : '') + '>' + i + '</option>';
       }
+      if (includeCustom) {
+        h += '<option value="Custom"' + (String(defaultVal) === 'Custom' ? ' selected' : '') + '>Custom</option>';
+      }
       return h;
+    }
+    function onMedFreqChange(sel) {
+      const card = sel.closest('.med-card');
+      if (!card) return;
+      const val = sel.value;
+      const isSos = (val === 'SOS');
+      const isCustom = (val === 'Custom');
+      const customWrap = card.querySelector('.m-freq-custom-wrap');
+      if (customWrap) customWrap.classList.toggle('hidden', !isCustom);
+      const durWrap = card.querySelector('.m-dur-wrap');
+      const perWrap = card.querySelector('.m-per-wrap');
+      if (durWrap) durWrap.classList.toggle('hidden', isSos);
+      if (perWrap) perWrap.classList.toggle('hidden', isSos);
+    }
+    function onMedDoseQtyChange(sel) {
+      const card = sel.closest('.med-card');
+      if (!card) return;
+      const customInp = card.querySelector('.m-dose-custom');
+      if (customInp) customInp.classList.toggle('hidden', sel.value !== 'Custom');
     }
     function addMedRow(m) {
       const box = document.getElementById('medRows');
@@ -708,9 +727,14 @@
       div.className = 'med-card';
       div.innerHTML = `<div class="med-grid">
         <input type="text" class="m-name" list="stockMedList" placeholder="दवा का नाम" value="${esc(m ? m.name : '')}" style="grid-column:span 2;" />
-        <select class="m-freq">
-          <option value="1-0-1">1-0-1 (सुबह-शाम)</option><option value="1-1-1">1-1-1 (तीन बार)</option>
-          <option value="0-0-1">0-0-1 (रात में)</option><option value="1-0-0">1-0-0 (सुबह)</option><option value="SOS">SOS</option>
+        <select class="m-freq" onchange="onMedFreqChange(this)">
+          <option value="1-0-1">1-0-1 (दो बार / सुबह-शाम)</option>
+          <option value="1-1-1">1-1-1 (तीन बार / TDS)</option>
+          <option value="1-1-1-1">1-1-1-1 (चार बार / QID)</option>
+          <option value="0-0-1">0-0-1 (रात में)</option>
+          <option value="1-0-0">1-0-0 (सुबह)</option>
+          <option value="SOS">SOS (ज़रूरत पड़ने पर)</option>
+          <option value="Custom">Custom (खुद लिखें)</option>
         </select>
         <select class="m-time">
           <option value="After Food">After Food</option><option value="Before Breakfast">Before Breakfast</option>
@@ -720,17 +744,48 @@
         </select>
         <button type="button" class="btn sm sec" onclick="this.closest('.med-card').remove()">✕</button>
       </div>
+      <div class="m-freq-custom-wrap hidden" style="margin-top:6px;">
+        <input type="text" class="m-freq-custom" placeholder="Custom Dosage लिखें (जैसे: 2-2-2, हर 6 घंटे, हफ्ते में 1 बार)" />
+      </div>
       <div class="med-row-2">
-        <div><label>Dose Qty</label><select class="m-dose-num">${buildCountOpts(true, 30, m && m.doseNum ? m.doseNum : '1')}</select></div>
-        <div><label>Dose Unit</label><select class="m-dose-unit"><option value="Tablet">Tablet</option><option value="Puff">Puff</option><option value="Puffs">Puffs</option><option value="Drop">Drop</option><option value="ml">ml</option></select></div>
-        <div><label>Duration</label><select class="m-dur-num">${buildCountOpts(false, 30, m && m.durNum ? m.durNum : '5')}</select></div>
-        <div><label>Period</label><select class="m-dur-unit"><option value="Days" selected>Days</option><option value="Week">Week</option><option value="Month">Month</option></select></div>
+        <div>
+          <label>Dose Qty</label>
+          <select class="m-dose-num" onchange="onMedDoseQtyChange(this)">${buildCountOpts(true, 10, m && m.doseNum ? m.doseNum : '1', true)}</select>
+          <input type="text" class="m-dose-custom hidden" placeholder="जैसे: 3.5, 4.5" style="margin-top:4px;" />
+        </div>
+        <div>
+          <label>Dose Unit</label>
+          <select class="m-dose-unit">
+            <option value="Tab">Tab</option>
+            <option value="Cap">Cap</option>
+            <option value="ml">ml</option>
+            <option value="Drop">Drop</option>
+            <option value="Drops">Drops</option>
+            <option value="Spray">Spray</option>
+            <option value="Puff">Puff</option>
+            <option value="Puffs">Puffs</option>
+            <option value="Sachet">Sachet</option>
+          </select>
+        </div>
+        <div class="m-dur-wrap"><label>Duration</label><select class="m-dur-num">${buildCountOpts(false, 30, m && m.durNum ? m.durNum : '5', false)}</select></div>
+        <div class="m-per-wrap"><label>Period</label><select class="m-dur-unit"><option value="Days" selected>Days</option><option value="Week">Week</option><option value="Month">Month</option></select></div>
       </div>`;
       box.appendChild(div);
-      if (m && m.frequency) div.querySelector('.m-freq').value = m.frequency;
+      const freqSel = div.querySelector('.m-freq');
+      if (m && m.frequency) {
+        const stdFreqs = Array.from(freqSel.options).map(o => o.value);
+        if (stdFreqs.includes(m.frequency)) {
+          freqSel.value = m.frequency;
+        } else {
+          freqSel.value = 'Custom';
+          div.querySelector('.m-freq-custom').value = m.frequency;
+        }
+      }
       if (m && m.timing) div.querySelector('.m-time').value = m.timing;
       if (m && m.doseUnit) div.querySelector('.m-dose-unit').value = m.doseUnit;
       if (m && m.durUnit) div.querySelector('.m-dur-unit').value = m.durUnit;
+      onMedFreqChange(freqSel);
+      onMedDoseQtyChange(div.querySelector('.m-dose-num'));
     }
 
     async function lookupRepeatPatient() {
@@ -751,7 +806,9 @@
 
     function drawChart(items) {
       recentChartItems = items || [];
-      const c = document.getElementById('salesCanvas'), dpr = window.devicePixelRatio || 1;
+      const c = document.getElementById('salesCanvas');
+      if (!c) return;
+      const dpr = window.devicePixelRatio || 1;
       const w = Math.max(300, c.getBoundingClientRect().width || 500), h = 165;
       c.width = w * dpr; c.height = h * dpr;
       const ctx = c.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
@@ -932,12 +989,16 @@
       document.querySelectorAll('#medRows .med-card').forEach(r => {
         const name = r.querySelector('.m-name').value.trim();
         if (name) {
-          const dNum = r.querySelector('.m-dose-num').value;
+          const freqVal = r.querySelector('.m-freq').value;
+          const finalFreq = (freqVal === 'Custom') ? (r.querySelector('.m-freq-custom').value.trim() || 'Custom') : freqVal;
+          const isSos = (freqVal === 'SOS');
+          const dNumSel = r.querySelector('.m-dose-num').value;
+          const dNum = (dNumSel === 'Custom') ? (r.querySelector('.m-dose-custom').value.trim() || '1') : dNumSel;
           const dUnit = r.querySelector('.m-dose-unit').value;
-          const durNum = r.querySelector('.m-dur-num').value;
-          const durUnit = r.querySelector('.m-dur-unit').value;
-          const daysStr = `${durNum} ${durUnit} (${dNum} ${dUnit})`;
-          meds.push({ name, days: daysStr, doseNum: dNum, doseUnit: dUnit, durNum, durUnit, frequency: r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value });
+          const durNum = isSos ? '' : r.querySelector('.m-dur-num').value;
+          const durUnit = isSos ? '' : r.querySelector('.m-dur-unit').value;
+          const daysStr = isSos ? `(${dNum} ${dUnit})` : `${durNum} ${durUnit} (${dNum} ${dUnit})`;
+          meds.push({ name, days: daysStr, doseNum: dNum, doseUnit: dUnit, durNum, durUnit, frequency: finalFreq, timing: r.querySelector('.m-time').value });
         }
       });
       const selProc = document.getElementById('pProcSelect').value;
