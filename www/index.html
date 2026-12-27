@@ -130,6 +130,246 @@
     .shift-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.82rem; }
     .shift-card b { color:var(--accent); display:block; margin-bottom:4px; }
 
+
+    /* === UPGRADED VISUAL DASHBOARD POLISH === */
+    .kpi-grid { gap: 10px; }
+    .kpi {
+      background: linear-gradient(145deg, var(--surface2), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 11px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      transition: transform .16s ease, border-color .2s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .kpi-v { font-size: 1.32rem; letter-spacing: -0.3px; }
+    .card {
+      border-radius: 18px;
+      padding: 15px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .doc-vis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 560px) { .doc-vis-grid { grid-template-columns: 1fr; } }
+    .doc-vis-card {
+      background: linear-gradient(160deg, var(--surface2), rgba(2,6,23,0.45));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-vis-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3.5px;
+    }
+    .doc-vis-card.morn::before { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .doc-vis-card.eve::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .doc-vis-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .doc-vis-name { font-weight: 800; font-size: 0.92rem; color: var(--text); }
+    .doc-vis-badge {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--accent);
+    }
+    .doc-vis-amt { font-size: 1.35rem; font-weight: 900; color: var(--emerald); margin: 2px 0 6px; }
+    .mode-pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mode-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .mode-pill.cash { color: var(--emerald); border-color: rgba(52,211,153,0.4); background: rgba(16,185,129,0.12); }
+    .mode-pill.upi { color: var(--accent); border-color: rgba(34,211,238,0.4); background: rgba(34,211,238,0.12); }
+    .split-bar { height: 12px; border-radius: 999px; background: var(--surface2); }
+    table { border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; }
+    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .doc-progress-wrap { height: 7px; border-radius: 99px; background: var(--surface); overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
+    .doc-progress-fill { height: 100%; border-radius: 99px; transition: width .45s ease; }
+    .doc-progress-fill.morn { background: linear-gradient(90deg, #fbbf24, #f97316); }
+    .doc-progress-fill.eve { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+
+
+    /* === GLOBAL VISUAL DASHBOARD POLISH (ALL TABS) === */
+    .container { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+    header {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.32);
+      border-bottom: 1px solid rgba(148,163,184,0.28);
+    }
+    .card {
+      background: linear-gradient(165deg, var(--surface), rgba(15,23,42,0.88));
+      border-radius: 18px;
+      padding: 15px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.26);
+      position: relative;
+      overflow: hidden;
+    }
+    .head {
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(148,163,184,0.22);
+    }
+    .title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.14), rgba(52,211,153,0.12));
+      border: 1px solid rgba(34,211,238,0.32);
+      color: var(--accent);
+    }
+
+    /* OPD Form & Input Polish */
+    .pay-box {
+      background: linear-gradient(155deg, var(--surface2), rgba(2,6,23,0.35));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    .med-card {
+      background: linear-gradient(155deg, var(--surface2), rgba(2,6,23,0.28));
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--purple);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.16);
+    }
+    .q-fee-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      transition: all .15s ease;
+    }
+    .q-fee-btn:hover, .q-fee-btn:active {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: transparent;
+    }
+
+    /* Rich Cards for Patient Lists, Bill History, MR Dues & Stock-In Bills */
+    #datePatientsList .item,
+    #histTabResults .item,
+    #billsList .item,
+    #mrSummaryList .item,
+    #upcomingDuesList .item,
+    #mrMonthCmpList .item {
+      background: linear-gradient(155deg, var(--surface2), rgba(2,6,23,0.32));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    #billsList .item { border-left-color: var(--purple); }
+    #mrSummaryList .item { border-left-color: var(--emerald); }
+    #upcomingDuesList .item { border-left-color: var(--rose); }
+    #datePatientsList .item:hover,
+    #histTabResults .item:hover,
+    #billsList .item:hover,
+    #mrSummaryList .item:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* Badges for Paid / Unpaid / Bills */
+    .tag-paid {
+      background: rgba(16,185,129,0.18);
+      border: 1px solid rgba(52,211,153,0.45);
+      color: var(--emerald);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .tag-unpaid {
+      background: rgba(244,63,94,0.18);
+      border: 1px solid rgba(251,113,133,0.45);
+      color: var(--rose);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* Segmented Toggle Buttons & Action Buttons */
+    .seg-row, .seg-row-3 {
+      background: var(--input-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn { border: none; border-radius: 9px; padding: 8px 6px; transition: all .18s ease; }
+    .seg-btn.active { box-shadow: 0 3px 10px rgba(0,0,0,0.28); }
+    .btn { border-radius: 11px; transition: transform .12s ease, opacity .15s ease; }
+    .btn:active { transform: scale(0.97); }
+    .drawer-btn {
+      border-radius: 12px;
+      padding: 12px 13px;
+      transition: transform .12s ease, border-color .15s ease;
+    }
+    .drawer-btn:hover { border-color: var(--accent); transform: translateX(2px); }
+
+    /* Table Header & Zebra Polish */
+    table {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th {
+      background: linear-gradient(180deg, var(--surface2), rgba(2,6,23,0.45));
+      padding: 9px 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td { padding: 8px 7px; }
+    tbody tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+    tbody tr:hover td { background: rgba(34,211,238,0.06); }
+
+    /* Light-mode surface adjustments */
+    [data-theme^="light-"] .card {
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.07);
+    }
+    [data-theme^="light-"] .pay-box,
+    [data-theme^="light-"] .med-card,
+    [data-theme^="light-"] #datePatientsList .item,
+    [data-theme^="light-"] #histTabResults .item,
+    [data-theme^="light-"] #billsList .item,
+    [data-theme^="light-"] #mrSummaryList .item,
+    [data-theme^="light-"] #upcomingDuesList .item,
+    [data-theme^="light-"] #mrMonthCmpList .item {
+      background: var(--surface2);
+      box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    }
+
   </style>
 </head>
 <body>
@@ -147,7 +387,7 @@
     </div>
     <button class="drawer-btn active" data-drawer-tab="daily" onclick="switchTab('daily'); closeSideDrawer();">🏠 Home (Date Data)<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="opd" onclick="switchTab('opd'); closeSideDrawer();">🩺 New Patient / OPD &amp; Rx<span>›</span></button>
-    <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill &amp; Search History<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill History &amp; Search<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="monthly" onclick="switchTab('monthly'); closeSideDrawer();">📅 Reports<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="stock" onclick="switchTab('stock'); closeSideDrawer();">💊 Stock<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="dues" onclick="switchTab('dues'); closeSideDrawer();">📦 MR Dues<span>›</span></button>
@@ -218,17 +458,29 @@
           <span>☀️ Morning Shift: <strong id="dShiftMorn">0 pts • ₹0</strong></span>
           <span>🌙 Evening Shift: <strong id="dShiftEve">0 pts • ₹0</strong></span>
         </div>
-        <div class="shift-breakdown-grid" id="dailyShiftDetailGrid">
-          <div class="shift-card"><b>☀️ Morning (12:00 AM – 3:00 PM)</b><span id="dMornDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>🌙 Evening (3:00 PM – 11:59 PM)</b><span id="dEveDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>📊 Time-Shift Total</b><span id="dShiftTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-        </div>
-        <div class="shift-breakdown-grid" id="dailyDocShiftDetailGrid" style="margin-top:6px;">
-          <div class="shift-card"><b>☀️ Dr. Jasjyot Kaur (Morning)</b><span id="dDocJasDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>🌙 Dr. Gaurav Mahajan (Evening)</b><span id="dDocGauDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>👨‍⚕️ Doctor-Shift Total</b><span id="dDocTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+        <div class="doc-vis-grid" id="dailyDocShiftDetailGrid">
+          <div class="doc-vis-card morn">
+            <div class="doc-vis-head">
+              <span class="doc-vis-name">☀️ Dr. Jasjyot Kaur</span>
+              <span class="doc-vis-badge" id="dDocJasPts">Morning</span>
+            </div>
+            <div class="doc-vis-amt" id="dDocJasTotal">₹0</div>
+            <div class="mode-pill-row" id="dDocJasDetail"></div>
+            <div class="doc-progress-wrap"><div class="doc-progress-fill morn" id="dDocJasBar" style="width:0%"></div></div>
+          </div>
+          <div class="doc-vis-card eve">
+            <div class="doc-vis-head">
+              <span class="doc-vis-name">🌙 Dr. Gaurav Mahajan</span>
+              <span class="doc-vis-badge" id="dDocGauPts">Evening</span>
+            </div>
+            <div class="doc-vis-amt" id="dDocGauTotal">₹0</div>
+            <div class="mode-pill-row" id="dDocGauDetail"></div>
+            <div class="doc-progress-wrap"><div class="doc-progress-fill eve" id="dDocGauBar" style="width:0%"></div></div>
+          </div>
         </div>
       </div>
+
+
 
       <div class="card">
         <div class="head"><h3 class="title">👨‍⚕️ Daily Doctor-Wise Breakup</h3><span class="pill">Dr. Gaurav • Dr. Jasjyot</span></div>
@@ -395,26 +647,11 @@
     <!-- TAB HISTORY: BILL HISTORY & PATIENT SEARCH -->
     <section id="tab-history" class="hidden">
       <div class="card">
-        <div class="head">
-          <h3 class="title">📜 Bill History &amp; Patient Search</h3>
-          <span class="pill" id="histTabPill">0 records</span>
-        </div>
+        <div class="head"><h3 class="title">📜 Bill History &amp; Patient Search</h3><span class="pill" id="histTabPill">Search &amp; History</span></div>
         <div class="row">
-          <input type="text" id="historyQuery" placeholder="Invoice #, नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
+          <input type="text" id="histTabQuery" placeholder="नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
           <button class="btn sm pur" onclick="searchHistoryTab()">Search</button>
-          <button class="btn sm sec" onclick="resetHistoryFilters()">All</button>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <div><label>From Date</label><input type="date" id="histFrom" onchange="applyHistoryFilters()" /></div>
-          <div><label>To Date</label><input type="date" id="histTo" onchange="applyHistoryFilters()" /></div>
-        </div>
-        <div class="row" style="margin-top:6px;">
-          <select id="histDoctorSel" onchange="applyHistoryFilters()" style="flex:1;">
-            <option value="">All Doctors</option>
-            <option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option>
-            <option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option>
-          </select>
-          <button class="btn xs sec" onclick="resetHistoryFilters()">Reset Filters</button>
+          <button class="btn sm sec" onclick="document.getElementById('histTabQuery').value=''; loadRecentHistoryTab();">All</button>
         </div>
         <div id="histTabChips" class="row" style="margin-top:6px;gap:5px;"></div>
         <div id="histTabResults" style="margin-top:8px;"></div>
@@ -644,6 +881,13 @@
         </div>
         <input type="text" id="mrFilter" class="no-print" oninput="renderMRList()" placeholder="MR या कंपनी का नाम खोजें..." style="margin-bottom:8px;" />
         <div id="mrSummaryList"></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="head"><h3 class="title">Search Past Patient History & Timeline</h3><span class="pill" id="diagCountPill">Timeline</span></div>
+        <div class="row"><input type="text" id="historyQuery" placeholder="नाम, मोबाइल, प्रोसीजर, डॉक्टर या डायग्नोसिस..." style="flex:1;" /><button class="btn sm pur" onclick="searchHistory()">Search</button></div>
+        <div id="diagSummaryChips" class="row" style="margin-top:6px;gap:5px;"></div>
+        <div id="historyResults" style="margin-top:8px;"></div>
       </div>
     </section>
   </div>
@@ -1223,14 +1467,27 @@
         addLeg(p.procFee, p.procMode, p.procPaidTo, dBucket);
         addLeg(p.medAmount, p.medMode, p.medPaidTo, dBucket);
       });
-      const mEl = document.getElementById('dMornDetail'), eEl = document.getElementById('dEveDetail'), tEl = document.getElementById('dShiftTotDetail');
-      if (mEl) mEl.textContent = `Cash: ${inr(sAgg.morn.cash)} • UPI: ${inr(sAgg.morn.upi)} • HO: ${inr(sAgg.morn.ho)}`;
-      if (eEl) eEl.textContent = `Cash: ${inr(sAgg.eve.cash)} • UPI: ${inr(sAgg.eve.upi)} • HO: ${inr(sAgg.eve.ho)}`;
-      if (tEl) tEl.textContent = `Cash: ${inr(sAgg.morn.cash+sAgg.eve.cash)} • UPI: ${inr(sAgg.morn.upi+sAgg.eve.upi)} • HO: ${inr(sAgg.morn.ho+sAgg.eve.ho)}`;
-      const djEl = document.getElementById('dDocJasDetail'), dgEl = document.getElementById('dDocGauDetail'), dtEl = document.getElementById('dDocTotDetail');
-      if (djEl) djEl.textContent = `Cash: ${inr(dAgg.jas.cash)} • UPI: ${inr(dAgg.jas.upi)} • HO: ${inr(dAgg.jas.ho)}`;
-      if (dgEl) dgEl.textContent = `Cash: ${inr(dAgg.gau.cash)} • UPI: ${inr(dAgg.gau.upi)} • HO: ${inr(dAgg.gau.ho)}`;
-      if (dtEl) dtEl.textContent = `Cash: ${inr(dAgg.jas.cash+dAgg.gau.cash)} • UPI: ${inr(dAgg.jas.upi+dAgg.gau.upi)} • HO: ${inr(dAgg.jas.ho+dAgg.gau.ho)}`;
+      const fmtModePills = (b) => {
+        const pills = [];
+        if ((Number(b.cash) || 0) > 0) pills.push(`<span class="mode-pill cash">💵 Cash ${inr(b.cash)}</span>`);
+        if ((Number(b.upi) || 0) > 0) pills.push(`<span class="mode-pill upi">📲 UPI ${inr(b.upi)}</span>`);
+        return pills.length ? pills.join('') : '<span style="font-size:0.78rem;color:var(--muted);">No payments yet</span>';
+      };
+      const jasTot = (Number(dAgg.jas.cash) || 0) + (Number(dAgg.jas.upi) || 0);
+      const gauTot = (Number(dAgg.gau.cash) || 0) + (Number(dAgg.gau.upi) || 0);
+      const bothTot = Math.max(jasTot + gauTot, 1);
+      const djEl = document.getElementById('dDocJasDetail'), dgEl = document.getElementById('dDocGauDetail');
+      if (djEl) djEl.innerHTML = fmtModePills(dAgg.jas);
+      if (dgEl) dgEl.innerHTML = fmtModePills(dAgg.gau);
+      const djT = document.getElementById('dDocJasTotal'), dgT = document.getElementById('dDocGauTotal');
+      if (djT) djT.textContent = inr(jasTot);
+      if (dgT) dgT.textContent = inr(gauTot);
+      const djB = document.getElementById('dDocJasBar'), dgB = document.getElementById('dDocGauBar');
+      if (djB) djB.style.width = Math.round((jasTot / bothTot) * 100) + '%';
+      if (dgB) dgB.style.width = Math.round((gauTot / bothTot) * 100) + '%';
+      const djP = document.getElementById('dDocJasPts'), dgP = document.getElementById('dDocGauPts');
+      if (djP) djP.textContent = `Morning • ${morn.patients || 0} pts`;
+      if (dgP) dgP.textContent = `Evening • ${eve.patients || 0} pts`;
       const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
       if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
@@ -1555,13 +1812,11 @@
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
       window.location.replace(window.location.origin + window.location.pathname + '?v=' + Date.now());
     }
-    
     let historyCacheAll = [];
     let histShowAll = false;
     let histCurrentDoctor = '';
     let histDateFrom = '';
     let histDateTo = '';
-
     function collectLocalCachedPatients() {
       const out = [];
       const seen = new Set();
@@ -1584,7 +1839,6 @@
       } catch (e) {}
       return out;
     }
-
     async function fetchHistoryRecordsSmart(q) {
       const query = String(q || '').trim().toLowerCase();
       let recs = [];
@@ -1607,9 +1861,9 @@
       if (!recs.length && historyCacheAll.length) recs = historyCacheAll;
       const localPts = collectLocalCachedPatients();
       if (localPts.length) {
-        const existingKeys = new Set(recs.map(r => `${r.date || ''}|${r.patientName || r.name || ''}|${r.mobile || r.phone || ''}|${r.billNo || ''}`));
+        const existingKeys = new Set(recs.map(r => `${r.date || ''}|${r.patientName || r.name || ''}|${r.mobile || r.phone || ''}`));
         localPts.forEach(p => {
-          const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}|${p.billNo || ''}`;
+          const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}`;
           if (!existingKeys.has(key)) recs.push(p);
         });
       }
@@ -1624,40 +1878,13 @@
         recs = recs.filter(r => {
           const blob = [
             r.patientName, r.name, r.mobile, r.phone, r.doctorName, r.diagnosis,
-            r.procName, r.medicinesDosage, r.billNo, r.recNo, r.date
+            r.procName, r.medicinesDosage, r.billNo, r.date
           ].map(x => String(x || '').toLowerCase()).join(' ');
           return blob.includes(query);
         });
       }
       return recs;
     }
-
-    function applyHistoryFilters() {
-      const fEl = document.getElementById('histFrom');
-      const tEl = document.getElementById('histTo');
-      const dEl = document.getElementById('histDoctorSel');
-      histDateFrom = fEl ? fEl.value : '';
-      histDateTo = tEl ? tEl.value : '';
-      histCurrentDoctor = dEl ? dEl.value : '';
-      renderHistoryInto(historyCacheAll, 'histTabResults', 'histTabChips', 'histTabPill');
-    }
-
-    function resetHistoryFilters() {
-      histDateFrom = '';
-      histDateTo = '';
-      histCurrentDoctor = '';
-      histShowAll = false;
-      const qEl = document.getElementById('historyQuery');
-      const fEl = document.getElementById('histFrom');
-      const tEl = document.getElementById('histTo');
-      const dEl = document.getElementById('histDoctorSel');
-      if (qEl) qEl.value = '';
-      if (fEl) fEl.value = '';
-      if (tEl) tEl.value = '';
-      if (dEl) dEl.value = '';
-      loadRecentHistoryTab();
-    }
-
     async function loadRecentHistoryTab() {
       const box = document.getElementById('histTabResults');
       if (!box) return;
@@ -1671,18 +1898,11 @@
       const recs = await fetchHistoryRecordsSmart('');
       renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
-
     async function searchHistoryTab() {
-      const qEl = document.getElementById('historyQuery');
-      const q = qEl ? qEl.value.trim() : '';
+      const q = (document.getElementById('histTabQuery').value || '').trim();
       const recs = await fetchHistoryRecordsSmart(q);
       renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
-
-    async function searchHistory() {
-      await searchHistoryTab();
-    }
-
     function renderHistoryInto(recs, resId, chipsId, pillId) {
       let filtered = [...(recs || [])];
       if (histCurrentDoctor) filtered = filtered.filter(r => String(r.doctorName || '').toLowerCase().includes(histCurrentDoctor.toLowerCase()));
@@ -1697,21 +1917,14 @@
       const rowsHtml = sorted.slice(0, limit).map((r, i) => {
         const pName = r.patientName || r.name || 'Patient';
         const mob = r.mobile || r.phone || '';
-        const inv = r.billNo || r.recNo || '';
         const tot = r.totalPaid ?? ((Number(r.consultFee)||0) + (Number(r.procFee)||0) + (Number(r.medAmount)||0));
-        return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;">
-          <strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''} ${inv ? '• 🧾 ' + esc(inv) : ''}<br>
-          <span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>
-          ${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}
-          ${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}
-        </div>`;
+        return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`;
       }).join('');
       const moreBtn = (!histShowAll && sorted.length > 120)
         ? `<button class="btn sm sec" style="width:100%;margin-top:8px;" onclick="histShowAll=true; renderHistoryInto(historyCacheAll, 'histTabResults', 'histTabChips', 'histTabPill');">Show All ${sorted.length} Records</button>`
         : '';
       box.innerHTML = sorted.length ? (rowsHtml + moreBtn) : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
     }
-
 
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
