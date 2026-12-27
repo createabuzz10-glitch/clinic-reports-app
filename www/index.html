@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mahajan ENT Clinic — Reports & OPD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Mukta:wght@400;600;700;800&family=Hind:wght@400;600;700&family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Montserrat:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Rubik:wght@400;600;700&family=Work+Sans:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@600;700&family=Lora:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Fira+Code:wght@500;700&family=Space+Grotesk:wght@500;700&family=Outfit:wght@500;700;800&family=Manrope:wght@500;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg:#070b14; --grid:rgba(56,189,248,0.06); --surface:rgba(15,23,42,0.94);
@@ -491,6 +494,72 @@
       border: 1px solid rgba(251,191,36,0.4);
     }
 
+
+    /* === ACCOUNT-WISE BREAKDOWN PILLS (SHIFT CARDS + PROCEDURE + MONTHLY) === */
+    .acc-breakdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .acc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(2,6,23,0.45);
+      color: var(--text);
+    }
+    .acc-pill.huf { color: var(--amber); border-color: rgba(251,191,36,0.48); background: rgba(251,191,36,0.14); }
+    .acc-pill.ajay { color: var(--purple); border-color: rgba(192,132,252,0.48); background: rgba(192,132,252,0.14); }
+    .acc-pill.jas { color: var(--accent); border-color: rgba(34,211,238,0.48); background: rgba(34,211,238,0.14); }
+    .acc-pill.gau { color: var(--indigo); border-color: rgba(129,140,248,0.48); background: rgba(129,140,248,0.14); }
+    .acc-pill.cash { color: var(--emerald); border-color: rgba(52,211,153,0.48); background: rgba(16,185,129,0.14); }
+    .doc-shift-acc-box {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148,163,184,0.24);
+    }
+    .doc-shift-acc-title {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+
+    /* === EXTRA 12 THEMES (TOTAL 24) === */
+    [data-theme="dark-neon"] { --bg:#050816; --grid:rgba(59,130,246,0.08); --surface:rgba(11,18,38,0.96); --surface2:rgba(20,32,66,0.9); --input-bg:#040712; --header-bg:rgba(7,12,28,0.95); --border:rgba(96,165,250,0.28); --accent:#60a5fa; --accent2:#f472b6; --cyan:#38bdf8; --emerald:#4ade80; --purple:#c084fc; --amber:#facc15; --rose:#fb7185; --indigo:#818cf8; --btn-text:#060a14; --glow1:rgba(59,130,246,0.22); --glow2:rgba(244,114,182,0.16); }
+    [data-theme="dark-forest"] { --bg:#05100c; --grid:rgba(34,197,94,0.07); --surface:rgba(10,25,19,0.96); --surface2:rgba(18,43,33,0.9); --input-bg:#040c09; --header-bg:rgba(7,18,14,0.95); --border:rgba(74,222,128,0.24); --accent:#4ade80; --accent2:#2dd4bf; --cyan:#2dd4bf; --glow1:rgba(34,197,94,0.18); --glow2:rgba(20,184,166,0.14); }
+    [data-theme="dark-sunset"] { --bg:#140907; --grid:rgba(251,146,60,0.07); --surface:rgba(32,15,12,0.96); --surface2:rgba(54,25,20,0.9); --input-bg:#0d0504; --header-bg:rgba(24,11,9,0.95); --border:rgba(251,146,60,0.28); --accent:#fb923c; --accent2:#f43f5e; --cyan:#fbbf24; --glow1:rgba(251,146,60,0.2); --glow2:rgba(244,63,94,0.14); --btn-text:#fff; }
+    [data-theme="dark-ocean"] { --bg:#04101a; --grid:rgba(14,165,233,0.08); --surface:rgba(9,25,38,0.96); --surface2:rgba(16,42,62,0.9); --input-bg:#030b12; --header-bg:rgba(6,18,28,0.95); --border:rgba(56,189,248,0.28); --accent:#38bdf8; --accent2:#22d3ee; --glow1:rgba(14,165,233,0.2); --glow2:rgba(34,211,238,0.14); }
+    [data-theme="dark-royal"] { --bg:#0a0818; --grid:rgba(129,140,248,0.08); --surface:rgba(19,16,40,0.96); --surface2:rgba(33,28,66,0.9); --input-bg:#070512; --header-bg:rgba(14,11,30,0.95); --border:rgba(129,140,248,0.28); --accent:#818cf8; --accent2:#e879f9; --glow1:rgba(129,140,248,0.2); --glow2:rgba(232,121,249,0.14); --btn-text:#fff; }
+    [data-theme="dark-coffee"] { --bg:#110c09; --grid:rgba(217,119,6,0.06); --surface:rgba(27,20,16,0.96); --surface2:rgba(44,33,26,0.9); --input-bg:#0b0806; --header-bg:rgba(20,15,12,0.95); --border:rgba(217,119,6,0.26); --accent:#d97706; --accent2:#fbbf24; --glow1:rgba(217,119,6,0.18); --glow2:rgba(180,83,9,0.12); }
+
+    [data-theme="light-sky"] { --bg:#eff8ff; --grid:rgba(2,132,199,0.06); --surface:#ffffff; --surface2:#e0f2fe; --header-bg:rgba(255,255,255,0.95); --border:rgba(2,132,199,0.2); --accent:#0369a1; --accent2:#0284c7; --cyan:#0284c7; --glow1:rgba(56,189,248,0.14); --glow2:rgba(125,211,252,0.12); }
+    [data-theme="light-mint"] { --bg:#ecfdf5; --grid:rgba(16,185,129,0.06); --surface:#ffffff; --surface2:#d1fae5; --header-bg:rgba(255,255,255,0.95); --border:rgba(16,185,129,0.22); --accent:#047857; --accent2:#10b981; --cyan:#059669; --glow1:rgba(52,211,153,0.14); --glow2:rgba(110,231,183,0.12); }
+    [data-theme="light-peach"] { --bg:#fff7ed; --grid:rgba(234,88,12,0.06); --surface:#ffffff; --surface2:#ffedd5; --header-bg:rgba(255,255,255,0.95); --border:rgba(234,88,12,0.22); --accent:#c2410c; --accent2:#ea580c; --cyan:#ea580c; --glow1:rgba(251,146,60,0.14); --glow2:rgba(253,186,116,0.12); }
+    [data-theme="light-lavender"] { --bg:#faf5ff; --grid:rgba(147,51,234,0.06); --surface:#ffffff; --surface2:#f3e8ff; --header-bg:rgba(255,255,255,0.95); --border:rgba(147,51,234,0.22); --accent:#6b21a8; --accent2:#9333ea; --cyan:#7c3aed; --glow1:rgba(192,132,252,0.14); --glow2:rgba(216,180,254,0.12); }
+    [data-theme="light-rose"] { --bg:#fdf2f8; --grid:rgba(219,39,119,0.06); --surface:#ffffff; --surface2:#fce7f3; --header-bg:rgba(255,255,255,0.95); --border:rgba(219,39,119,0.22); --accent:#be185d; --accent2:#db2777; --cyan:#e11d48; --glow1:rgba(244,114,182,0.14); --glow2:rgba(251,207,232,0.12); }
+    [data-theme="light-sand"] { --bg:#faf7f2; --grid:rgba(120,113,108,0.07); --surface:#ffffff; --surface2:#f5f5f4; --header-bg:rgba(255,255,255,0.95); --border:rgba(120,113,108,0.24); --accent:#57534e; --accent2:#78716c; --cyan:#0284c7; --glow1:rgba(214,211,209,0.18); --glow2:rgba(231,229,228,0.14); }
+
+    /* Compact Size Levels (4 sizes: Normal, Compact S, Compact M, Compact L) */
+    body.compact-s .card { padding: 10px 11px; margin-bottom: 8px; border-radius: 13px; }
+    body.compact-s .kpi { padding: 8px 9px; }
+    body.compact-s .kpi-v { font-size: 1.12rem; }
+    body.compact-m .card { padding: 8px 9px; margin-bottom: 6px; border-radius: 11px; }
+    body.compact-m .kpi { padding: 7px 8px; }
+    body.compact-m .kpi-v { font-size: 1.06rem; }
+    body.compact-m input, body.compact-m select, body.compact-m textarea { padding: 6px 8px; }
+    body.compact-l .card { padding: 12px 12px; margin-bottom: 10px; border-radius: 15px; }
+    body.compact-l .kpi { padding: 10px 10px; }
+    body.compact-l .kpi-v { font-size: 1.24rem; }
+    body.compact-l input, body.compact-l select, body.compact-l textarea { padding: 9px 11px; font-size: 1rem; }
+
   </style>
 </head>
 <body>
@@ -584,6 +653,7 @@
             <div class="doc-vis-amt" id="dDocJasTotal">₹0</div>
             <div class="mode-pill-row" id="dDocJasDetail"></div>
             <div class="doc-cat-list" id="dDocJasCats"></div>
+            <div class="doc-shift-acc-box" id="dDocJasAcc"></div>
             <div class="doc-share-meta"><span>Daily Share</span><span id="dDocJasPct">0%</span></div>
             <div class="doc-progress-wrap"><div class="doc-progress-fill morn" id="dDocJasBar" style="width:0%"></div></div>
           </div>
@@ -595,6 +665,7 @@
             <div class="doc-vis-amt" id="dDocGauTotal">₹0</div>
             <div class="mode-pill-row" id="dDocGauDetail"></div>
             <div class="doc-cat-list" id="dDocGauCats"></div>
+            <div class="doc-shift-acc-box" id="dDocGauAcc"></div>
             <div class="doc-share-meta"><span>Daily Share</span><span id="dDocGauPct">0%</span></div>
             <div class="doc-progress-wrap"><div class="doc-progress-fill eve" id="dDocGauBar" style="width:0%"></div></div>
           </div>
@@ -814,13 +885,34 @@
           <button class="btn sec" onclick="openThemeModal()">🎨 12 Themes Picker</button>
           <button class="btn sec" onclick="refreshAll()">↻ Sync All Data</button>
         </div>
-        <div class="grid-2" style="margin-top:8px;">
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label>✍️ Font Family (36 Fonts — Hindi + English)</label>
+            <select id="fontFamilySel" onchange="applyFontFamily(this.value)"></select>
+          </div>
+          <div>
+            <label>📐 Compact Size (4 Sizes)</label>
+            <select id="compactSizeSel" onchange="applyCompactSize(this.value)">
+              <option value="none">Normal (Default)</option>
+              <option value="compact-s">Compact S (Slightly Tight)</option>
+              <option value="compact-m">Compact M (Balanced Dense)</option>
+              <option value="compact-l">Compact L (Spacious &amp; Big)</option>
+            </select>
+          </div>
+          <div>
+            <label>🔤 Font Scale (Bigger / Custom)</label>
+            <select id="fontScaleSel" onchange="applyFontScaleByValue(this.value)">
+              <option value="0">Normal (100%)</option>
+              <option value="1">Large (116%)</option>
+              <option value="2">XL (132%)</option>
+              <option value="3">XXL (148%)</option>
+            </select>
+          </div>
           <div>
             <label>Evening Shift Cutoff Time (Default 15:00 / 3:00 PM)</label>
             <input type="time" id="shiftCutoffInput" value="15:00" onchange="saveShiftCutoff(this.value)" />
-            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">12:00 AM–3:00 PM = Morning • 3:00 PM–11:59 PM = Evening (साथ में Dr. Jasjyot / Dr. Gaurav ब्रेकअप भी दिखेगा)</div>
           </div>
-          <div>
+          <div style="grid-column:1/-1;">
             <label>Gemini AI Rx Scan API Key</label>
             <button class="btn sm sec" style="width:100%;" onclick="openAiRxKeyModal()">🔑 Manage Gemini API Key</button>
           </div>
@@ -915,6 +1007,7 @@
             <div class="doc-vis-amt" id="mDocJasTotal">₹0</div>
             <div class="mode-pill-row" id="mDocJasDetail"></div>
             <div class="doc-cat-list" id="mDocJasCats"></div>
+            <div class="doc-shift-acc-box" id="mDocJasAcc"></div>
             <div class="doc-share-meta"><span>Period Share</span><span id="mDocJasPct">0%</span></div>
             <div class="doc-progress-wrap"><div class="doc-progress-fill morn" id="mDocJasBar" style="width:0%"></div></div>
           </div>
@@ -926,6 +1019,7 @@
             <div class="doc-vis-amt" id="mDocGauTotal">₹0</div>
             <div class="mode-pill-row" id="mDocGauDetail"></div>
             <div class="doc-cat-list" id="mDocGauCats"></div>
+            <div class="doc-shift-acc-box" id="mDocGauAcc"></div>
             <div class="doc-share-meta"><span>Period Share</span><span id="mDocGauPct">0%</span></div>
             <div class="doc-progress-wrap"><div class="doc-progress-fill eve" id="mDocGauBar" style="width:0%"></div></div>
           </div>
@@ -942,6 +1036,9 @@
       </div>
       <div class="card">
         <div class="head"><h3 class="title">Account-Wise Collection</h3><span class="pill">Cash • UPI • HUF</span></div>
+        <div class="cmp-box" id="monthlyAccUpiSummary" style="margin-bottom:8px;">
+          <span>📲 UPI / Accounts: <strong id="mAccUpiList" style="color:var(--accent);">—</strong></span>
+        </div>
         <div class="acc-vis-grid" id="monthlyAccCards" style="margin-bottom:10px;"></div>
         <div style="overflow-x:auto;"><table><thead><tr><th>Account</th><th>Cons</th><th>Proc</th><th>Med</th><th>Cash</th><th>UPI</th><th>Total</th></tr></thead><tbody id="monthlyAccBody"></tbody></table></div>
       </div>
@@ -1057,10 +1154,10 @@
   <!-- THEME PICKER MODAL -->
   <div id="themeModal" class="modal-bg" onclick="if(event.target===this) closeThemeModal()">
     <div class="modal">
-      <div class="head"><h3 class="title">🎨 App Theme चुनें (12 Themes)</h3><button class="btn sm sec" onclick="closeThemeModal()">✕</button></div>
-      <label style="margin-top:4px;">☀️ Light Mode Themes (6)</label>
+      <div class="head"><h3 class="title">🎨 App Theme चुनें (24 Themes)</h3><button class="btn sm sec" onclick="closeThemeModal()">✕</button></div>
+      <label style="margin-top:4px;">☀️ Light Mode Themes (12)</label>
       <div class="theme-grid" id="lightThemesGrid"></div>
-      <label style="margin-top:12px;">🌙 Dark Mode Themes (6)</label>
+      <label style="margin-top:12px;">🌙 Dark Mode Themes (12)</label>
       <div class="theme-grid" id="darkThemesGrid"></div>
     </div>
   </div>
@@ -1159,7 +1256,13 @@
         { id:'light-green', name:'Emerald Green', color:'#059669' },
         { id:'light-gold', name:'Warm Gold', color:'#d97706' },
         { id:'light-purple', name:'Royal Purple', color:'#7c3aed' },
-        { id:'light-teal', name:'Teal Slate', color:'#0d9488' }
+        { id:'light-teal', name:'Teal Slate', color:'#0d9488' },
+        { id:'light-sky', name:'Sky Breeze', color:'#0369a1' },
+        { id:'light-mint', name:'Mint Fresh', color:'#047857' },
+        { id:'light-peach', name:'Peach Glow', color:'#c2410c' },
+        { id:'light-lavender', name:'Lavender Soft', color:'#6b21a8' },
+        { id:'light-rose', name:'Rose Bloom', color:'#be185d' },
+        { id:'light-sand', name:'Warm Sand', color:'#57534e' }
       ],
       dark: [
         { id:'dark-red', name:'Crimson Dark', color:'#f43f5e' },
@@ -1167,7 +1270,13 @@
         { id:'dark-green', name:'Forest Dark', color:'#10b981' },
         { id:'dark-gold', name:'Luxury Gold', color:'#f59e0b' },
         { id:'dark-purple', name:'Violet Dark', color:'#a855f7' },
-        { id:'dark-amoled', name:'AMOLED Black', color:'#14b8a6' }
+        { id:'dark-amoled', name:'AMOLED Black', color:'#14b8a6' },
+        { id:'dark-neon', name:'Neon Cyber', color:'#60a5fa' },
+        { id:'dark-forest', name:'Deep Forest', color:'#4ade80' },
+        { id:'dark-sunset', name:'Sunset Ember', color:'#fb923c' },
+        { id:'dark-ocean', name:'Ocean Trench', color:'#38bdf8' },
+        { id:'dark-royal', name:'Royal Indigo', color:'#818cf8' },
+        { id:'dark-coffee', name:'Espresso Dark', color:'#d97706' }
       ]
     };
 
@@ -1220,23 +1329,107 @@
     async function apiGet(params) { if (!navigator.onLine) throw new Error('No Internet Connection'); const r = await fetch(`${API_URL}?${new URLSearchParams(params)}`); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error'); markUpdated(); return j.data; }
     async function apiPost(body) { if (!navigator.onLine) throw new Error('No Internet Connection'); const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'POST Error'); markUpdated(); return j.data; }
 
-    const FONT_SCALES = [{ code: 'N', label: 'Normal', mult: 1 }, { code: 'L', label: 'Large', mult: 1.16 }, { code: 'XL', label: 'XL', mult: 1.32 }];
+    const FONT_FAMILIES = [
+      { id: 'system', name: '01. System Default', css: "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" },
+      { id: 'noto-sans-hi', name: '02. Noto Sans Devanagari', css: "'Noto Sans Devanagari',sans-serif" },
+      { id: 'mukta', name: '03. Mukta (Hindi + EN)', css: "'Mukta',sans-serif" },
+      { id: 'hind', name: '04. Hind (Clean Clinic)', css: "'Hind',sans-serif" },
+      { id: 'noto-serif-hi', name: '05. Noto Serif Devanagari', css: "'Noto Serif Devanagari',serif" },
+      { id: 'poppins', name: '06. Poppins Modern', css: "'Poppins','Noto Sans Devanagari',sans-serif" },
+      { id: 'inter', name: '07. Inter Crisp', css: "'Inter','Noto Sans Devanagari',sans-serif" },
+      { id: 'roboto', name: '08. Roboto Android', css: "'Roboto','Noto Sans Devanagari',sans-serif" },
+      { id: 'open-sans', name: '09. Open Sans', css: "'Open Sans','Noto Sans Devanagari',sans-serif" },
+      { id: 'montserrat', name: '10. Montserrat Bold', css: "'Montserrat','Noto Sans Devanagari',sans-serif" },
+      { id: 'nunito', name: '11. Nunito Rounded', css: "'Nunito','Noto Sans Devanagari',sans-serif" },
+      { id: 'dm-sans', name: '12. DM Sans', css: "'DM Sans','Noto Sans Devanagari',sans-serif" },
+      { id: 'jakarta', name: '13. Plus Jakarta Sans', css: "'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif" },
+      { id: 'rubik', name: '14. Rubik Soft', css: "'Rubik','Noto Sans Devanagari',sans-serif" },
+      { id: 'work-sans', name: '15. Work Sans', css: "'Work Sans','Noto Sans Devanagari',sans-serif" },
+      { id: 'source-sans', name: '16. Source Sans 3', css: "'Source Sans 3','Noto Sans Devanagari',sans-serif" },
+      { id: 'space-grotesk', name: '17. Space Grotesk', css: "'Space Grotesk','Noto Sans Devanagari',sans-serif" },
+      { id: 'outfit', name: '18. Outfit Tech', css: "'Outfit','Noto Sans Devanagari',sans-serif" },
+      { id: 'manrope', name: '19. Manrope UI', css: "'Manrope','Noto Sans Devanagari',sans-serif" },
+      { id: 'quicksand', name: '20. Quicksand', css: "'Quicksand','Noto Sans Devanagari',sans-serif" },
+      { id: 'merriweather', name: '21. Merriweather Editorial', css: "'Merriweather','Noto Serif Devanagari',serif" },
+      { id: 'playfair', name: '22. Playfair Display', css: "'Playfair Display','Noto Serif Devanagari',serif" },
+      { id: 'lora', name: '23. Lora Classic', css: "'Lora','Noto Serif Devanagari',serif" },
+      { id: 'jetbrains', name: '24. JetBrains Mono (Digits)', css: "'JetBrains Mono',monospace" },
+      { id: 'fira-code', name: '25. Fira Code (Digits)', css: "'Fira Code',monospace" },
+      { id: 'arial', name: '26. Arial Classic', css: "Arial,Helvetica,sans-serif" },
+      { id: 'verdana', name: '27. Verdana Wide', css: "Verdana,Geneva,sans-serif" },
+      { id: 'tahoma', name: '28. Tahoma Crisp', css: "Tahoma,Geneva,sans-serif" },
+      { id: 'trebuchet', name: '29. Trebuchet MS', css: "'Trebuchet MS',sans-serif" },
+      { id: 'georgia', name: '30. Georgia Serif', css: "Georgia,serif" },
+      { id: 'palatino', name: '31. Palatino Linotype', css: "'Palatino Linotype','Book Antiqua',Palatino,serif" },
+      { id: 'garamond', name: '32. Garamond Elegant', css: "Garamond,serif" },
+      { id: 'courier', name: '33. Courier New Ledger', css: "'Courier New',Courier,monospace" },
+      { id: 'segoe-ui', name: '34. Segoe UI Windows', css: "'Segoe UI',sans-serif" },
+      { id: 'lucida', name: '35. Lucida Sans', css: "'Lucida Sans Unicode','Lucida Grande',sans-serif" },
+      { id: 'impact-alt', name: '36. Franklin Gothic', css: "'Franklin Gothic Medium','Arial Narrow',sans-serif" }
+    ];
+    const FONT_SCALES = [
+      { code: 'N', label: 'Normal', mult: 1 },
+      { code: 'L', label: 'Large', mult: 1.16 },
+      { code: 'XL', label: 'XL', mult: 1.32 },
+      { code: 'XXL', label: 'XXL', mult: 1.48 }
+    ];
     let fontIdx = Number(localStorage.getItem('clinic_rep_font') || 0) || 0;
-    let compactOn = localStorage.getItem('clinic_rep_compact') === '1';
-    function applyRepDisplay() { const f = FONT_SCALES[fontIdx % FONT_SCALES.length]; document.documentElement.style.fontSize = (14 * f.mult) + 'px'; const fb = document.getElementById('fontBtn'); if (fb) fb.textContent = '🔤 ' + f.code; document.body.classList.toggle('compact-mode', compactOn); const cb = document.getElementById('compactBtn'); if (cb) cb.style.borderColor = compactOn ? 'var(--accent)' : ''; }
-    function cycleFontScale() { fontIdx = (fontIdx + 1) % FONT_SCALES.length; localStorage.setItem('clinic_rep_font', String(fontIdx)); applyRepDisplay(); toast('Font: ' + FONT_SCALES[fontIdx].label); }
-    function toggleCompactMode() { compactOn = !compactOn; localStorage.setItem('clinic_rep_compact', compactOn ? '1' : '0'); applyRepDisplay(); toast('Compact Mode: ' + (compactOn ? 'ON' : 'OFF')); }
-    function applyShiftDoctorDefault() { if (editingRowIndex) return; const hr = new Date().getHours(); const docSel = document.getElementById('pDoctor'); if (docSel) docSel.value = (hr >= 9 && hr < 16) ? 'Dr. Jasjyot Kaur' : 'Dr. Gaurav Mahajan'; }
-    function toggleSplitBox(prefix) { const mode = document.getElementById(prefix + 'Mode').value; const box = document.getElementById(prefix + 'SplitBox'); if (box) box.classList.toggle('hidden', mode !== 'Split'); }
-    function refreshDiagnosisOptions(patientsList) { const set = new Set(); try { JSON.parse(localStorage.getItem('ent_past_diagnoses') || '[]').forEach(x => { if (x && x.trim()) set.add(x.trim()); }); } catch (e) {} (patientsList || []).forEach(p => { if (p && p.diagnosis && p.diagnosis.trim()) set.add(p.diagnosis.trim()); }); const arr = Array.from(set).sort((a, b) => a.localeCompare(b)); try { localStorage.setItem('ent_past_diagnoses', JSON.stringify(arr.slice(0, 120))); } catch (e) {} const dl = document.getElementById('diagDatalist'); const sel = document.getElementById('diagQuickSelect'); if (dl) dl.innerHTML = arr.map(d => `<option value="${esc(d)}"></option>`).join(''); if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">-- पुराने Diagnosis से चुनें --</option>' + arr.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join(''); if (cur) sel.value = cur; } }
-    function onDiagDropdownPick(val) { if (val) document.getElementById('pDiagnosis').value = val; }
-    function toggleOtherProc() { document.getElementById('pProcOtherWrap').classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other'); }
+    let compactSizeMode = localStorage.getItem('clinic_rep_compact_size') || (localStorage.getItem('clinic_rep_compact') === '1' ? 'compact-m' : 'none');
 
-    function buildCountOpts(includeHalf, maxN, defaultVal, includeCustom) {
-      let h = includeHalf ? '<option value="Half"' + (String(defaultVal) === 'Half' ? ' selected' : '') + '>Half</option>' : '';
-      for (let i = 1; i <= maxN; i++) h += '<option value="' + i + '"' + (String(defaultVal) === String(i) ? ' selected' : '') + '>' + i + '</option>';
-      if (includeCustom) h += '<option value="Custom"' + (String(defaultVal) === 'Custom' ? ' selected' : '') + '>Custom</option>';
-      return h;
+    function populateFontFamilyDropdown() {
+      const sel = document.getElementById('fontFamilySel');
+      if (!sel) return;
+      const cur = localStorage.getItem('clinic_rep_font_family') || 'system';
+      sel.innerHTML = FONT_FAMILIES.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('');
+      sel.value = FONT_FAMILIES.some(x => x.id === cur) ? cur : 'system';
+    }
+    function applyFontFamily(id, skipCloud) {
+      const f = FONT_FAMILIES.find(x => x.id === id) || FONT_FAMILIES[0];
+      document.documentElement.style.setProperty('--app-font', f.css);
+      document.body.style.fontFamily = f.css;
+      try { localStorage.setItem('clinic_rep_font_family', f.id); } catch (e) {}
+      const sel = document.getElementById('fontFamilySel');
+      if (sel && sel.value !== f.id) sel.value = f.id;
+      if (!skipCloud) pushReportSettingsToCloud();
+    }
+    function applyCompactSize(mode, skipCloud) {
+      compactSizeMode = mode || 'none';
+      document.body.classList.remove('compact-mode', 'compact-s', 'compact-m', 'compact-l');
+      if (compactSizeMode !== 'none') document.body.classList.add(compactSizeMode);
+      try { localStorage.setItem('clinic_rep_compact_size', compactSizeMode); } catch (e) {}
+      const sel = document.getElementById('compactSizeSel');
+      if (sel && sel.value !== compactSizeMode) sel.value = compactSizeMode;
+      if (!skipCloud) pushReportSettingsToCloud();
+    }
+    function applyFontScaleByValue(idxVal) {
+      fontIdx = parseInt(idxVal, 10) || 0;
+      localStorage.setItem('clinic_rep_font', String(fontIdx));
+      applyRepDisplay();
+      pushReportSettingsToCloud();
+      toast('Font Size: ' + FONT_SCALES[fontIdx % FONT_SCALES.length].label);
+    }
+    function applyRepDisplay() {
+      const f = FONT_SCALES[fontIdx % FONT_SCALES.length];
+      document.documentElement.style.fontSize = (14 * f.mult) + 'px';
+      const fb = document.getElementById('fontBtn');
+      if (fb) fb.textContent = '🔤 ' + f.code;
+      const fs = document.getElementById('fontScaleSel');
+      if (fs) fs.value = String(fontIdx % FONT_SCALES.length);
+      applyCompactSize(compactSizeMode, true);
+      applyFontFamily(localStorage.getItem('clinic_rep_font_family') || 'system', true);
+    }
+    function cycleFontScale() {
+      fontIdx = (fontIdx + 1) % FONT_SCALES.length;
+      localStorage.setItem('clinic_rep_font', String(fontIdx));
+      applyRepDisplay();
+      pushReportSettingsToCloud();
+      toast('Font: ' + FONT_SCALES[fontIdx].label);
+    }
+    function toggleCompactMode() {
+      const order = ['none', 'compact-s', 'compact-m', 'compact-l'];
+      const next = order[(order.indexOf(compactSizeMode) + 1) % order.length];
+      applyCompactSize(next);
+      toast('Compact: ' + next);
     }
     const HI_FREQ_MAP = { '1-0-1': 'दिन में दो बार (सुबह-शाम)', '1-1-1': 'दिन में तीन बार (सुबह-दोपहर-रात)', '1-1-1-1': 'दिन में चार बार (QID)', '0-0-1': 'रात में एक बार', '1-0-0': 'सुबह एक बार', 'SOS': 'ज़रूरत पड़ने पर (SOS)' };
     const HI_TIME_MAP = { 'After Food': 'खाने के बाद', 'Before Breakfast': 'नाश्ते से पहले', 'Before Food': 'खाने से पहले', 'Empty Stomach': 'खाली पेट', 'At Bedtime': 'सोने से पहले', 'After Steam': 'भाप लेने के बाद', 'Before Steam': 'भाप लेने से पहले', 'Any Time / Nil': 'कभी भी' };
@@ -1349,20 +1542,26 @@
         return `<tr><td><strong>${esc(k)}</strong></td><td>${x.patients}</td><td>${fmtCellModes(x.consultCash, x.consultOnline)}</td><td style="color:var(--rose);">${fmtCellModes(x.procCash, x.procOnline)}</td><td>${fmtCellModes(x.medCash, x.medOnline)}</td><td style="color:var(--emerald);font-weight:800;">${inr(x.total)}</td></tr>`;
       }).join('');
     }
+    function accClassName(key) {
+      const k = String(key || '').toLowerCase();
+      if (k.includes('huf')) return 'huf';
+      if (k.includes('ajay')) return 'ajay';
+      if (k.includes('jasjyot')) return 'jas';
+      if (k.includes('gaurav')) return 'gau';
+      if (k.includes('cash')) return 'cash';
+      return '';
+    }
     function renderAccountCards(accs, targetId) {
       const box = document.getElementById(targetId);
       if (!box) return;
       const aMap = accs || {};
-      const defs = [
-        { key: 'Cash', cls: 'cash', icon: '💵' },
-        { key: 'HUF', cls: 'huf', icon: '🏦' },
-        { key: 'Dr. Jasjyot Kaur', cls: 'jas', icon: '☀️' },
-        { key: 'Dr. Gaurav Mahajan', cls: 'gau', icon: '🌙' },
-        { key: 'Ajay', cls: 'huf', icon: '📱' }
-      ];
+      const preferred = ['Cash', 'HUF', 'Ajay', 'Dr. Jasjyot Kaur', 'Dr. Gaurav Mahajan'];
+      const extraKeys = Object.keys(aMap).filter(k => !preferred.includes(k));
+      const ordered = [...preferred, ...extraKeys];
       const cards = [];
-      defs.forEach(def => {
-        const a = aMap[def.key] || {};
+      const upiParts = [];
+      ordered.forEach(key => {
+        const a = aMap[key] || {};
         const cons = Number(a.consult) || 0;
         const proc = Number(a.procedure) || 0;
         const med = Number(a.med) || 0;
@@ -1377,13 +1576,20 @@
         const modes = [];
         if (cash > 0) modes.push(`Cash ${inr(cash)}`);
         if (upi > 0) modes.push(`UPI ${inr(upi)}`);
-        cards.push(`<div class="acc-vis-card ${def.cls}">
-          <div class="acc-vis-head"><span>${def.icon} ${esc(def.key)}</span><span class="pill">${modes.join(' • ') || '—'}</span></div>
+        const cls = accClassName(key);
+        const icon = cls === 'huf' ? '🏦' : (cls === 'ajay' ? '📱' : (cls === 'jas' ? '☀️' : (cls === 'gau' ? '🌙' : '💵')));
+        cards.push(`<div class="acc-vis-card ${cls}">
+          <div class="acc-vis-head"><span>${icon} ${esc(key)}</span><span class="acc-pill ${cls}">${modes.join(' • ') || 'Account'}</span></div>
           <div class="acc-vis-amt">${inr(tot)}</div>
           <div class="acc-vis-lines">${parts.join(' • ') || '—'}</div>
         </div>`);
+        if (key.toLowerCase() !== 'cash') upiParts.push(`${key}: ${inr(tot)}`);
       });
       box.innerHTML = cards.length ? cards.join('') : '<span style="font-size:0.82rem;color:var(--muted);">कोई Account पेमेंट नहीं</span>';
+      if (targetId === 'monthlyAccCards') {
+        const el = document.getElementById('mAccUpiList');
+        if (el) el.textContent = upiParts.length ? upiParts.join(' • ') : '—';
+      }
     }
     function renderAccountTable(accs, tbodyId) {
       const aMap = accs || {};
@@ -1641,7 +1847,8 @@
     function getAllRxTemplates() { let custom = {}; try { custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); } catch (e) {} return Object.assign({}, DEFAULT_RX_TEMPLATES, custom); }
     function populateDiagTemplatesDropdown() { const sel = document.getElementById('diagTemplateSel'); if (!sel) return; const all = getAllRxTemplates(); sel.innerHTML = '<option value="">⚡ Favorite Rx Template लोड करें...</option>' + Object.keys(all).map(k => `<option value="${esc(k)}">${esc(k)} (${all[k].length} meds)</option>`).join(''); }
     function applyDiagTemplate(key) { if (!key) return; const all = getAllRxTemplates(); if (!all[key]) return; if (!document.getElementById('pDiagnosis').value.trim()) document.getElementById('pDiagnosis').value = key; document.getElementById('medRows').innerHTML = ''; all[key].forEach(m => addMedRow(m)); toast('✓ Template loaded: ' + key); }
-    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (name) meds.push({ name, frequency: r.querySelector('.m-freq').value === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value, doseNum: r.querySelector('.m-dose-num').value === 'Custom' ? r.querySelector('.m-dose-custom').value.trim() : r.querySelector('.m-dose-num').value, doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
+    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (name) meds.push({ name, frequency: r.querySelector('.m-freq').value === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value, doseNum: r.querySelector('.m-dose-num').value === 'Custom' ? r.querySelector('.m-dose-custom').value.trim() : r.querySelector('.m-dose-num').value, doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateFontFamilyDropdown();
+    populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
 
     function openPrescriptionModal() {
       const pName = (document.getElementById('pName').value || 'Patient').trim(), pAge = (document.getElementById('pAge').value || '').trim(), pGen = document.getElementById('pGender').value, doc = document.getElementById('pDoctor').value, dt = document.getElementById('reportDate').value, diag = (document.getElementById('pDiagnosis').value || '').trim();
@@ -1667,23 +1874,27 @@
         mUpi: docObj ? (Number(docObj.medOnline) || 0) : 0,
         huf: 0,
         accMap: {},
+        accDetail: {},
         total: docObj ? (Number(docObj.total) || 0) : 0
       };
       const isGau = docKey.toLowerCase().includes('gaurav');
       const sumParts = res.cCash + res.cUpi + res.pCash + res.pUpi + res.mCash + res.mUpi;
+      const addAccKind = (accName, amt, kind) => {
+        const k = String(accName || '').trim();
+        const v = Number(amt) || 0;
+        if (!k || !v) return;
+        res.accMap[k] = (res.accMap[k] || 0) + v;
+        if (!res.accDetail[k]) res.accDetail[k] = { c: 0, p: 0, m: 0, total: 0 };
+        res.accDetail[k][kind] += v;
+        res.accDetail[k].total += v;
+        if (k.toUpperCase() === 'HUF') res.huf += v;
+      };
       if (d && Array.isArray(d.patients) && d.patients.length) {
         let pts = 0;
-        const addAcc = (accName, amt) => {
-          const k = String(accName || '').trim();
-          const v = Number(amt) || 0;
-          if (!k || !v) return;
-          res.accMap[k] = (res.accMap[k] || 0) + v;
-          if (k.toUpperCase() === 'HUF') res.huf += v;
-        };
-        const addSplitOrSingle = (amt, mode, paidTo, cAmt, uAmt, cashKey, upiKey) => {
+        const addSplitOrSingle = (amt, mode, paidTo, kind, cAmt, uAmt, cashKey, upiKey) => {
           const v = Number(amt) || 0;
           if (!v) return;
-          if (paidTo) addAcc(paidTo, v);
+          if (paidTo) addAccKind(paidTo, v, kind);
           if (sumParts > 0) return;
           const m = String(mode || '').toLowerCase();
           if (m === 'split') {
@@ -1699,9 +1910,9 @@
           const pIsGau = String(p.doctorName || '').toLowerCase().includes('gaurav');
           if (pIsGau !== isGau) return;
           pts++;
-          addSplitOrSingle(p.consultFee, p.consultMode, p.consultPaidTo, p.consultCash, p.consultOnline, 'cCash', 'cUpi');
-          addSplitOrSingle(p.procFee, p.procMode, p.procPaidTo, p.procCash, p.procOnline, 'pCash', 'pUpi');
-          addSplitOrSingle(p.medAmount, p.medMode, p.medPaidTo, p.medCash, p.medOnline, 'mCash', 'mUpi');
+          addSplitOrSingle(p.consultFee, p.consultMode, p.consultPaidTo, 'c', p.consultCash, p.consultOnline, 'cCash', 'cUpi');
+          addSplitOrSingle(p.procFee, p.procMode, p.procPaidTo, 'p', p.procCash, p.procOnline, 'pCash', 'pUpi');
+          addSplitOrSingle(p.medAmount, p.medMode, p.medPaidTo, 'm', p.medCash, p.medOnline, 'mCash', 'mUpi');
         });
         if (!res.patients) res.patients = pts;
       }
@@ -1765,6 +1976,26 @@
           catEl.style.display = catHtml ? 'flex' : 'none';
         }
         if (barEl) barEl.style.width = pct + '%';
+        const accEl = document.getElementById(prefix + 'Doc' + code + 'Acc');
+        if (accEl) {
+          const keys = Object.keys(s.accDetail || {}).filter(k => (s.accDetail[k].total || 0) > 0);
+          if (keys.length) {
+            const pills = keys.map(k => {
+              const ad = s.accDetail[k];
+              const sub = [];
+              if (ad.c > 0) sub.push(`C:${inr(ad.c)}`);
+              if (ad.p > 0) sub.push(`P:${inr(ad.p)}`);
+              if (ad.m > 0) sub.push(`M:${inr(ad.m)}`);
+              const cls = accClassName(k);
+              return `<span class="acc-pill ${cls}">${esc(k)}: ${inr(ad.total)}${sub.length ? ` (${sub.join(', ')})` : ''}</span>`;
+            }).join('');
+            accEl.innerHTML = `<div class="doc-shift-acc-title">🏦 Account-Wise (${shiftLbl})</div><div class="acc-breakdown-row">${pills}</div>`;
+            accEl.style.display = 'block';
+          } else {
+            accEl.innerHTML = '';
+            accEl.style.display = 'none';
+          }
+        }
         if (pctEl) pctEl.textContent = pct + '%';
       };
 
@@ -1784,7 +2015,21 @@
       (d.patients || []).forEach(p => { const pf = Number(p.procFee) || 0; if (pf > 0 || p.procName) { const k = p.procName || 'Other Procedure'; procMap[k] = (procMap[k] || 0) + pf; procCnt++; } });
       document.getElementById('dProcPill').textContent = procCnt + ' procs';
       const pKeys = Object.keys(procMap);
-      document.getElementById('dailyProcBody').innerHTML = pKeys.length ? pKeys.map(k => `<div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);"><span>${esc(k)}</span><strong style="color:var(--rose);">${inr(procMap[k])}</strong></div>`).join('') : 'आज कोई प्रोसीजर नहीं हुआ।';
+      const procAccMap = {};
+      (d.patients || []).forEach(p => {
+        const pf = Number(p.procFee) || 0;
+        if (pf > 0 || p.procName) {
+          const k = p.procName || 'Other Procedure';
+          if (!procAccMap[k]) procAccMap[k] = {};
+          const acc = String(p.procPaidTo || p.procMode || 'Cash').trim();
+          procAccMap[k][acc] = (procAccMap[k][acc] || 0) + pf;
+        }
+      });
+      document.getElementById('dailyProcBody').innerHTML = pKeys.length ? pKeys.map(k => {
+        const am = procAccMap[k] || {};
+        const ap = Object.keys(am).filter(x => am[x] > 0).map(x => `<span class="acc-pill ${accClassName(x)}">${esc(x)}: ${inr(am[x])}</span>`).join('');
+        return `<div class="item" style="padding:7px 8px;margin-bottom:6px;"><div class="row" style="justify-content:space-between;"><span><b>${esc(k)}</b></span><strong style="color:var(--rose);">${inr(procMap[k])}</strong></div>${ap ? `<div class="acc-breakdown-row">${ap}</div>` : ''}</div>`;
+      }).join('') : 'आज कोई प्रोसीजर नहीं हुआ।';
     }
 
     function getMonthAdjKey() { return 'ent_adj_' + (document.getElementById('reportMonth').value || ''); }
@@ -1807,7 +2052,13 @@
       const ym = d.month || document.getElementById('reportMonth').value;
       if (ym && reportMode === 'monthly') { try { const yMap = JSON.parse(localStorage.getItem('ent_year_cmp') || '{}'); yMap[ym] = { pts: totPts, cash: totCash, online: totOnline, grand: totGrand }; localStorage.setItem('ent_year_cmp', JSON.stringify(yMap)); } catch (e) {} }
       renderYearComparisonTable((ym || '2026').slice(0, 4)); renderCachedDateBreakdownAndDow(ym);
-      document.getElementById('monthlyProcBody').innerHTML = (Number(d.totalProcedure) || 0) > 0 ? `<div class="row" style="justify-content:space-between;"><span>Total Procedures Collection</span><strong style="color:var(--rose);">${inr(d.totalProcedure)}</strong></div>` : 'इस अवधि में कोई प्रोसीजर नहीं।';
+      const mProcTot = Number(d.totalProcedure) || 0;
+      const aMapM = d.accounts || {};
+      const procAccPills = Object.keys(aMapM).filter(k => (Number(aMapM[k].procedure) || 0) > 0)
+        .map(k => `<span class="acc-pill ${accClassName(k)}">${esc(k)}: ${inr(aMapM[k].procedure)}</span>`).join('');
+      document.getElementById('monthlyProcBody').innerHTML = mProcTot > 0
+        ? `<div class="row" style="justify-content:space-between;"><span>Total Procedures Collection</span><strong style="color:var(--rose);">${inr(mProcTot)}</strong></div>${procAccPills ? `<div class="acc-breakdown-row">${procAccPills}</div>` : ''}`
+        : 'इस अवधि में कोई प्रोसीजर नहीं।';
     }
 
     function renderYearComparisonTable(yearStr) {
@@ -2050,7 +2301,7 @@
     // ==========================================
     // CLOUD AUTO-SYNC FOR REPORT APP SETTINGS (App_Settings TAB)
     // ==========================================
-    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact'];
+    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact', 'clinic_rep_compact_size', 'clinic_rep_font_family'];
     let _repCloudTimer = null;
 
     function pushReportSettingsToCloud() {
