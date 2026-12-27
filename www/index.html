@@ -30,7 +30,7 @@
     [data-theme="light-teal"] { --bg:#f2fbfb; --grid:rgba(13,148,136,0.05); --surface:#ffffff; --surface2:#f0fdfa; --header-bg:rgba(255,255,255,0.94); --border:rgba(13,148,136,0.18); --accent:#0d9488; --accent2:#0891b2; --cyan:#0d9488; --glow1:rgba(20,184,166,0.12); --glow2:rgba(6,182,212,0.1); }
 
     * { box-sizing:border-box; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
-    body { margin:0; color:var(--text); background-color:var(--bg); background-image:radial-gradient(circle at 12% 10%,var(--glow1),transparent 36%),radial-gradient(circle at 88% 14%,var(--glow2),transparent 38%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:100% 100%,100% 100%,26px 26px,26px 26px; padding-bottom:86px; min-height:100vh; transition:background-color .25s,color .25s; overscroll-behavior-y:contain; }
+    body { margin:0; color:var(--text); background-color:var(--bg); background-image:radial-gradient(circle at 12% 10%,var(--glow1),transparent 36%),radial-gradient(circle at 88% 14%,var(--glow2),transparent 38%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:100% 100%,100% 100%,26px 26px,26px 26px; padding-bottom:24px; min-height:100vh; transition:background-color .25s,color .25s; overscroll-behavior-y:contain; }
     .offline-bar { display:none; background:#e11d48; color:#fff; text-align:center; padding:6px 10px; font-size: 0.86rem; font-weight:700; position:sticky; top:0; z-index:50; }
     .offline-bar.show { display:block; }
     .ptr-bar { height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size: 0.86rem; font-weight:700; color:var(--accent); background:var(--surface2); transition:height .18s ease; }
@@ -147,7 +147,7 @@
     </div>
     <button class="drawer-btn active" data-drawer-tab="daily" onclick="switchTab('daily'); closeSideDrawer();">🏠 Home (Date Data)<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="opd" onclick="switchTab('opd'); closeSideDrawer();">🩺 New Patient / OPD &amp; Rx<span>›</span></button>
-    <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill History &amp; Search<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill &amp; Search History<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="monthly" onclick="switchTab('monthly'); closeSideDrawer();">📅 Reports<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="stock" onclick="switchTab('stock'); closeSideDrawer();">💊 Stock<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="dues" onclick="switchTab('dues'); closeSideDrawer();">📦 MR Dues<span>›</span></button>
@@ -227,27 +227,6 @@
           <div class="shift-card"><b>☀️ Dr. Jasjyot Kaur (Morning)</b><span id="dDocJasDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
           <div class="shift-card"><b>🌙 Dr. Gaurav Mahajan (Evening)</b><span id="dDocGauDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
           <div class="shift-card"><b>👨‍⚕️ Doctor-Shift Total</b><span id="dDocTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="head"><h3 class="title">🧾 Doctor + Shift Mode-Wise Payment</h3><span class="pill">Cash • UPI • HO</span></div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Doctor / Shift</th>
-                <th>Cons (Cash/UPI)</th>
-                <th>Proc (Cash/UPI)</th>
-                <th>Med (Cash/UPI)</th>
-                <th>Cash</th>
-                <th>UPI</th>
-                <th>HO</th>
-                <th>Total</th>
-              </tr>
-            </thead>
-            <tbody id="dailyDocShiftModeBody"></tbody>
-          </table>
         </div>
       </div>
 
@@ -416,11 +395,26 @@
     <!-- TAB HISTORY: BILL HISTORY & PATIENT SEARCH -->
     <section id="tab-history" class="hidden">
       <div class="card">
-        <div class="head"><h3 class="title">📜 Bill History &amp; Patient Search</h3><span class="pill" id="histTabPill">Search &amp; History</span></div>
+        <div class="head">
+          <h3 class="title">📜 Bill History &amp; Patient Search</h3>
+          <span class="pill" id="histTabPill">0 records</span>
+        </div>
         <div class="row">
-          <input type="text" id="histTabQuery" placeholder="नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
+          <input type="text" id="historyQuery" placeholder="Invoice #, नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
           <button class="btn sm pur" onclick="searchHistoryTab()">Search</button>
-          <button class="btn sm sec" onclick="document.getElementById('histTabQuery').value=''; loadRecentHistoryTab();">All</button>
+          <button class="btn sm sec" onclick="resetHistoryFilters()">All</button>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label>From Date</label><input type="date" id="histFrom" onchange="applyHistoryFilters()" /></div>
+          <div><label>To Date</label><input type="date" id="histTo" onchange="applyHistoryFilters()" /></div>
+        </div>
+        <div class="row" style="margin-top:6px;">
+          <select id="histDoctorSel" onchange="applyHistoryFilters()" style="flex:1;">
+            <option value="">All Doctors</option>
+            <option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option>
+            <option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option>
+          </select>
+          <button class="btn xs sec" onclick="resetHistoryFilters()">Reset Filters</button>
         </div>
         <div id="histTabChips" class="row" style="margin-top:6px;gap:5px;"></div>
         <div id="histTabResults" style="margin-top:8px;"></div>
@@ -651,13 +645,6 @@
         <input type="text" id="mrFilter" class="no-print" oninput="renderMRList()" placeholder="MR या कंपनी का नाम खोजें..." style="margin-bottom:8px;" />
         <div id="mrSummaryList"></div>
       </div>
-
-      <div class="card no-print">
-        <div class="head"><h3 class="title">Search Past Patient History & Timeline</h3><span class="pill" id="diagCountPill">Timeline</span></div>
-        <div class="row"><input type="text" id="historyQuery" placeholder="नाम, मोबाइल, प्रोसीजर, डॉक्टर या डायग्नोसिस..." style="flex:1;" /><button class="btn sm pur" onclick="searchHistory()">Search</button></div>
-        <div id="diagSummaryChips" class="row" style="margin-top:6px;gap:5px;"></div>
-        <div id="historyResults" style="margin-top:8px;"></div>
-      </div>
     </section>
   </div>
 
@@ -751,12 +738,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <nav class="nav">
-    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">🏠 Home</button>
-    <button class="nav-btn" id="nav-opd" onclick="switchTab('opd')">🩺 OPD/Rx</button>
-    <button class="nav-btn" id="nav-history" onclick="switchTab('history')">📜 History</button>
-    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">⚙️ Settings</button>
-  </nav>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbz-cDjSvaaIIrR-m2kAfcP5HRDT50adz5rXZagDfTno8pQW6Nu3D0HN7Lr3M9SRyEU/exec';
@@ -786,7 +767,7 @@
 
     function cacheSet(key, data) { try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
     function cacheGet(key) { try { const raw = localStorage.getItem(CACHE_PREFIX + key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-    function applyTheme(id, skipCloud) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); if (!skipCloud) pushReportSettingsToCloud(); document.getElementById('modeBtn').textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
+    function applyTheme(id, skipCloud) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); if (!skipCloud) pushReportSettingsToCloud(); const _mb = document.getElementById('modeBtn'); if (_mb) _mb.textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
     function toggleQuickMode() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const next = cur.startsWith('light-') ? cur.replace('light-', 'dark-') : cur.replace('dark-', 'light-'); const allIds = [...THEMES.light, ...THEMES.dark].map(t => t.id); applyTheme(allIds.includes(next) ? next : (cur.startsWith('light-') ? 'dark-blue' : 'light-red')); }
     function renderThemePicker() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const mk = list => list.map(t => `<button class="t-chip ${cur === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')"><span class="t-dot" style="background:${t.color};"></span>${t.name}</button>`).join(''); document.getElementById('lightThemesGrid').innerHTML = mk(THEMES.light); document.getElementById('darkThemesGrid').innerHTML = mk(THEMES.dark); }
     function openThemeModal() { renderThemePicker(); document.getElementById('themeModal').classList.add('open'); }
@@ -1203,86 +1184,6 @@
     async function downloadRxPdf() { if (typeof html2pdf === 'undefined') return toast('PDF tool loading...'); const el = document.getElementById('rxPrintArea'); const pName = (document.getElementById('pName').value || 'Patient').trim().replace(/\s+/g, '_'); await html2pdf().set({ margin: 8, filename: `Rx_${pName}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(el).save(); toast('✓ Rx PDF downloaded!'); }
     function shareRxWhatsApp() { const pName = (document.getElementById('pName').value || 'Patient').trim(); const mob = (document.getElementById('pMobile').value || '').replace(/\D/g, ''); const phone = mob.length === 10 ? '91' + mob : mob; const lines = [`*Mahajan E.N.T. Clinic — Digital Prescription*`, `Patient: ${pName}`, `Doctor: ${document.getElementById('pDoctor').value}`, '']; document.querySelectorAll('#medRows .med-card').forEach((r, i) => { const pv = r.querySelector('.hi-preview').textContent.replace('🇮🇳 ', '').trim(); if (pv) lines.push(`${i + 1}. ${pv}`); }); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank'); }
 
-
-    function renderDoctorShiftModeBreakdown(d) {
-      const tbody = document.getElementById('dailyDocShiftModeBody');
-      if (!tbody) return;
-      const cutoff = getShiftCutoff();
-      const buckets = {
-        'Dr. Jasjyot Kaur (Morning)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
-        'Dr. Jasjyot Kaur (Evening)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
-        'Dr. Gaurav Mahajan (Morning)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
-        'Dr. Gaurav Mahajan (Evening)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 }
-      };
-
-      const isUpiMode = (mode) => {
-        const s = String(mode || '').toLowerCase();
-        return s.includes('upi') || s.includes('online') || s.includes('qr') || s.includes('gpay') || s.includes('phonepe') || s.includes('paytm');
-      };
-
-      const addComponent = (b, amt, mode, paidTo, kind) => {
-        const v = Number(amt) || 0;
-        if (!v) return;
-        const isHo = String(paidTo || '').trim().toUpperCase() === 'HO';
-        const isUpi = !isHo && isUpiMode(mode);
-        if (isHo) {
-          b.ho += v;
-        } else if (isUpi) {
-          b.upi += v;
-          if (kind === 'c') b.cUpi += v;
-          else if (kind === 'p') b.pUpi += v;
-          else b.mUpi += v;
-        } else {
-          b.cash += v;
-          if (kind === 'c') b.cCash += v;
-          else if (kind === 'p') b.pCash += v;
-          else b.mCash += v;
-        }
-        b.total += v;
-      };
-
-      (d.patients || []).forEach(p => {
-        const docName = (String(p.doctorName || '').toLowerCase().includes('jasjyot'))
-          ? 'Dr. Jasjyot Kaur'
-          : 'Dr. Gaurav Mahajan';
-        const tStr = String(p.time || p.timestamp || '');
-        const mMatch = tStr.match(/(\d{1,2}):(\d{2})/);
-        let isEve = (docName === 'Dr. Gaurav Mahajan');
-        if (mMatch) {
-          let hr = parseInt(mMatch[1], 10);
-          if (/pm/i.test(tStr) && hr < 12) hr += 12;
-          if (/am/i.test(tStr) && hr === 12) hr = 0;
-          isEve = (String(hr).padStart(2, '0') + ':' + mMatch[2]) >= cutoff;
-        }
-        const key = `${docName} (${isEve ? 'Evening' : 'Morning'})`;
-        const b = buckets[key];
-        if (!b) return;
-        addComponent(b, p.consultFee, p.consultMode, p.consultPaidTo, 'c');
-        addComponent(b, p.procFee, p.procMode, p.procPaidTo, 'p');
-        addComponent(b, p.medAmount, p.medMode, p.medPaidTo, 'm');
-      });
-
-      const order = [
-        'Dr. Jasjyot Kaur (Morning)',
-        'Dr. Jasjyot Kaur (Evening)',
-        'Dr. Gaurav Mahajan (Morning)',
-        'Dr. Gaurav Mahajan (Evening)'
-      ];
-      tbody.innerHTML = order.map(k => {
-        const b = buckets[k];
-        return `<tr>
-          <td><strong>${esc(k)}</strong></td>
-          <td>${inr(b.cCash)} / <span style="color:var(--accent);">${inr(b.cUpi)}</span></td>
-          <td>${inr(b.pCash)} / <span style="color:var(--rose);">${inr(b.pUpi)}</span></td>
-          <td>${inr(b.mCash)} / <span style="color:var(--emerald);">${inr(b.mUpi)}</span></td>
-          <td style="color:var(--emerald);font-weight:700;">${inr(b.cash)}</td>
-          <td style="color:var(--accent);font-weight:700;">${inr(b.upi)}</td>
-          <td style="color:var(--amber);font-weight:700;">${inr(b.ho)}</td>
-          <td style="font-weight:800;">${inr(b.total)}</td>
-        </tr>`;
-      }).join('');
-    }
-
     function renderDailyAnalytics(d) {
       const pts = Number(d.patientCount) || 0, tot = Number(d.totalDailySale) || 0;
       document.getElementById('dArpp').textContent = pts > 0 ? inr(tot / pts) : '₹0';
@@ -1330,7 +1231,6 @@
       if (djEl) djEl.textContent = `Cash: ${inr(dAgg.jas.cash)} • UPI: ${inr(dAgg.jas.upi)} • HO: ${inr(dAgg.jas.ho)}`;
       if (dgEl) dgEl.textContent = `Cash: ${inr(dAgg.gau.cash)} • UPI: ${inr(dAgg.gau.upi)} • HO: ${inr(dAgg.gau.ho)}`;
       if (dtEl) dtEl.textContent = `Cash: ${inr(dAgg.jas.cash+dAgg.gau.cash)} • UPI: ${inr(dAgg.jas.upi+dAgg.gau.upi)} • HO: ${inr(dAgg.jas.ho+dAgg.gau.ho)}`;
-      renderDoctorShiftModeBreakdown(d);
       const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
       if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
@@ -1639,7 +1539,14 @@
           }
         });
         if (changed) {
-      
+          populateDiagTemplatesDropdown();
+          refreshDiagnosisOptions([]);
+          applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
+        }
+      } catch (e) {}
+    }
+
+
     function getShiftCutoff() { return localStorage.getItem('ent_shift_cutoff') || '15:00'; }
     function saveShiftCutoff(v) { localStorage.setItem('ent_shift_cutoff', v || '15:00'); toast('Shift cutoff saved: ' + (v || '15:00')); if (dailyCache) renderDailyAnalytics(dailyCache); }
     async function hardUpdateAndClearCache(btn) {
@@ -1648,7 +1555,13 @@
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
       window.location.replace(window.location.origin + window.location.pathname + '?v=' + Date.now());
     }
+    
     let historyCacheAll = [];
+    let histShowAll = false;
+    let histCurrentDoctor = '';
+    let histDateFrom = '';
+    let histDateTo = '';
+
     function collectLocalCachedPatients() {
       const out = [];
       const seen = new Set();
@@ -1671,11 +1584,13 @@
       } catch (e) {}
       return out;
     }
+
     async function fetchHistoryRecordsSmart(q) {
       const query = String(q || '').trim().toLowerCase();
       let recs = [];
       const actionsToTry = [
         { action: 'history', q: q || '' },
+        { action: 'allBills', q: q || '' },
         { action: 'bills', q: q || '' },
         { action: 'patients', q: q || '' }
       ];
@@ -1692,9 +1607,9 @@
       if (!recs.length && historyCacheAll.length) recs = historyCacheAll;
       const localPts = collectLocalCachedPatients();
       if (localPts.length) {
-        const existingKeys = new Set(recs.map(r => `${r.date || ''}|${r.patientName || r.name || ''}|${r.mobile || r.phone || ''}`));
+        const existingKeys = new Set(recs.map(r => `${r.date || ''}|${r.patientName || r.name || ''}|${r.mobile || r.phone || ''}|${r.billNo || ''}`));
         localPts.forEach(p => {
-          const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}`;
+          const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}|${p.billNo || ''}`;
           if (!existingKeys.has(key)) recs.push(p);
         });
       }
@@ -1709,13 +1624,40 @@
         recs = recs.filter(r => {
           const blob = [
             r.patientName, r.name, r.mobile, r.phone, r.doctorName, r.diagnosis,
-            r.procName, r.medicinesDosage, r.billNo, r.date
+            r.procName, r.medicinesDosage, r.billNo, r.recNo, r.date
           ].map(x => String(x || '').toLowerCase()).join(' ');
           return blob.includes(query);
         });
       }
       return recs;
     }
+
+    function applyHistoryFilters() {
+      const fEl = document.getElementById('histFrom');
+      const tEl = document.getElementById('histTo');
+      const dEl = document.getElementById('histDoctorSel');
+      histDateFrom = fEl ? fEl.value : '';
+      histDateTo = tEl ? tEl.value : '';
+      histCurrentDoctor = dEl ? dEl.value : '';
+      renderHistoryInto(historyCacheAll, 'histTabResults', 'histTabChips', 'histTabPill');
+    }
+
+    function resetHistoryFilters() {
+      histDateFrom = '';
+      histDateTo = '';
+      histCurrentDoctor = '';
+      histShowAll = false;
+      const qEl = document.getElementById('historyQuery');
+      const fEl = document.getElementById('histFrom');
+      const tEl = document.getElementById('histTo');
+      const dEl = document.getElementById('histDoctorSel');
+      if (qEl) qEl.value = '';
+      if (fEl) fEl.value = '';
+      if (tEl) tEl.value = '';
+      if (dEl) dEl.value = '';
+      loadRecentHistoryTab();
+    }
+
     async function loadRecentHistoryTab() {
       const box = document.getElementById('histTabResults');
       if (!box) return;
@@ -1729,31 +1671,47 @@
       const recs = await fetchHistoryRecordsSmart('');
       renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
+
     async function searchHistoryTab() {
-      const q = (document.getElementById('histTabQuery').value || '').trim();
+      const qEl = document.getElementById('historyQuery');
+      const q = qEl ? qEl.value.trim() : '';
       const recs = await fetchHistoryRecordsSmart(q);
       renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
+
+    async function searchHistory() {
+      await searchHistoryTab();
+    }
+
     function renderHistoryInto(recs, resId, chipsId, pillId) {
-      const sorted = [...(recs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      let filtered = [...(recs || [])];
+      if (histCurrentDoctor) filtered = filtered.filter(r => String(r.doctorName || '').toLowerCase().includes(histCurrentDoctor.toLowerCase()));
+      if (histDateFrom) filtered = filtered.filter(r => String(r.date || '') >= histDateFrom);
+      if (histDateTo) filtered = filtered.filter(r => String(r.date || '') <= histDateTo);
+      const sorted = filtered.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const pill = document.getElementById(pillId); if (pill) pill.textContent = sorted.length + ' records';
       const dMap = {}; sorted.forEach(r => { if (r.diagnosis) dMap[r.diagnosis] = (dMap[r.diagnosis] || 0) + 1; });
       const chips = document.getElementById(chipsId); if (chips) chips.innerHTML = Object.entries(dMap).slice(0, 6).map(([k, v]) => `<span class="pill">${esc(k)}: ${v}</span>`).join('');
       const box = document.getElementById(resId); if (!box) return;
-      box.innerHTML = sorted.length ? sorted.slice(0, 120).map((r, i) => {
+      const limit = histShowAll ? sorted.length : 120;
+      const rowsHtml = sorted.slice(0, limit).map((r, i) => {
         const pName = r.patientName || r.name || 'Patient';
         const mob = r.mobile || r.phone || '';
+        const inv = r.billNo || r.recNo || '';
         const tot = r.totalPaid ?? ((Number(r.consultFee)||0) + (Number(r.procFee)||0) + (Number(r.medAmount)||0));
-        return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`;
-      }).join('') : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
+        return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;">
+          <strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''} ${inv ? '• 🧾 ' + esc(inv) : ''}<br>
+          <span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>
+          ${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}
+          ${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}
+        </div>`;
+      }).join('');
+      const moreBtn = (!histShowAll && sorted.length > 120)
+        ? `<button class="btn sm sec" style="width:100%;margin-top:8px;" onclick="histShowAll=true; renderHistoryInto(historyCacheAll, 'histTabResults', 'histTabChips', 'histTabPill');">Show All ${sorted.length} Records</button>`
+        : '';
+      box.innerHTML = sorted.length ? (rowsHtml + moreBtn) : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
     }
 
-    populateDiagTemplatesDropdown();
-          refreshDiagnosisOptions([]);
-          applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
-        }
-      } catch (e) {}
-    }
 
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
