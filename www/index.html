@@ -1539,7 +1539,11 @@
       const d = docs || {};
       document.getElementById(tbodyId).innerHTML = ['Dr. Gaurav Mahajan', 'Dr. Jasjyot Kaur'].map(k => {
         const x = d[k] || { patients:0, consultCash:0, consultOnline:0, procCash:0, procOnline:0, medCash:0, medOnline:0, total:0 };
-        return `<tr><td><strong>${esc(k)}</strong></td><td>${x.patients}</td><td>${fmtCellModes(x.consultCash, x.consultOnline)}</td><td style="color:var(--rose);">${fmtCellModes(x.procCash, x.procOnline)}</td><td>${fmtCellModes(x.medCash, x.medOnline)}</td><td style="color:var(--emerald);font-weight:800;">${inr(x.total)}</td></tr>`;
+        const cons = (Number(x.consultCash)||0)+(Number(x.consultOnline)||0);
+        const proc = (Number(x.procCash)||0)+(Number(x.procOnline)||0);
+        const med  = (Number(x.medCash)||0)+(Number(x.medOnline)||0);
+        const tot  = Number(x.total) || (cons + proc + med);
+        return `<tr><td><strong>${esc(k)}</strong></td><td>${x.patients||0}</td><td>${fmtCellModes(x.consultCash, x.consultOnline)}</td><td style="color:var(--rose);">${fmtCellModes(x.procCash, x.procOnline)}</td><td>${fmtCellModes(x.medCash, x.medOnline)}</td><td style="color:var(--emerald);font-weight:800;">${inr(tot)}</td></tr>`;
       }).join('');
     }
     function accClassName(key) {
@@ -1915,6 +1919,32 @@
           addSplitOrSingle(p.medAmount, p.medMode, p.medPaidTo, 'm', p.medCash, p.medOnline, 'mCash', 'mUpi');
         });
         if (!res.patients) res.patients = pts;
+      } else if (d && d.accounts) {
+        // Fallback when dashboard/monthly API returns d.doctors and d.accounts WITHOUT d.patients array
+        const aMap = d.accounts;
+        Object.keys(aMap).forEach(accKey => {
+          const a = aMap[accKey] || {};
+          const accIsDoc = accKey.toLowerCase().includes('jasjyot') || accKey.toLowerCase().includes('gaurav');
+          if (accIsDoc) {
+            const matchesThis = (isGau && accKey.toLowerCase().includes('gaurav')) || (!isGau && accKey.toLowerCase().includes('jasjyot'));
+            if (!matchesThis) return;
+          }
+          const c = Number(a.consult) || 0;
+          const p = Number(a.procedure) || 0;
+          const m = Number(a.med) || 0;
+          if (!accIsDoc && !isGau) {
+            // Only attach Cash/HUF/Ajay summary if docObj has totals
+            if (res.total > 0) {
+              if (c > 0) addAccKind(accKey, c, 'c');
+              if (p > 0) addAccKind(accKey, p, 'p');
+              if (m > 0) addAccKind(accKey, m, 'm');
+            }
+          } else if (accIsDoc) {
+            if (c > 0) addAccKind(accKey, c, 'c');
+            if (p > 0) addAccKind(accKey, p, 'p');
+            if (m > 0) addAccKind(accKey, m, 'm');
+          }
+        });
       }
       res.cash = res.cCash + res.pCash + res.mCash;
       res.upi = res.cUpi + res.pUpi + res.mUpi;
@@ -1926,6 +1956,7 @@
       const jas = buildDocShiftStats(d, 'Dr. Jasjyot Kaur');
       const gau = buildDocShiftStats(d, 'Dr. Gaurav Mahajan');
       const bothTot = Math.max(jas.total + gau.total, 1);
+      const aMap = (d && d.accounts) ? d.accounts : {};
 
       const renderTotalPills = (s) => {
         const pills = [];
@@ -1979,8 +2010,9 @@
         const accEl = document.getElementById(prefix + 'Doc' + code + 'Acc');
         if (accEl) {
           const keys = Object.keys(s.accDetail || {}).filter(k => (s.accDetail[k].total || 0) > 0);
+          let pillsHtml = '';
           if (keys.length) {
-            const pills = keys.map(k => {
+            pillsHtml = keys.map(k => {
               const ad = s.accDetail[k];
               const sub = [];
               if (ad.c > 0) sub.push(`C:${inr(ad.c)}`);
@@ -1989,7 +2021,17 @@
               const cls = accClassName(k);
               return `<span class="acc-pill ${cls}">${esc(k)}: ${inr(ad.total)}${sub.length ? ` (${sub.join(', ')})` : ''}</span>`;
             }).join('');
-            accEl.innerHTML = `<div class="doc-shift-acc-title">🏦 Account-Wise (${shiftLbl})</div><div class="acc-breakdown-row">${pills}</div>`;
+          } else {
+            // Show active UPI/Account totals from d.accounts when per-patient paidTo isn't returned
+            const accKeys = ['HUF', 'Ajay', 'Dr. Jasjyot Kaur', 'Dr. Gaurav Mahajan'].filter(k => (Number((aMap[k]||{}).total) || 0) > 0);
+            pillsHtml = accKeys.map(k => {
+              const a = aMap[k] || {};
+              const cls = accClassName(k);
+              return `<span class="acc-pill ${cls}">${esc(k)}: ${inr(a.total)}</span>`;
+            }).join('');
+          }
+          if (pillsHtml) {
+            accEl.innerHTML = `<div class="doc-shift-acc-title">🏦 UPI / Account-Wise (${shiftLbl})</div><div class="acc-breakdown-row">${pillsHtml}</div>`;
             accEl.style.display = 'block';
           } else {
             accEl.innerHTML = '';
@@ -2492,7 +2534,7 @@
     async function loadRecentHistoryTab() {
       const box = document.getElementById('histTabResults');
       if (!box) return;
-      const cached = cacheGet('history_all');
+      const cached = cacheGet('history_all') || { data: collectLocalCachedPatients() };
       if (cached && Array.isArray(cached.data) && cached.data.length) {
         historyCacheAll = cached.data;
         renderHistoryInto(cached.data, 'histTabResults', 'histTabChips', 'histTabPill');
