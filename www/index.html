@@ -219,9 +219,14 @@
           <span>🌙 Evening Shift: <strong id="dShiftEve">0 pts • ₹0</strong></span>
         </div>
         <div class="shift-breakdown-grid" id="dailyShiftDetailGrid">
-          <div class="shift-card"><b>☀️ Morning Shift (Cash / UPI / HO)</b><span id="dMornDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>🌙 Evening Shift (Cash / UPI / HO)</b><span id="dEveDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
-          <div class="shift-card"><b>📊 Shift Total (Cash / UPI / HO)</b><span id="dShiftTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>☀️ Morning (12:00 AM – 3:00 PM)</b><span id="dMornDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>🌙 Evening (3:00 PM – 11:59 PM)</b><span id="dEveDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>📊 Time-Shift Total</b><span id="dShiftTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+        </div>
+        <div class="shift-breakdown-grid" id="dailyDocShiftDetailGrid" style="margin-top:6px;">
+          <div class="shift-card"><b>☀️ Dr. Jasjyot Kaur (Morning)</b><span id="dDocJasDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>🌙 Dr. Gaurav Mahajan (Evening)</b><span id="dDocGauDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>👨‍⚕️ Doctor-Shift Total</b><span id="dDocTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
         </div>
       </div>
 
@@ -415,8 +420,9 @@
         </div>
         <div class="grid-2" style="margin-top:8px;">
           <div>
-            <label>Evening Shift Cutoff Time (Default 14:00)</label>
-            <input type="time" id="shiftCutoffInput" value="14:00" onchange="saveShiftCutoff(this.value)" />
+            <label>Evening Shift Cutoff Time (Default 15:00 / 3:00 PM)</label>
+            <input type="time" id="shiftCutoffInput" value="15:00" onchange="saveShiftCutoff(this.value)" />
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">12:00 AM–3:00 PM = Morning • 3:00 PM–11:59 PM = Evening (साथ में Dr. Jasjyot / Dr. Gaurav ब्रेकअप भी दिखेगा)</div>
           </div>
           <div>
             <label>Gemini AI Rx Scan API Key</label>
@@ -1185,35 +1191,44 @@
       document.getElementById('dShiftMorn').textContent = `${morn.patients} pts • ${inr(morn.total)}`; document.getElementById('dShiftEve').textContent = `${eve.patients} pts • ${inr(eve.total)}`;
       const cutoff = getShiftCutoff();
       const sAgg = { morn: { cash:0, upi:0, ho:0 }, eve: { cash:0, upi:0, ho:0 } };
+      const dAgg = { jas: { cash:0, upi:0, ho:0 }, gau: { cash:0, upi:0, ho:0 } };
       (d.patients || []).forEach(p => {
         const tStr = String(p.time || p.timestamp || '');
         const mMatch = tStr.match(/(\d{1,2}):(\d{2})/);
-        let isEve = false;
+        let isEveTime = false;
         if (mMatch) {
           let hr = parseInt(mMatch[1], 10);
           if (/pm/i.test(tStr) && hr < 12) hr += 12;
           if (/am/i.test(tStr) && hr === 12) hr = 0;
           const hhmm = String(hr).padStart(2,'0') + ':' + mMatch[2];
-          isEve = hhmm >= cutoff;
+          isEveTime = hhmm >= cutoff;
         } else {
-          isEve = (p.doctorName === 'Dr. Gaurav Mahajan');
+          isEveTime = (p.doctorName === 'Dr. Gaurav Mahajan');
         }
-        const bucket = isEve ? sAgg.eve : sAgg.morn;
-        const addLeg = (amt, mode, paidTo) => {
+        const tBucket = isEveTime ? sAgg.eve : sAgg.morn;
+        const dBucket = (p.doctorName === 'Dr. Gaurav Mahajan') ? dAgg.gau : dAgg.jas;
+        const addLeg = (amt, mode, paidTo, b) => {
           const v = Number(amt) || 0;
           if (!v) return;
-          if (String(paidTo || '').toUpperCase() === 'HO') bucket.ho += v;
-          else if (String(mode || '').toLowerCase().includes('upi') || String(mode || '').toLowerCase().includes('online')) bucket.upi += v;
-          else bucket.cash += v;
+          if (String(paidTo || '').toUpperCase() === 'HO') b.ho += v;
+          else if (String(mode || '').toLowerCase().includes('upi') || String(mode || '').toLowerCase().includes('online')) b.upi += v;
+          else b.cash += v;
         };
-        addLeg(p.consultFee, p.consultMode, p.consultPaidTo);
-        addLeg(p.procFee, p.procMode, p.procPaidTo);
-        addLeg(p.medAmount, p.medMode, p.medPaidTo);
+        addLeg(p.consultFee, p.consultMode, p.consultPaidTo, tBucket);
+        addLeg(p.procFee, p.procMode, p.procPaidTo, tBucket);
+        addLeg(p.medAmount, p.medMode, p.medPaidTo, tBucket);
+        addLeg(p.consultFee, p.consultMode, p.consultPaidTo, dBucket);
+        addLeg(p.procFee, p.procMode, p.procPaidTo, dBucket);
+        addLeg(p.medAmount, p.medMode, p.medPaidTo, dBucket);
       });
       const mEl = document.getElementById('dMornDetail'), eEl = document.getElementById('dEveDetail'), tEl = document.getElementById('dShiftTotDetail');
       if (mEl) mEl.textContent = `Cash: ${inr(sAgg.morn.cash)} • UPI: ${inr(sAgg.morn.upi)} • HO: ${inr(sAgg.morn.ho)}`;
       if (eEl) eEl.textContent = `Cash: ${inr(sAgg.eve.cash)} • UPI: ${inr(sAgg.eve.upi)} • HO: ${inr(sAgg.eve.ho)}`;
       if (tEl) tEl.textContent = `Cash: ${inr(sAgg.morn.cash+sAgg.eve.cash)} • UPI: ${inr(sAgg.morn.upi+sAgg.eve.upi)} • HO: ${inr(sAgg.morn.ho+sAgg.eve.ho)}`;
+      const djEl = document.getElementById('dDocJasDetail'), dgEl = document.getElementById('dDocGauDetail'), dtEl = document.getElementById('dDocTotDetail');
+      if (djEl) djEl.textContent = `Cash: ${inr(dAgg.jas.cash)} • UPI: ${inr(dAgg.jas.upi)} • HO: ${inr(dAgg.jas.ho)}`;
+      if (dgEl) dgEl.textContent = `Cash: ${inr(dAgg.gau.cash)} • UPI: ${inr(dAgg.gau.upi)} • HO: ${inr(dAgg.gau.ho)}`;
+      if (dtEl) dtEl.textContent = `Cash: ${inr(dAgg.jas.cash+dAgg.gau.cash)} • UPI: ${inr(dAgg.jas.upi+dAgg.gau.upi)} • HO: ${inr(dAgg.jas.ho+dAgg.gau.ho)}`;
       const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
       if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
@@ -1523,37 +1538,112 @@
         });
         if (changed) {
       
-    function getShiftCutoff() { return localStorage.getItem('ent_shift_cutoff') || '14:00'; }
-    function saveShiftCutoff(v) { localStorage.setItem('ent_shift_cutoff', v || '14:00'); toast('Shift cutoff saved: ' + (v || '14:00')); if (dailyCache) renderDailyAnalytics(dailyCache); }
+    function getShiftCutoff() { return localStorage.getItem('ent_shift_cutoff') || '15:00'; }
+    function saveShiftCutoff(v) { localStorage.setItem('ent_shift_cutoff', v || '15:00'); toast('Shift cutoff saved: ' + (v || '15:00')); if (dailyCache) renderDailyAnalytics(dailyCache); }
     async function hardUpdateAndClearCache(btn) {
       if (btn) btn.textContent = 'Updating...';
       if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
       if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
       window.location.replace(window.location.origin + window.location.pathname + '?v=' + Date.now());
     }
+    let historyCacheAll = [];
+    function collectLocalCachedPatients() {
+      const out = [];
+      const seen = new Set();
+      (datePatientsCache || []).forEach(p => {
+        const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}|${p.rowIndex || ''}`;
+        if (!seen.has(key)) { seen.add(key); out.push(p); }
+      });
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(CACHE_PREFIX + 'dash_')) {
+            const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+            const pts = (parsed && parsed.data && parsed.data.patients) || [];
+            pts.forEach(p => {
+              const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}|${p.rowIndex || ''}`;
+              if (!seen.has(key)) { seen.add(key); out.push(p); }
+            });
+          }
+        }
+      } catch (e) {}
+      return out;
+    }
+    async function fetchHistoryRecordsSmart(q) {
+      const query = String(q || '').trim().toLowerCase();
+      let recs = [];
+      const actionsToTry = [
+        { action: 'history', q: q || '' },
+        { action: 'bills', q: q || '' },
+        { action: 'patients', q: q || '' }
+      ];
+      for (const params of actionsToTry) {
+        try {
+          const d = await apiGet(params);
+          const candidate = Array.isArray(d) ? d : (d && (d.records || d.patients || d.bills || d.data)) || [];
+          if (Array.isArray(candidate) && candidate.length) {
+            recs = candidate;
+            break;
+          }
+        } catch (e) {}
+      }
+      if (!recs.length && historyCacheAll.length) recs = historyCacheAll;
+      const localPts = collectLocalCachedPatients();
+      if (localPts.length) {
+        const existingKeys = new Set(recs.map(r => `${r.date || ''}|${r.patientName || r.name || ''}|${r.mobile || r.phone || ''}`));
+        localPts.forEach(p => {
+          const key = `${p.date || ''}|${p.patientName || ''}|${p.mobile || ''}`;
+          if (!existingKeys.has(key)) recs.push(p);
+        });
+      }
+      if (recs.length) {
+        historyCacheAll = recs;
+        cacheSet('history_all', recs);
+      } else {
+        const c = cacheGet('history_all');
+        if (c && Array.isArray(c.data)) recs = c.data;
+      }
+      if (query) {
+        recs = recs.filter(r => {
+          const blob = [
+            r.patientName, r.name, r.mobile, r.phone, r.doctorName, r.diagnosis,
+            r.procName, r.medicinesDosage, r.billNo, r.date
+          ].map(x => String(x || '').toLowerCase()).join(' ');
+          return blob.includes(query);
+        });
+      }
+      return recs;
+    }
     async function loadRecentHistoryTab() {
       const box = document.getElementById('histTabResults');
       if (!box) return;
-      box.innerHTML = '<span style="color:var(--muted);">Loading...</span>';
-      try {
-        const d = await apiGet({ action: 'history', q: '' });
-        renderHistoryInto(d.records || [], 'histTabResults', 'histTabChips', 'histTabPill');
-      } catch (e) { box.innerHTML = '<span style="color:var(--rose);">Error: ' + esc(e.message) + '</span>'; }
+      const cached = cacheGet('history_all');
+      if (cached && Array.isArray(cached.data) && cached.data.length) {
+        historyCacheAll = cached.data;
+        renderHistoryInto(cached.data, 'histTabResults', 'histTabChips', 'histTabPill');
+      } else {
+        box.innerHTML = '<span style="color:var(--muted);">Loading...</span>';
+      }
+      const recs = await fetchHistoryRecordsSmart('');
+      renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
     async function searchHistoryTab() {
       const q = (document.getElementById('histTabQuery').value || '').trim();
-      try {
-        const d = await apiGet({ action: 'history', q });
-        renderHistoryInto(d.records || [], 'histTabResults', 'histTabChips', 'histTabPill');
-      } catch (e) { toast('Search Error: ' + e.message); }
+      const recs = await fetchHistoryRecordsSmart(q);
+      renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
     function renderHistoryInto(recs, resId, chipsId, pillId) {
-      const sorted = [...recs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const sorted = [...(recs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const pill = document.getElementById(pillId); if (pill) pill.textContent = sorted.length + ' records';
       const dMap = {}; sorted.forEach(r => { if (r.diagnosis) dMap[r.diagnosis] = (dMap[r.diagnosis] || 0) + 1; });
       const chips = document.getElementById(chipsId); if (chips) chips.innerHTML = Object.entries(dMap).slice(0, 6).map(([k, v]) => `<span class="pill">${esc(k)}: ${v}</span>`).join('');
       const box = document.getElementById(resId); if (!box) return;
-      box.innerHTML = sorted.length ? sorted.slice(0, 80).map((r, i) => `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(r.patientName)}</strong> (${esc(r.date)}) • ${esc(r.doctorName)} ${r.mobile ? '• 📞 ' + esc(r.mobile) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(r.totalPaid)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`).join('') : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
+      box.innerHTML = sorted.length ? sorted.slice(0, 120).map((r, i) => {
+        const pName = r.patientName || r.name || 'Patient';
+        const mob = r.mobile || r.phone || '';
+        const tot = r.totalPaid ?? ((Number(r.consultFee)||0) + (Number(r.procFee)||0) + (Number(r.medAmount)||0));
+        return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`;
+      }).join('') : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
     }
 
     populateDiagTemplatesDropdown();
