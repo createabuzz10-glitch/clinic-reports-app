@@ -231,6 +231,27 @@
       </div>
 
       <div class="card">
+        <div class="head"><h3 class="title">🧾 Doctor + Shift Mode-Wise Payment</h3><span class="pill">Cash • UPI • HO</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor / Shift</th>
+                <th>Cons (Cash/UPI)</th>
+                <th>Proc (Cash/UPI)</th>
+                <th>Med (Cash/UPI)</th>
+                <th>Cash</th>
+                <th>UPI</th>
+                <th>HO</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="dailyDocShiftModeBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="head"><h3 class="title">👨‍⚕️ Daily Doctor-Wise Breakup</h3><span class="pill">Dr. Gaurav • Dr. Jasjyot</span></div>
         <div style="overflow-x:auto;"><table><thead><tr><th>Doctor</th><th>Pts</th><th>Cons</th><th>Proc</th><th>Med</th><th>Total</th></tr></thead><tbody id="dailyDocBody"></tbody></table></div>
       </div>
@@ -400,18 +421,6 @@
           <input type="text" id="histTabQuery" placeholder="नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
           <button class="btn sm pur" onclick="searchHistoryTab()">Search</button>
           <button class="btn sm sec" onclick="document.getElementById('histTabQuery').value=''; loadRecentHistoryTab();">All</button>
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <div><label>From Date</label><input type="date" id="histFrom" onchange="histDateFrom=this.value; renderHistoryInto(historyCacheAll,'histTabResults','histTabChips','histTabPill');" /></div>
-          <div><label>To Date</label><input type="date" id="histTo" onchange="histDateTo=this.value; renderHistoryInto(historyCacheAll,'histTabResults','histTabChips','histTabPill');" /></div>
-        </div>
-        <div class="row" style="margin-top:6px;">
-          <select id="histDoctorSel" onchange="histCurrentDoctor=this.value; renderHistoryInto(historyCacheAll,'histTabResults','histTabChips','histTabPill');" style="flex:1;">
-            <option value="">All Doctors</option>
-            <option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option>
-            <option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option>
-          </select>
-          <button class="btn xs sec" onclick="histDateFrom='';histDateTo='';histCurrentDoctor='';histShowAll=false;document.getElementById('histFrom').value='';document.getElementById('histTo').value='';document.getElementById('histDoctorSel').value='';document.getElementById('histTabQuery').value='';loadRecentHistoryTab();">Reset Filters</button>
         </div>
         <div id="histTabChips" class="row" style="margin-top:6px;gap:5px;"></div>
         <div id="histTabResults" style="margin-top:8px;"></div>
@@ -777,7 +786,7 @@
 
     function cacheSet(key, data) { try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), data })); } catch (e) {} }
     function cacheGet(key) { try { const raw = localStorage.getItem(CACHE_PREFIX + key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
-    function applyTheme(id, skipCloud) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); if (!skipCloud) pushReportSettingsToCloud(); const _mb = document.getElementById('modeBtn'); if (_mb) _mb.textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
+    function applyTheme(id, skipCloud) { document.documentElement.setAttribute('data-theme', id); localStorage.setItem('clinic_theme', id); if (!skipCloud) pushReportSettingsToCloud(); document.getElementById('modeBtn').textContent = id.startsWith('light-') ? '🌙' : '☀️'; renderThemePicker(); }
     function toggleQuickMode() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const next = cur.startsWith('light-') ? cur.replace('light-', 'dark-') : cur.replace('dark-', 'light-'); const allIds = [...THEMES.light, ...THEMES.dark].map(t => t.id); applyTheme(allIds.includes(next) ? next : (cur.startsWith('light-') ? 'dark-blue' : 'light-red')); }
     function renderThemePicker() { const cur = document.documentElement.getAttribute('data-theme') || 'dark-blue'; const mk = list => list.map(t => `<button class="t-chip ${cur === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')"><span class="t-dot" style="background:${t.color};"></span>${t.name}</button>`).join(''); document.getElementById('lightThemesGrid').innerHTML = mk(THEMES.light); document.getElementById('darkThemesGrid').innerHTML = mk(THEMES.dark); }
     function openThemeModal() { renderThemePicker(); document.getElementById('themeModal').classList.add('open'); }
@@ -1194,6 +1203,86 @@
     async function downloadRxPdf() { if (typeof html2pdf === 'undefined') return toast('PDF tool loading...'); const el = document.getElementById('rxPrintArea'); const pName = (document.getElementById('pName').value || 'Patient').trim().replace(/\s+/g, '_'); await html2pdf().set({ margin: 8, filename: `Rx_${pName}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(el).save(); toast('✓ Rx PDF downloaded!'); }
     function shareRxWhatsApp() { const pName = (document.getElementById('pName').value || 'Patient').trim(); const mob = (document.getElementById('pMobile').value || '').replace(/\D/g, ''); const phone = mob.length === 10 ? '91' + mob : mob; const lines = [`*Mahajan E.N.T. Clinic — Digital Prescription*`, `Patient: ${pName}`, `Doctor: ${document.getElementById('pDoctor').value}`, '']; document.querySelectorAll('#medRows .med-card').forEach((r, i) => { const pv = r.querySelector('.hi-preview').textContent.replace('🇮🇳 ', '').trim(); if (pv) lines.push(`${i + 1}. ${pv}`); }); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank'); }
 
+
+    function renderDoctorShiftModeBreakdown(d) {
+      const tbody = document.getElementById('dailyDocShiftModeBody');
+      if (!tbody) return;
+      const cutoff = getShiftCutoff();
+      const buckets = {
+        'Dr. Jasjyot Kaur (Morning)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
+        'Dr. Jasjyot Kaur (Evening)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
+        'Dr. Gaurav Mahajan (Morning)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 },
+        'Dr. Gaurav Mahajan (Evening)': { cCash:0, cUpi:0, pCash:0, pUpi:0, mCash:0, mUpi:0, cash:0, upi:0, ho:0, total:0 }
+      };
+
+      const isUpiMode = (mode) => {
+        const s = String(mode || '').toLowerCase();
+        return s.includes('upi') || s.includes('online') || s.includes('qr') || s.includes('gpay') || s.includes('phonepe') || s.includes('paytm');
+      };
+
+      const addComponent = (b, amt, mode, paidTo, kind) => {
+        const v = Number(amt) || 0;
+        if (!v) return;
+        const isHo = String(paidTo || '').trim().toUpperCase() === 'HO';
+        const isUpi = !isHo && isUpiMode(mode);
+        if (isHo) {
+          b.ho += v;
+        } else if (isUpi) {
+          b.upi += v;
+          if (kind === 'c') b.cUpi += v;
+          else if (kind === 'p') b.pUpi += v;
+          else b.mUpi += v;
+        } else {
+          b.cash += v;
+          if (kind === 'c') b.cCash += v;
+          else if (kind === 'p') b.pCash += v;
+          else b.mCash += v;
+        }
+        b.total += v;
+      };
+
+      (d.patients || []).forEach(p => {
+        const docName = (String(p.doctorName || '').toLowerCase().includes('jasjyot'))
+          ? 'Dr. Jasjyot Kaur'
+          : 'Dr. Gaurav Mahajan';
+        const tStr = String(p.time || p.timestamp || '');
+        const mMatch = tStr.match(/(\d{1,2}):(\d{2})/);
+        let isEve = (docName === 'Dr. Gaurav Mahajan');
+        if (mMatch) {
+          let hr = parseInt(mMatch[1], 10);
+          if (/pm/i.test(tStr) && hr < 12) hr += 12;
+          if (/am/i.test(tStr) && hr === 12) hr = 0;
+          isEve = (String(hr).padStart(2, '0') + ':' + mMatch[2]) >= cutoff;
+        }
+        const key = `${docName} (${isEve ? 'Evening' : 'Morning'})`;
+        const b = buckets[key];
+        if (!b) return;
+        addComponent(b, p.consultFee, p.consultMode, p.consultPaidTo, 'c');
+        addComponent(b, p.procFee, p.procMode, p.procPaidTo, 'p');
+        addComponent(b, p.medAmount, p.medMode, p.medPaidTo, 'm');
+      });
+
+      const order = [
+        'Dr. Jasjyot Kaur (Morning)',
+        'Dr. Jasjyot Kaur (Evening)',
+        'Dr. Gaurav Mahajan (Morning)',
+        'Dr. Gaurav Mahajan (Evening)'
+      ];
+      tbody.innerHTML = order.map(k => {
+        const b = buckets[k];
+        return `<tr>
+          <td><strong>${esc(k)}</strong></td>
+          <td>${inr(b.cCash)} / <span style="color:var(--accent);">${inr(b.cUpi)}</span></td>
+          <td>${inr(b.pCash)} / <span style="color:var(--rose);">${inr(b.pUpi)}</span></td>
+          <td>${inr(b.mCash)} / <span style="color:var(--emerald);">${inr(b.mUpi)}</span></td>
+          <td style="color:var(--emerald);font-weight:700;">${inr(b.cash)}</td>
+          <td style="color:var(--accent);font-weight:700;">${inr(b.upi)}</td>
+          <td style="color:var(--amber);font-weight:700;">${inr(b.ho)}</td>
+          <td style="font-weight:800;">${inr(b.total)}</td>
+        </tr>`;
+      }).join('');
+    }
+
     function renderDailyAnalytics(d) {
       const pts = Number(d.patientCount) || 0, tot = Number(d.totalDailySale) || 0;
       document.getElementById('dArpp').textContent = pts > 0 ? inr(tot / pts) : '₹0';
@@ -1241,6 +1330,7 @@
       if (djEl) djEl.textContent = `Cash: ${inr(dAgg.jas.cash)} • UPI: ${inr(dAgg.jas.upi)} • HO: ${inr(dAgg.jas.ho)}`;
       if (dgEl) dgEl.textContent = `Cash: ${inr(dAgg.gau.cash)} • UPI: ${inr(dAgg.gau.upi)} • HO: ${inr(dAgg.gau.ho)}`;
       if (dtEl) dtEl.textContent = `Cash: ${inr(dAgg.jas.cash+dAgg.gau.cash)} • UPI: ${inr(dAgg.jas.upi+dAgg.gau.upi)} • HO: ${inr(dAgg.jas.ho+dAgg.gau.ho)}`;
+      renderDoctorShiftModeBreakdown(d);
       const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
       if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
@@ -1549,14 +1639,7 @@
           }
         });
         if (changed) {
-          populateDiagTemplatesDropdown();
-          refreshDiagnosisOptions([]);
-          applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
-        }
-      } catch (e) {}
-    }
-
-
+      
     function getShiftCutoff() { return localStorage.getItem('ent_shift_cutoff') || '15:00'; }
     function saveShiftCutoff(v) { localStorage.setItem('ent_shift_cutoff', v || '15:00'); toast('Shift cutoff saved: ' + (v || '15:00')); if (dailyCache) renderDailyAnalytics(dailyCache); }
     async function hardUpdateAndClearCache(btn) {
@@ -1593,7 +1676,6 @@
       let recs = [];
       const actionsToTry = [
         { action: 'history', q: q || '' },
-        { action: 'allBills', q: q || '' },
         { action: 'bills', q: q || '' },
         { action: 'patients', q: q || '' }
       ];
@@ -1634,10 +1716,6 @@
       }
       return recs;
     }
-    let histShowAll = false;
-    let histCurrentDoctor = '';
-    let histDateFrom = '';
-    let histDateTo = '';
     async function loadRecentHistoryTab() {
       const box = document.getElementById('histTabResults');
       if (!box) return;
@@ -1657,26 +1735,24 @@
       renderHistoryInto(recs, 'histTabResults', 'histTabChips', 'histTabPill');
     }
     function renderHistoryInto(recs, resId, chipsId, pillId) {
-      let filtered = [...(recs || [])];
-      if (histCurrentDoctor) filtered = filtered.filter(r => String(r.doctorName || '').toLowerCase().includes(histCurrentDoctor.toLowerCase()));
-      if (histDateFrom) filtered = filtered.filter(r => String(r.date || '') >= histDateFrom);
-      if (histDateTo) filtered = filtered.filter(r => String(r.date || '') <= histDateTo);
-      const sorted = filtered.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const sorted = [...(recs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const pill = document.getElementById(pillId); if (pill) pill.textContent = sorted.length + ' records';
       const dMap = {}; sorted.forEach(r => { if (r.diagnosis) dMap[r.diagnosis] = (dMap[r.diagnosis] || 0) + 1; });
       const chips = document.getElementById(chipsId); if (chips) chips.innerHTML = Object.entries(dMap).slice(0, 6).map(([k, v]) => `<span class="pill">${esc(k)}: ${v}</span>`).join('');
       const box = document.getElementById(resId); if (!box) return;
-      const limit = histShowAll ? sorted.length : 120;
-      const rowsHtml = sorted.slice(0, limit).map((r, i) => {
+      box.innerHTML = sorted.length ? sorted.slice(0, 120).map((r, i) => {
         const pName = r.patientName || r.name || 'Patient';
         const mob = r.mobile || r.phone || '';
         const tot = r.totalPaid ?? ((Number(r.consultFee)||0) + (Number(r.procFee)||0) + (Number(r.medAmount)||0));
         return `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong> (${esc(r.date || '-')}) • ${esc(r.doctorName || '')} ${mob ? '• 📞 ' + esc(mob) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(tot)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`;
-      }).join('');
-      const moreBtn = (!histShowAll && sorted.length > 120)
-        ? `<button class="btn sm sec" style="width:100%;margin-top:8px;" onclick="histShowAll=true; renderHistoryInto(historyCacheAll, 'histTabResults', 'histTabChips', 'histTabPill');">Show All ${sorted.length} Records</button>`
-        : '';
-      box.innerHTML = sorted.length ? (rowsHtml + moreBtn) : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
+      }).join('') : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
+    }
+
+    populateDiagTemplatesDropdown();
+          refreshDiagnosisOptions([]);
+          applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
+        }
+      } catch (e) {}
     }
 
     populateDiagTemplatesDropdown();
