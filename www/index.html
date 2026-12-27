@@ -117,26 +117,56 @@
     .proc-extra-row { display:grid; grid-template-columns:1.5fr 1fr auto; gap:5px; margin-top:5px; align-items:center; }
     body.pdf-summary-only .pdf-detail-section { display:none !important; }
     @media print { header,.nav,.toast,.modal-bg,.offline-bar,.ptr-bar,.no-print,#patientForm { display:none !important; } body { background:#fff !important; color:#000 !important; padding:0 !important; } .card { box-shadow:none !important; border:1px solid #cbd5e1 !important; break-inside:avoid; background:#fff !important; } .kpi { border:1px solid #cbd5e1 !important; background:#f8fafc !important; } .kpi-v,th,td,.title { color:#0f172a !important; } }
+
+    .drawer-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.58); z-index:85; }
+    .drawer-backdrop.open { display:block; }
+    .side-drawer { position:fixed; top:0; left:-290px; width:280px; height:100%; background:var(--surface); border-right:1px solid var(--border); z-index:95; padding:14px; transition:left .22s ease; overflow-y:auto; box-shadow:0 12px 36px rgba(0,0,0,0.55); }
+    .side-drawer.open { left:0; }
+    .drawer-btn { width:100%; text-align:left; padding:11px 12px; margin-bottom:6px; border-radius:11px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-weight:700; font-size:0.92rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between; }
+    .drawer-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--btn-text); border-color:transparent; }
+    .ointment-box { margin-top:6px; padding:8px 10px; border-radius:10px; border:1px solid var(--accent); background:rgba(34,211,238,0.08); }
+    .shift-breakdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+    @media (max-width:600px) { .shift-breakdown-grid { grid-template-columns:1fr; } }
+    .shift-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.82rem; }
+    .shift-card b { color:var(--accent); display:block; margin-bottom:4px; }
+
   </style>
 </head>
 <body>
   <div id="offlineBar" class="offline-bar">⚠️ Internet band hai (Offline) — Purana saved data dikh raha hai</div>
   <div id="ptrBar" class="ptr-bar">↓ Neeche khinchein refresh ke liye</div>
 
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSideDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer no-print">
+    <div class="head" style="margin-bottom:12px;">
+      <div>
+        <div style="font-weight:800;font-size:1.05rem;color:var(--accent);">Mahajan ENT Clinic</div>
+        <div style="font-size:0.75rem;color:var(--muted);">Menu &amp; Sections</div>
+      </div>
+      <button class="btn xs sec" onclick="closeSideDrawer()">✕</button>
+    </div>
+    <button class="drawer-btn active" data-drawer-tab="daily" onclick="switchTab('daily'); closeSideDrawer();">🏠 Home (Date Data)<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="opd" onclick="switchTab('opd'); closeSideDrawer();">🩺 New Patient / OPD &amp; Rx<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill History &amp; Search<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="monthly" onclick="switchTab('monthly'); closeSideDrawer();">📅 Reports<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="stock" onclick="switchTab('stock'); closeSideDrawer();">💊 Stock<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="dues" onclick="switchTab('dues'); closeSideDrawer();">📦 MR Dues<span>›</span></button>
+    <button class="drawer-btn" data-drawer-tab="settings" onclick="switchTab('settings'); closeSideDrawer();">⚙️ Settings &amp; Update<span>›</span></button>
+  </aside>
+
   <header>
-    <div>
-      <h1 class="brand">Mahajan ENT Clinic</h1>
-      <div class="sub">
-        <span>Reports • OPD • Stock & MR</span>
-        <span class="upd-tag" id="lastUpdated">Updated: --</span>
+    <div class="row" style="gap:8px;">
+      <button class="btn sm sec no-print" onclick="openSideDrawer()" id="menuBtn" title="Menu">☰</button>
+      <div>
+        <h1 class="brand">Mahajan ENT Clinic</h1>
+        <div class="sub">
+          <span>ENT &amp; Pharmacy</span>
+          <span class="upd-tag" id="lastUpdated">Updated: --</span>
+        </div>
       </div>
     </div>
     <div class="row no-print" style="gap:5px;">
-      <button class="btn sm sec" onclick="togglePrivacyMode()" id="privBtn" title="Hide/Show Amounts">👁️</button>
-      <button class="btn sm sec" onclick="cycleFontScale()" id="fontBtn" title="Font Size">🔤 N</button>
-      <button class="btn sm sec" onclick="toggleCompactMode()" id="compactBtn" title="Compact View">📐</button>
-      <button class="btn sm sec" onclick="toggleQuickMode()" id="modeBtn" title="Light/Dark">🌓</button>
-      <button class="btn sm sec" onclick="openThemeModal()" title="12 Themes">🎨</button>
+      <button class="btn sm sec" onclick="switchTab('opd')" title="New Patient / OPD">+ OPD</button>
       <button class="btn sm sec" onclick="refreshAll()" id="refreshBtn">↻</button>
     </div>
   </header>
@@ -188,6 +218,11 @@
           <span>☀️ Morning Shift: <strong id="dShiftMorn">0 pts • ₹0</strong></span>
           <span>🌙 Evening Shift: <strong id="dShiftEve">0 pts • ₹0</strong></span>
         </div>
+        <div class="shift-breakdown-grid" id="dailyShiftDetailGrid">
+          <div class="shift-card"><b>☀️ Morning Shift (Cash / UPI / HO)</b><span id="dMornDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>🌙 Evening Shift (Cash / UPI / HO)</b><span id="dEveDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+          <div class="shift-card"><b>📊 Shift Total (Cash / UPI / HO)</b><span id="dShiftTotDetail">Cash: ₹0 • UPI: ₹0 • HO: ₹0</span></div>
+        </div>
       </div>
 
       <div class="card">
@@ -216,6 +251,15 @@
         <div style="overflow-x:auto;"><table><thead><tr><th>Medicine</th><th>Qty</th><th>MRP Val</th><th>10% Sale</th></tr></thead><tbody id="soldMedsBody"></tbody></table></div>
       </div>
 
+      <div class="card pdf-detail-section">
+        <div class="head"><h3 class="title">इस तारीख के पेशेंट्स</h3><span class="pill" id="dateBadge">Today</span></div>
+        <input type="text" id="patFilter" class="no-print" oninput="renderDatePatients()" placeholder="पेशेंट, प्रोसीजर या डॉक्टर खोजें..." style="margin-bottom:8px;" />
+        <div id="datePatientsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB OPD: NEW PATIENT / OPD + PROCEDURE + MEDICINE + AI RX + HINDI RX PDF -->
+    <section id="tab-opd" class="hidden">
       <div class="card no-print" id="patientFormCard">
         <div class="head">
           <h3 class="title" id="formTitle">नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)</h3>
@@ -341,10 +385,52 @@
         </form>
       </div>
 
-      <div class="card pdf-detail-section">
-        <div class="head"><h3 class="title">इस तारीख के पेशेंट्स</h3><span class="pill" id="dateBadge">Today</span></div>
-        <input type="text" id="patFilter" class="no-print" oninput="renderDatePatients()" placeholder="पेशेंट, प्रोसीजर या डॉक्टर खोजें..." style="margin-bottom:8px;" />
-        <div id="datePatientsList"></div>
+    </section>
+
+    <!-- TAB HISTORY: BILL HISTORY & PATIENT SEARCH -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <div class="head"><h3 class="title">📜 Bill History &amp; Patient Search</h3><span class="pill" id="histTabPill">Search &amp; History</span></div>
+        <div class="row">
+          <input type="text" id="histTabQuery" placeholder="नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
+          <button class="btn sm pur" onclick="searchHistoryTab()">Search</button>
+          <button class="btn sm sec" onclick="document.getElementById('histTabQuery').value=''; loadRecentHistoryTab();">All</button>
+        </div>
+        <div id="histTabChips" class="row" style="margin-top:6px;gap:5px;"></div>
+        <div id="histTabResults" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB SETTINGS: THEME, COMPACT, FONT, PRIVACY, CUTOFF, UPDATE & CACHE CLEAR -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="head"><h3 class="title">⚙️ Settings &amp; Display</h3><span class="pill">Clinic App</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn sec" onclick="togglePrivacyMode()">👁️ Hide/Show Amounts (Privacy)</button>
+          <button class="btn sec" onclick="cycleFontScale()">🔤 Font Size (N / L / XL)</button>
+          <button class="btn sec" onclick="toggleCompactMode()">📐 Compact Mode Toggle</button>
+          <button class="btn sec" onclick="toggleQuickMode()">🌓 Light / Dark Quick Switch</button>
+          <button class="btn sec" onclick="openThemeModal()">🎨 12 Themes Picker</button>
+          <button class="btn sec" onclick="refreshAll()">↻ Sync All Data</button>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label>Evening Shift Cutoff Time (Default 14:00)</label>
+            <input type="time" id="shiftCutoffInput" value="14:00" onchange="saveShiftCutoff(this.value)" />
+          </div>
+          <div>
+            <label>Gemini AI Rx Scan API Key</label>
+            <button class="btn sm sec" style="width:100%;" onclick="openAiRxKeyModal()">🔑 Manage Gemini API Key</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="head"><h3 class="title">🔄 Update App &amp; Clear Cache</h3><span class="pill">Safe Reload</span></div>
+        <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px 0;">
+          पुराना Cache और Service Worker साफ़ करके ऐप को फ्रेश वर्शन में रिफ्रेश करने के लिए नीचे बटन दबाएं (पहले जो बाहर Update बटन आता था, वह अब यहीं सुरक्षित है)।
+        </p>
+        <button class="btn" style="width:100%;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;" onclick="hardUpdateAndClearCache(this)">⚡ Update App &amp; Clear Cache</button>
       </div>
     </section>
 
@@ -639,10 +725,10 @@
 
   <div class="toast" id="toast"></div>
   <nav class="nav">
-    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">📊 Daily</button>
-    <button class="nav-btn" id="nav-monthly" onclick="switchTab('monthly')">📅 Reports</button>
-    <button class="nav-btn" id="nav-stock" onclick="switchTab('stock')">💊 Stock</button>
-    <button class="nav-btn" id="nav-dues" onclick="switchTab('dues')">📦 MR & Dues</button>
+    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">🏠 Home</button>
+    <button class="nav-btn" id="nav-opd" onclick="switchTab('opd')">🩺 OPD/Rx</button>
+    <button class="nav-btn" id="nav-history" onclick="switchTab('history')">📜 History</button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">⚙️ Settings</button>
   </nav>
 
   <script>
@@ -699,7 +785,24 @@
     function pctBadge(cur, prev) { const c = Number(cur) || 0, p = Number(prev) || 0; if (p <= 0) return c > 0 ? '<span class="badge-up">▲ New</span>' : '<span style="color:var(--muted);">—</span>'; const diff = ((c - p) / p) * 100; return `<span class="${diff >= 0 ? 'badge-up' : 'badge-down'}">${diff >= 0 ? '▲ +' : '▼ '}${diff.toFixed(1)}%</span>`; }
     function getPrevMonthStr(ym) { const [y, m] = (ym || '').split('-').map(Number); if (!y || !m) return ''; const d = new Date(y, m - 2, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
     function setToday() { const now = new Date(), iso = fmtISO(now), ym = iso.slice(0, 7); document.getElementById('reportDate').value = iso; document.getElementById('reportMonth').value = ym; document.getElementById('duesMonth').value = ym; const weekAgo = new Date(now.getTime() - 6 * 86400000); document.getElementById('rangeFrom').value = fmtISO(weekAgo); document.getElementById('rangeTo').value = iso; }
-    function switchTab(t) { ['daily', 'monthly', 'stock', 'dues'].forEach(k => { document.getElementById('tab-' + k).classList.toggle('hidden', k !== t); document.getElementById('nav-' + k).classList.toggle('active', k === t); }); if (t === 'monthly') { reportMode === 'monthly' ? loadMonthly() : loadRange(); } if (t === 'stock' && !stockCache) loadStock(); if (t === 'dues') loadDues(); }
+    function openSideDrawer() { document.getElementById('sideDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
+    function closeSideDrawer() { document.getElementById('sideDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
+    function switchTab(t) {
+      const allTabs = ['daily', 'opd', 'history', 'monthly', 'stock', 'dues', 'settings'];
+      allTabs.forEach(k => {
+        const sec = document.getElementById('tab-' + k);
+        if (sec) sec.classList.toggle('hidden', k !== t);
+        const nav = document.getElementById('nav-' + k);
+        if (nav) nav.classList.toggle('active', k === t);
+      });
+      document.querySelectorAll('.drawer-btn').forEach(b => b.classList.toggle('active', b.dataset.drawerTab === t));
+      if (t === 'monthly') { reportMode === 'monthly' ? loadMonthly() : loadRange(); }
+      if (t === 'stock' && !stockCache) loadStock();
+      if (t === 'dues') loadDues();
+      if (t === 'history') loadRecentHistoryTab();
+      if (t === 'settings') { const ci = document.getElementById('shiftCutoffInput'); if (ci) ci.value = getShiftCutoff(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     async function apiGet(params) { if (!navigator.onLine) throw new Error('No Internet Connection'); const r = await fetch(`${API_URL}?${new URLSearchParams(params)}`); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error'); markUpdated(); return j.data; }
     async function apiPost(body) { if (!navigator.onLine) throw new Error('No Internet Connection'); const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'POST Error'); markUpdated(); return j.data; }
 
@@ -777,6 +880,20 @@
       if (m && m.timing) div.querySelector('.m-time').value = m.timing;
       if (m && m.doseUnit) div.querySelector('.m-dose-unit').value = m.doseUnit;
       if (m && m.durUnit) div.querySelector('.m-dur-unit').value = m.durUnit;
+      const ointWrap = document.createElement('div');
+      ointWrap.className = 'ointment-box hidden m-oint-box';
+      ointWrap.innerHTML = '<div class="row" style="justify-content:space-between;"><strong style="font-size:0.82rem;color:var(--accent);">🧴 Ointment Quantity (सुबह-शाम बेस)</strong><label style="margin:0;display:flex;align-items:center;gap:6px;">Qty: <input type="number" min="1" value="' + esc(m && m.ointmentQty ? m.ointmentQty : '1') + '" class="m-oint-qty" style="width:82px;" oninput="updateMedHindiPreview(this.closest(\'.med-card\'))" /></label></div>';
+      div.insertBefore(ointWrap, div.querySelector('.hi-preview'));
+      const nameInp = div.querySelector('.m-name');
+      const syncOint = () => {
+        const isOint = /oint|cream|gel|tube|balm/i.test(nameInp.value || '') || (m && m.isOintment);
+        ointWrap.classList.toggle('hidden', !isOint);
+        div.querySelector('.med-row-2').classList.toggle('hidden', !!isOint);
+        div.querySelector('.m-dur-wrap').classList.toggle('hidden', !!isOint);
+        div.querySelector('.m-per-wrap').classList.toggle('hidden', !!isOint);
+      };
+      nameInp.addEventListener('change', syncOint);
+      syncOint();
       onMedFreqChange(freqSel); onMedDoseQtyChange(div.querySelector('.m-dose-num')); updateMedHindiPreview(div);
     }
 
@@ -1066,6 +1183,37 @@
       document.getElementById('dConvRate').textContent = pts > 0 ? Math.round((medPts / pts) * 100) + '%' : '0%';
       const docs = d.doctors || {}, morn = docs['Dr. Jasjyot Kaur'] || { patients: 0, total: 0 }, eve = docs['Dr. Gaurav Mahajan'] || { patients: 0, total: 0 };
       document.getElementById('dShiftMorn').textContent = `${morn.patients} pts • ${inr(morn.total)}`; document.getElementById('dShiftEve').textContent = `${eve.patients} pts • ${inr(eve.total)}`;
+      const cutoff = getShiftCutoff();
+      const sAgg = { morn: { cash:0, upi:0, ho:0 }, eve: { cash:0, upi:0, ho:0 } };
+      (d.patients || []).forEach(p => {
+        const tStr = String(p.time || p.timestamp || '');
+        const mMatch = tStr.match(/(\d{1,2}):(\d{2})/);
+        let isEve = false;
+        if (mMatch) {
+          let hr = parseInt(mMatch[1], 10);
+          if (/pm/i.test(tStr) && hr < 12) hr += 12;
+          if (/am/i.test(tStr) && hr === 12) hr = 0;
+          const hhmm = String(hr).padStart(2,'0') + ':' + mMatch[2];
+          isEve = hhmm >= cutoff;
+        } else {
+          isEve = (p.doctorName === 'Dr. Gaurav Mahajan');
+        }
+        const bucket = isEve ? sAgg.eve : sAgg.morn;
+        const addLeg = (amt, mode, paidTo) => {
+          const v = Number(amt) || 0;
+          if (!v) return;
+          if (String(paidTo || '').toUpperCase() === 'HO') bucket.ho += v;
+          else if (String(mode || '').toLowerCase().includes('upi') || String(mode || '').toLowerCase().includes('online')) bucket.upi += v;
+          else bucket.cash += v;
+        };
+        addLeg(p.consultFee, p.consultMode, p.consultPaidTo);
+        addLeg(p.procFee, p.procMode, p.procPaidTo);
+        addLeg(p.medAmount, p.medMode, p.medPaidTo);
+      });
+      const mEl = document.getElementById('dMornDetail'), eEl = document.getElementById('dEveDetail'), tEl = document.getElementById('dShiftTotDetail');
+      if (mEl) mEl.textContent = `Cash: ${inr(sAgg.morn.cash)} • UPI: ${inr(sAgg.morn.upi)} • HO: ${inr(sAgg.morn.ho)}`;
+      if (eEl) eEl.textContent = `Cash: ${inr(sAgg.eve.cash)} • UPI: ${inr(sAgg.eve.upi)} • HO: ${inr(sAgg.eve.ho)}`;
+      if (tEl) tEl.textContent = `Cash: ${inr(sAgg.morn.cash+sAgg.eve.cash)} • UPI: ${inr(sAgg.morn.upi+sAgg.eve.upi)} • HO: ${inr(sAgg.morn.ho+sAgg.eve.ho)}`;
       const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
       if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
@@ -1374,7 +1522,41 @@
           }
         });
         if (changed) {
-          populateDiagTemplatesDropdown();
+      
+    function getShiftCutoff() { return localStorage.getItem('ent_shift_cutoff') || '14:00'; }
+    function saveShiftCutoff(v) { localStorage.setItem('ent_shift_cutoff', v || '14:00'); toast('Shift cutoff saved: ' + (v || '14:00')); if (dailyCache) renderDailyAnalytics(dailyCache); }
+    async function hardUpdateAndClearCache(btn) {
+      if (btn) btn.textContent = 'Updating...';
+      if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
+      window.location.replace(window.location.origin + window.location.pathname + '?v=' + Date.now());
+    }
+    async function loadRecentHistoryTab() {
+      const box = document.getElementById('histTabResults');
+      if (!box) return;
+      box.innerHTML = '<span style="color:var(--muted);">Loading...</span>';
+      try {
+        const d = await apiGet({ action: 'history', q: '' });
+        renderHistoryInto(d.records || [], 'histTabResults', 'histTabChips', 'histTabPill');
+      } catch (e) { box.innerHTML = '<span style="color:var(--rose);">Error: ' + esc(e.message) + '</span>'; }
+    }
+    async function searchHistoryTab() {
+      const q = (document.getElementById('histTabQuery').value || '').trim();
+      try {
+        const d = await apiGet({ action: 'history', q });
+        renderHistoryInto(d.records || [], 'histTabResults', 'histTabChips', 'histTabPill');
+      } catch (e) { toast('Search Error: ' + e.message); }
+    }
+    function renderHistoryInto(recs, resId, chipsId, pillId) {
+      const sorted = [...recs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const pill = document.getElementById(pillId); if (pill) pill.textContent = sorted.length + ' records';
+      const dMap = {}; sorted.forEach(r => { if (r.diagnosis) dMap[r.diagnosis] = (dMap[r.diagnosis] || 0) + 1; });
+      const chips = document.getElementById(chipsId); if (chips) chips.innerHTML = Object.entries(dMap).slice(0, 6).map(([k, v]) => `<span class="pill">${esc(k)}: ${v}</span>`).join('');
+      const box = document.getElementById(resId); if (!box) return;
+      box.innerHTML = sorted.length ? sorted.slice(0, 80).map((r, i) => `<div class="item" style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:6px;"><strong style="color:var(--accent);">#${sorted.length - i} • ${esc(r.patientName)}</strong> (${esc(r.date)}) • ${esc(r.doctorName)} ${r.mobile ? '• 📞 ' + esc(r.mobile) : ''}<br><span style="font-size:0.86rem;color:var(--muted);">Consult: ${inr(r.consultFee)} | Med: ${inr(r.medAmount)} | Total: ${inr(r.totalPaid)}</span>${r.diagnosis ? `<div><strong>Diagnosis:</strong> ${esc(r.diagnosis)}</div>` : ''}${r.medicinesDosage ? `<div style="color:var(--emerald);"><strong>Meds:</strong> ${esc(r.medicinesDosage)}</div>` : ''}</div>`).join('') : '<span style="color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</span>';
+    }
+
+    populateDiagTemplatesDropdown();
           refreshDiagnosisOptions([]);
           applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue', true);
         }
@@ -1389,19 +1571,6 @@
     updateOnlineStatus();
     setToday(); applyShiftDoctorDefault(); addMedRow(); refreshAll(); syncReportSettingsFromCloud();
   </script>
-  <!-- Hard Reload / App Update Button -->
-  <script>
-  (function() {
-    const btn = document.createElement('button');
-    btn.textContent = '⚡ Update App';
-    btn.style.cssText = 'position:fixed;bottom:72px;right:12px;z-index:9999;padding:6px 12px;font-size: 0.86rem;font-weight:600;border:none;border-radius:20px;background:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);opacity:0.85;';
-    btn.onclick = async () => {
-      btn.textContent = 'Updating...';
-      if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
-      window.location.replace(window.location.origin + window.location.pathname + '?v=' + Date.now());
-    };
-    document.body.appendChild(btn);
-  })();
-  </script>
+
 </body>
 </html>
