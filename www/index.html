@@ -32,7 +32,7 @@
     [data-theme="light-purple"] { --bg:#f8f5ff; --grid:rgba(124,58,237,0.05); --surface:#ffffff; --surface2:#f5f3ff; --header-bg:rgba(255,255,255,0.94); --border:rgba(124,58,237,0.18); --accent:#7c3aed; --accent2:#9333ea; --cyan:#7c3aed; --glow1:rgba(139,92,246,0.12); --glow2:rgba(192,132,252,0.1); }
     [data-theme="light-teal"] { --bg:#f2fbfb; --grid:rgba(13,148,136,0.05); --surface:#ffffff; --surface2:#f0fdfa; --header-bg:rgba(255,255,255,0.94); --border:rgba(13,148,136,0.18); --accent:#0d9488; --accent2:#0891b2; --cyan:#0d9488; --glow1:rgba(20,184,166,0.12); --glow2:rgba(6,182,212,0.1); }
 
-    * { box-sizing:border-box; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+    * { box-sizing:border-box; font-family:var(--app-font, system-ui,-apple-system,'Segoe UI',Roboto,sans-serif); }
     body { margin:0; color:var(--text); background-color:var(--bg); background-image:radial-gradient(circle at 12% 10%,var(--glow1),transparent 36%),radial-gradient(circle at 88% 14%,var(--glow2),transparent 38%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:100% 100%,100% 100%,26px 26px,26px 26px; padding-bottom:24px; min-height:100vh; transition:background-color .25s,color .25s; overscroll-behavior-y:contain; }
     .offline-bar { display:none; background:#e11d48; color:#fff; text-align:center; padding:6px 10px; font-size: 0.86rem; font-weight:700; position:sticky; top:0; z-index:50; }
     .offline-bar.show { display:block; }
@@ -882,7 +882,7 @@
           <button class="btn sec" onclick="cycleFontScale()">🔤 Font Size (N / L / XL)</button>
           <button class="btn sec" onclick="toggleCompactMode()">📐 Compact Mode Toggle</button>
           <button class="btn sec" onclick="toggleQuickMode()">🌓 Light / Dark Quick Switch</button>
-          <button class="btn sec" onclick="openThemeModal()">🎨 12 Themes Picker</button>
+          <button class="btn sec" onclick="openThemeModal()">🎨 24 Themes Picker</button>
           <button class="btn sec" onclick="refreshAll()">↻ Sync All Data</button>
         </div>
         <div class="grid-2" style="margin-top:10px;">
@@ -1431,6 +1431,17 @@
       applyCompactSize(next);
       toast('Compact: ' + next);
     }
+    function applyShiftDoctorDefault() { if (editingRowIndex) return; const hr = new Date().getHours(); const docSel = document.getElementById('pDoctor'); if (docSel) docSel.value = (hr >= 9 && hr < 16) ? 'Dr. Jasjyot Kaur' : 'Dr. Gaurav Mahajan'; }
+    function toggleSplitBox(prefix) { const mode = document.getElementById(prefix + 'Mode').value; const box = document.getElementById(prefix + 'SplitBox'); if (box) box.classList.toggle('hidden', mode !== 'Split'); }
+    function refreshDiagnosisOptions(patientsList) { const set = new Set(); try { JSON.parse(localStorage.getItem('ent_past_diagnoses') || '[]').forEach(x => { if (x && x.trim()) set.add(x.trim()); }); } catch (e) {} (patientsList || []).forEach(p => { if (p && p.diagnosis && p.diagnosis.trim()) set.add(p.diagnosis.trim()); }); const arr = Array.from(set).sort((a, b) => a.localeCompare(b)); try { localStorage.setItem('ent_past_diagnoses', JSON.stringify(arr.slice(0, 120))); } catch (e) {} const dl = document.getElementById('diagDatalist'); const sel = document.getElementById('diagQuickSelect'); if (dl) dl.innerHTML = arr.map(d => `<option value="${esc(d)}"></option>`).join(''); if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">-- पुराने Diagnosis से चुनें --</option>' + arr.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join(''); if (cur) sel.value = cur; } }
+    function onDiagDropdownPick(val) { if (val) document.getElementById('pDiagnosis').value = val; }
+    function toggleOtherProc() { const w = document.getElementById('pProcOtherWrap'); if (w) w.classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other'); }
+    function buildCountOpts(includeHalf, maxN, defaultVal, includeCustom) {
+      let h = includeHalf ? '<option value="Half"' + (String(defaultVal) === 'Half' ? ' selected' : '') + '>Half</option>' : '';
+      for (let i = 1; i <= maxN; i++) h += '<option value="' + i + '"' + (String(defaultVal) === String(i) ? ' selected' : '') + '>' + i + '</option>';
+      if (includeCustom) h += '<option value="Custom"' + (String(defaultVal) === 'Custom' ? ' selected' : '') + '>Custom</option>';
+      return h;
+    }
     const HI_FREQ_MAP = { '1-0-1': 'दिन में दो बार (सुबह-शाम)', '1-1-1': 'दिन में तीन बार (सुबह-दोपहर-रात)', '1-1-1-1': 'दिन में चार बार (QID)', '0-0-1': 'रात में एक बार', '1-0-0': 'सुबह एक बार', 'SOS': 'ज़रूरत पड़ने पर (SOS)' };
     const HI_TIME_MAP = { 'After Food': 'खाने के बाद', 'Before Breakfast': 'नाश्ते से पहले', 'Before Food': 'खाने से पहले', 'Empty Stomach': 'खाली पेट', 'At Bedtime': 'सोने से पहले', 'After Steam': 'भाप लेने के बाद', 'Before Steam': 'भाप लेने से पहले', 'Any Time / Nil': 'कभी भी' };
     function updateMedHindiPreview(card) {
@@ -1649,7 +1660,17 @@
       renderDoctorTable(d.doctors, 'dailyDocBody'); renderAccountTable(d.accounts, 'dailyAccBody');
       soldMedsCache = d.soldMedicines || []; document.getElementById('soldCountPill').textContent = `${soldMedsCache.length} items`;
       renderSoldMeds(); renderTopMeds(soldMedsCache, 'topSoldList');
-      datePatientsCache = d.patients || []; refreshDiagnosisOptions(datePatientsCache); renderDatePatients(); renderDailyAnalytics(d);
+      let dayPts = Array.isArray(d.patients) ? d.patients : [];
+      if (!dayPts.length) {
+        const dtIso = document.getElementById('reportDate').value;
+        const hAll = (historyCacheAll && historyCacheAll.length) ? historyCacheAll : ((cacheGet('history_all') || {}).data || []);
+        dayPts = hAll.filter(r => normalizeDateISO(r.date) === dtIso);
+        if (dayPts.length) d.patients = dayPts;
+      }
+      datePatientsCache = dayPts;
+      refreshDiagnosisOptions(datePatientsCache);
+      renderDatePatients();
+      renderDailyAnalytics(d);
     }
 
     async function loadDashboard() {
@@ -1731,15 +1752,62 @@
       }
       renderDoctorTable(d.doctors, 'monthlyDocBody'); renderAccountTable(d.accounts, 'monthlyAccBody'); renderTopMeds(soldMedsCache, 'monthlyTopMedsList'); renderMonthlyAnalytics(d);
     }
+    async function attachShiftPatientsForPeriod(d, filterFn) {
+      if (!d) return d;
+      try {
+        let recs = historyCacheAll && historyCacheAll.length ? historyCacheAll : [];
+        if (!recs.length) {
+          const c = cacheGet('history_all');
+          if (c && Array.isArray(c.data) && c.data.length) recs = c.data;
+        }
+        if (recs.length) {
+          d._shiftPatients = recs.filter(r => filterFn(normalizeDateISO(r.date)));
+        }
+        const fresh = await fetchHistoryRecordsSmart('');
+        if (fresh && fresh.length) {
+          d._shiftPatients = fresh.filter(r => filterFn(normalizeDateISO(r.date)));
+        }
+      } catch (e) {}
+      return d;
+    }
+
     async function loadMonthly() {
-      const ym = document.getElementById('reportMonth').value, prevYm = getPrevMonthStr(ym); const cached = cacheGet('mon_' + ym);
-      if (cached) { renderReportSummary(cached.data.cur, cached.data.prev, 'Month: ' + ym, ym); markUpdated(cached.ts); }
-      try { const [d, prev] = await Promise.all([apiGet({ action: 'monthly', month: ym }), prevYm ? apiGet({ action: 'monthly', month: prevYm }).catch(() => null) : Promise.resolve(null)]); cacheSet('mon_' + ym, { cur: d, prev }); renderReportSummary(d, prev, 'Month: ' + ym, ym); } catch (e) { if (!cached) toast('Monthly Error: ' + e.message); }
+      const ym = document.getElementById('reportMonth').value, prevYm = getPrevMonthStr(ym);
+      const cached = cacheGet('mon_' + ym);
+      if (cached) {
+        const curC = Object.assign({}, cached.data.cur);
+        const hC = cacheGet('history_all');
+        if (hC && Array.isArray(hC.data)) curC._shiftPatients = hC.data.filter(r => normalizeDateISO(r.date).startsWith(ym));
+        renderReportSummary(curC, cached.data.prev, 'Month: ' + ym, ym);
+        markUpdated(cached.ts);
+      }
+      try {
+        const [d, prev] = await Promise.all([
+          apiGet({ action: 'monthly', month: ym }),
+          prevYm ? apiGet({ action: 'monthly', month: prevYm }).catch(() => null) : Promise.resolve(null)
+        ]);
+        cacheSet('mon_' + ym, { cur: d, prev });
+        await attachShiftPatientsForPeriod(d, iso => iso.startsWith(ym));
+        renderReportSummary(d, prev, 'Month: ' + ym, ym);
+      } catch (e) { if (!cached) toast('Monthly Error: ' + e.message); }
     }
     async function loadRange() {
-      const f = document.getElementById('rangeFrom').value, t = document.getElementById('rangeTo').value; if (!f || !t) return toast('From aur To date dono chunein');
-      const key = `rng_${f}_${t}`, cached = cacheGet(key); if (cached) { renderReportSummary(cached.data, null, `Range: ${f} to ${t}`, `${f} → ${t}`); markUpdated(cached.ts); }
-      try { const d = await apiGet({ action: 'range', from: f, to: t }); cacheSet(key, d); renderReportSummary(d, null, `Range: ${d.fromDate} to ${d.toDate}`, `${d.fromDate} → ${d.toDate}`); } catch (e) { if (!cached) toast('Range Error: ' + e.message); }
+      const f = document.getElementById('rangeFrom').value, t = document.getElementById('rangeTo').value;
+      if (!f || !t) return toast('From aur To date dono chunein');
+      const key = `rng_${f}_${t}`, cached = cacheGet(key);
+      if (cached) {
+        const curC = Object.assign({}, cached.data);
+        const hC = cacheGet('history_all');
+        if (hC && Array.isArray(hC.data)) curC._shiftPatients = hC.data.filter(r => { const iso = normalizeDateISO(r.date); return iso >= f && iso <= t; });
+        renderReportSummary(curC, null, `Range: ${f} to ${t}`, `${f} → ${t}`);
+        markUpdated(cached.ts);
+      }
+      try {
+        const d = await apiGet({ action: 'range', from: f, to: t });
+        cacheSet(key, d);
+        await attachShiftPatientsForPeriod(d, iso => iso >= f && iso <= t);
+        renderReportSummary(d, null, `Range: ${d.fromDate || f} to ${d.toDate || t}`, `${d.fromDate || f} → ${d.toDate || t}`);
+      } catch (e) { if (!cached) toast('Range Error: ' + e.message); }
     }
     function shareDailyWA() {
       if (!dailyCache) return toast('पहले Daily डेटा लोड होने दें');
@@ -1866,6 +1934,29 @@
     function shareRxWhatsApp() { const pName = (document.getElementById('pName').value || 'Patient').trim(); const mob = (document.getElementById('pMobile').value || '').replace(/\D/g, ''); const phone = mob.length === 10 ? '91' + mob : mob; const lines = [`*Mahajan E.N.T. Clinic — Digital Prescription*`, `Patient: ${pName}`, `Doctor: ${document.getElementById('pDoctor').value}`, '']; document.querySelectorAll('#medRows .med-card').forEach((r, i) => { const pv = r.querySelector('.hi-preview').textContent.replace('🇮🇳 ', '').trim(); if (pv) lines.push(`${i + 1}. ${pv}`); }); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank'); }
 
     
+    function normalizeDateISO(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      const isoM = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (isoM) return `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+      const dmyM = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyM) return `${dmyM[3]}-${String(dmyM[2]).padStart(2,'0')}-${String(dmyM[1]).padStart(2,'0')}`;
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) return fmtISO(parsed);
+      return s.slice(0, 10);
+    }
+
+    function shortAccLabel(acc) {
+      const s = String(acc || '').trim();
+      const l = s.toLowerCase();
+      if (l.includes('huf')) return '🏦 HUF';
+      if (l.includes('ajay')) return '📱 Ajay';
+      if (l.includes('jasjyot')) return '☀️ Dr. Jasjyot';
+      if (l.includes('gaurav')) return '🌙 Dr. Gaurav';
+      if (l.includes('cash')) return '💵 Cash';
+      return s;
+    }
+
     function buildDocShiftStats(d, docKey) {
       const docObj = (d && d.doctors && d.doctors[docKey]) ? d.doctors[docKey] : null;
       const res = {
@@ -1876,79 +1967,82 @@
         pUpi: docObj ? (Number(docObj.procOnline) || 0) : 0,
         mCash: docObj ? (Number(docObj.medCash) || 0) : 0,
         mUpi: docObj ? (Number(docObj.medOnline) || 0) : 0,
-        huf: 0,
-        accMap: {},
+        cUpiAcc: {},
+        pUpiAcc: {},
+        mUpiAcc: {},
         accDetail: {},
         total: docObj ? (Number(docObj.total) || 0) : 0
       };
       const isGau = docKey.toLowerCase().includes('gaurav');
       const sumParts = res.cCash + res.cUpi + res.pCash + res.pUpi + res.mCash + res.mUpi;
+      const ptsList = (d && Array.isArray(d.patients) && d.patients.length)
+        ? d.patients
+        : (d && Array.isArray(d._shiftPatients) && d._shiftPatients.length ? d._shiftPatients : []);
+
       const addAccKind = (accName, amt, kind) => {
         const k = String(accName || '').trim();
         const v = Number(amt) || 0;
-        if (!k || !v) return;
-        res.accMap[k] = (res.accMap[k] || 0) + v;
+        if (!k || v <= 0) return;
         if (!res.accDetail[k]) res.accDetail[k] = { c: 0, p: 0, m: 0, total: 0 };
         res.accDetail[k][kind] += v;
         res.accDetail[k].total += v;
-        if (k.toUpperCase() === 'HUF') res.huf += v;
       };
-      if (d && Array.isArray(d.patients) && d.patients.length) {
+
+      const addUpiAcc = (mapObj, accName, amt) => {
+        const k = String(accName || '').trim() || 'Online/UPI';
+        const v = Number(amt) || 0;
+        if (v <= 0) return;
+        mapObj[k] = (mapObj[k] || 0) + v;
+      };
+
+      if (ptsList.length) {
         let pts = 0;
-        const addSplitOrSingle = (amt, mode, paidTo, kind, cAmt, uAmt, cashKey, upiKey) => {
+        const processLeg = (amt, mode, paidTo, kind, cAmt, uAmt, cashKey, upiKey, upiAccMap) => {
           const v = Number(amt) || 0;
-          if (!v) return;
-          if (paidTo) addAccKind(paidTo, v, kind);
-          if (sumParts > 0) return;
-          const m = String(mode || '').toLowerCase();
-          if (m === 'split') {
-            res[cashKey] += Number(cAmt) || 0;
-            res[upiKey] += Number(uAmt) || 0;
-          } else if (m.includes('upi') || m.includes('online') || m.includes('card') || m.includes('qr')) {
-            res[upiKey] += v;
+          if (v <= 0) return;
+          const m = String(mode || '').trim().toLowerCase();
+          const pt = String(paidTo || '').trim();
+          const isSplit = (m === 'split');
+          const isOnline = m.includes('upi') || m.includes('online') || m.includes('card') || m.includes('qr') || (!m && pt && pt.toLowerCase() !== 'cash');
+
+          if (isSplit) {
+            const cVal = Number(cAmt) || 0;
+            const uVal = (Number(uAmt) > 0) ? Number(uAmt) : Math.max(0, v - cVal);
+            if (cVal > 0) addAccKind('Cash', cVal, kind);
+            if (uVal > 0) {
+              const targetAcc = (pt && pt.toLowerCase() !== 'cash') ? pt : 'Online/UPI';
+              addAccKind(targetAcc, uVal, kind);
+              addUpiAcc(upiAccMap, targetAcc, uVal);
+            }
+            if (sumParts <= 0) {
+              res[cashKey] += cVal;
+              res[upiKey] += uVal;
+            }
+          } else if (isOnline) {
+            const targetAcc = (pt && pt.toLowerCase() !== 'cash') ? pt : 'Online/UPI';
+            addAccKind(targetAcc, v, kind);
+            addUpiAcc(upiAccMap, targetAcc, v);
+            if (sumParts <= 0) res[upiKey] += v;
           } else {
-            res[cashKey] += v;
+            addAccKind('Cash', v, kind);
+            if (sumParts <= 0) res[cashKey] += v;
           }
         };
-        d.patients.forEach(p => {
+
+        ptsList.forEach(p => {
           const pIsGau = String(p.doctorName || '').toLowerCase().includes('gaurav');
           if (pIsGau !== isGau) return;
           pts++;
-          addSplitOrSingle(p.consultFee, p.consultMode, p.consultPaidTo, 'c', p.consultCash, p.consultOnline, 'cCash', 'cUpi');
-          addSplitOrSingle(p.procFee, p.procMode, p.procPaidTo, 'p', p.procCash, p.procOnline, 'pCash', 'pUpi');
-          addSplitOrSingle(p.medAmount, p.medMode, p.medPaidTo, 'm', p.medCash, p.medOnline, 'mCash', 'mUpi');
+          processLeg(p.consultFee, p.consultMode, p.consultPaidTo, 'c', p.consultCash, p.consultOnline, 'cCash', 'cUpi', res.cUpiAcc);
+          processLeg(p.procFee, p.procMode, p.procPaidTo, 'p', p.procCash, p.procOnline, 'pCash', 'pUpi', res.pUpiAcc);
+          processLeg(p.medAmount, p.medMode, p.medPaidTo, 'm', p.medCash, p.medOnline, 'mCash', 'mUpi', res.mUpiAcc);
         });
         if (!res.patients) res.patients = pts;
-      } else if (d && d.accounts) {
-        // Fallback when dashboard/monthly API returns d.doctors and d.accounts WITHOUT d.patients array
-        const aMap = d.accounts;
-        Object.keys(aMap).forEach(accKey => {
-          const a = aMap[accKey] || {};
-          const accIsDoc = accKey.toLowerCase().includes('jasjyot') || accKey.toLowerCase().includes('gaurav');
-          if (accIsDoc) {
-            const matchesThis = (isGau && accKey.toLowerCase().includes('gaurav')) || (!isGau && accKey.toLowerCase().includes('jasjyot'));
-            if (!matchesThis) return;
-          }
-          const c = Number(a.consult) || 0;
-          const p = Number(a.procedure) || 0;
-          const m = Number(a.med) || 0;
-          if (!accIsDoc && !isGau) {
-            // Only attach Cash/HUF/Ajay summary if docObj has totals
-            if (res.total > 0) {
-              if (c > 0) addAccKind(accKey, c, 'c');
-              if (p > 0) addAccKind(accKey, p, 'p');
-              if (m > 0) addAccKind(accKey, m, 'm');
-            }
-          } else if (accIsDoc) {
-            if (c > 0) addAccKind(accKey, c, 'c');
-            if (p > 0) addAccKind(accKey, p, 'p');
-            if (m > 0) addAccKind(accKey, m, 'm');
-          }
-        });
       }
+
       res.cash = res.cCash + res.pCash + res.mCash;
       res.upi = res.cUpi + res.pUpi + res.mUpi;
-      res.total = res.total || (res.cash + res.upi + res.huf);
+      res.total = res.total || (res.cash + res.upi);
       return res;
     }
 
@@ -1956,37 +2050,33 @@
       const jas = buildDocShiftStats(d, 'Dr. Jasjyot Kaur');
       const gau = buildDocShiftStats(d, 'Dr. Gaurav Mahajan');
       const bothTot = Math.max(jas.total + gau.total, 1);
-      const aMap = (d && d.accounts) ? d.accounts : {};
 
       const renderTotalPills = (s) => {
         const pills = [];
         if (s.cash > 0) pills.push(`<span class="mode-pill cash">💵 Total Cash ${inr(s.cash)}</span>`);
         if (s.upi > 0) pills.push(`<span class="mode-pill upi">📲 Total UPI ${inr(s.upi)}</span>`);
-        if (s.huf > 0) pills.push(`<span class="mode-pill" style="color:var(--amber);border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);">🏦 HUF ${inr(s.huf)}</span>`);
-        Object.keys(s.accMap || {}).forEach(ak => {
-          if (ak.toUpperCase() === 'HUF' || ak.toLowerCase() === 'cash') return;
-          const av = s.accMap[ak] || 0;
-          if (av > 0) pills.push(`<span class="mode-pill upi">${esc(ak)}: ${inr(av)}</span>`);
-        });
         return pills.length ? pills.join('') : '<span style="font-size:0.78rem;color:var(--muted);">कोई पेमेंट नहीं</span>';
       };
 
       const renderCatRows = (s) => {
         const rows = [];
-        const addCat = (cls, icon, label, c, u) => {
+        const addCat = (cls, icon, label, c, u, upiAccMap) => {
           const tot = (Number(c) || 0) + (Number(u) || 0);
           if (tot <= 0) return;
           const sub = [];
           if (c > 0) sub.push(`<span class="sub-pill cash">💵 Cash ${inr(c)}</span>`);
           if (u > 0) sub.push(`<span class="sub-pill upi">📲 UPI ${inr(u)}</span>`);
+          const accKeys = Object.keys(upiAccMap || {}).filter(k => (Number(upiAccMap[k]) || 0) > 0);
+          const accPills = accKeys.map(k => `<span class="acc-pill ${accClassName(k)}">${esc(shortAccLabel(k))}: ${inr(upiAccMap[k])}</span>`).join('');
           rows.push(`<div class="doc-cat-row ${cls}">
             <div class="doc-cat-top"><span class="doc-cat-label">${icon} ${label}</span><span class="doc-cat-total">${inr(tot)}</span></div>
             <div class="doc-cat-pills">${sub.join('')}</div>
+            ${accPills ? `<div class="acc-breakdown-row" style="margin-top:5px;">${accPills}</div>` : ''}
           </div>`);
         };
-        addCat('cons', '🩺', 'Consultation', s.cCash, s.cUpi);
-        addCat('proc', '🔬', 'Procedure', s.pCash, s.pUpi);
-        addCat('med', '💊', 'Medicine', s.mCash, s.mUpi);
+        addCat('cons', '🩺', 'Consultation', s.cCash, s.cUpi, s.cUpiAcc);
+        addCat('proc', '🔬', 'Procedure', s.pCash, s.pUpi, s.pUpiAcc);
+        addCat('med', '💊', 'Medicine', s.mCash, s.mUpi, s.mUpiAcc);
         return rows.join('');
       };
 
@@ -2009,29 +2099,23 @@
         if (barEl) barEl.style.width = pct + '%';
         const accEl = document.getElementById(prefix + 'Doc' + code + 'Acc');
         if (accEl) {
-          const keys = Object.keys(s.accDetail || {}).filter(k => (s.accDetail[k].total || 0) > 0);
-          let pillsHtml = '';
-          if (keys.length) {
-            pillsHtml = keys.map(k => {
+          const preferredOrder = ['HUF', 'Dr. Jasjyot Kaur', 'Dr. Gaurav Mahajan', 'Ajay', 'Cash'];
+          const allKeys = Object.keys(s.accDetail || {}).filter(k => (s.accDetail[k].total || 0) > 0);
+          const ordered = [
+            ...preferredOrder.filter(k => allKeys.includes(k)),
+            ...allKeys.filter(k => !preferredOrder.includes(k))
+          ];
+          if (ordered.length) {
+            const pills = ordered.map(k => {
               const ad = s.accDetail[k];
               const sub = [];
               if (ad.c > 0) sub.push(`C:${inr(ad.c)}`);
               if (ad.p > 0) sub.push(`P:${inr(ad.p)}`);
               if (ad.m > 0) sub.push(`M:${inr(ad.m)}`);
               const cls = accClassName(k);
-              return `<span class="acc-pill ${cls}">${esc(k)}: ${inr(ad.total)}${sub.length ? ` (${sub.join(', ')})` : ''}</span>`;
+              return `<span class="acc-pill ${cls}">${esc(shortAccLabel(k))}: ${inr(ad.total)}${sub.length ? ` (${sub.join(', ')})` : ''}</span>`;
             }).join('');
-          } else {
-            // Show active UPI/Account totals from d.accounts when per-patient paidTo isn't returned
-            const accKeys = ['HUF', 'Ajay', 'Dr. Jasjyot Kaur', 'Dr. Gaurav Mahajan'].filter(k => (Number((aMap[k]||{}).total) || 0) > 0);
-            pillsHtml = accKeys.map(k => {
-              const a = aMap[k] || {};
-              const cls = accClassName(k);
-              return `<span class="acc-pill ${cls}">${esc(k)}: ${inr(a.total)}</span>`;
-            }).join('');
-          }
-          if (pillsHtml) {
-            accEl.innerHTML = `<div class="doc-shift-acc-title">🏦 UPI / Account-Wise (${shiftLbl})</div><div class="acc-breakdown-row">${pillsHtml}</div>`;
+            accEl.innerHTML = `<div class="doc-shift-acc-title">🏦 ${shiftLbl} Shift — Account-Wise</div><div class="acc-breakdown-row">${pills}</div>`;
             accEl.style.display = 'block';
           } else {
             accEl.innerHTML = '';
@@ -2590,6 +2674,7 @@
     }
 
 
+    populateFontFamilyDropdown();
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
     applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue');
