@@ -591,13 +591,14 @@
         <h1 class="brand">Mahajan ENT Clinic</h1>
         <div class="sub">
           <span>ENT &amp; Pharmacy</span>
-          <span class="upd-tag" id="lastUpdated">Updated: --</span>
+          <span class="upd-tag" id="lastUpdated">Last synced: --</span>
         </div>
       </div>
     </div>
     <div class="row no-print" style="gap:5px;">
-      <button class="btn sm sec" onclick="switchTab('opd')" title="New Patient / OPD">+ OPD</button>
-      <button class="btn sm sec" onclick="refreshAll()" id="refreshBtn">↻</button>
+      <button class="btn sm sec hidden" id="hdrHomeBtn" onclick="switchTab('daily')" title="Home पर लौटें">🏠 Home</button>
+      <button class="btn sm sec" id="hdrOpdBtn" onclick="switchTab('opd')" title="New Patient / OPD">+ OPD</button>
+      <button class="btn sm sec" onclick="refreshAll()" id="refreshBtn" title="Sync / Refresh">↻</button>
     </div>
   </header>
 
@@ -614,6 +615,7 @@
           <div style="flex:1; min-width:140px;"><label>तारीख चुनें (Daily Report)</label><input type="date" id="reportDate" onchange="loadDashboard()" /></div>
           <div class="row" style="padding-top:14px; gap:6px;">
             <button class="btn sm sec" onclick="setToday(); loadDashboard();">आज</button>
+            <button class="btn sm sec" onclick="setYesterday(); loadDashboard();">कल</button>
             <button class="btn sm" onclick="loadDashboard()">देखें</button>
             <button class="btn sm wa" onclick="shareDailyWA()">📲 WA</button>
             <button class="btn sm pdf" onclick="printReport()">🖨️ PDF</button>
@@ -718,6 +720,10 @@
           </div>
         </div>
         <div id="aiRxStatusBox" class="hidden" style="margin-bottom:8px;"></div>
+        <div id="opdDraftBanner" class="info-alert hidden" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span>📝 अधूरा ड्राफ़्ट अपने आप सेव है</span>
+          <button type="button" class="btn xs sec" onclick="clearOpdDraft(true)">🗑️ Clear Draft</button>
+        </div>
         <form id="patientForm" onsubmit="submitPatient(event)">
           <div style="margin-bottom:8px;">
             <label style="color:var(--accent);">Doctor Name (किस डॉक्टर ने देखा) *</label>
@@ -1298,7 +1304,7 @@
       window.addEventListener('touchend', () => { if (!pulling) return; pulling = false; bar.style.height = '0px'; if (dist > 75) refreshAll(); dist = 0; });
     })();
 
-    function markUpdated(fromCacheTs) { const d = fromCacheTs ? new Date(fromCacheTs) : new Date(); const t = d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true }); document.getElementById('lastUpdated').textContent = (fromCacheTs ? 'Cached: ' : 'Updated: ') + t; }
+    function markUpdated(fromCacheTs) { const d = fromCacheTs ? new Date(fromCacheTs) : new Date(); const t = d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true }); document.getElementById('lastUpdated').textContent = (fromCacheTs ? 'Cached: ' : 'Last synced: ') + t; }
     function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => { el.style.display = 'none'; }, 2600); }
     function inr(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1310,20 +1316,37 @@
     function setToday() { const now = new Date(), iso = fmtISO(now), ym = iso.slice(0, 7); document.getElementById('reportDate').value = iso; document.getElementById('reportMonth').value = ym; document.getElementById('duesMonth').value = ym; const weekAgo = new Date(now.getTime() - 6 * 86400000); document.getElementById('rangeFrom').value = fmtISO(weekAgo); document.getElementById('rangeTo').value = iso; }
     function openSideDrawer() { document.getElementById('sideDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
     function closeSideDrawer() { document.getElementById('sideDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
+    let currentActiveTab = 'daily';
+    function setYesterday() {
+      const yest = new Date(Date.now() - 86400000);
+      const iso = fmtISO(yest);
+      const el = document.getElementById('reportDate');
+      if (el) el.value = iso;
+    }
     function switchTab(t) {
+      currentActiveTab = t || 'daily';
       const allTabs = ['daily', 'opd', 'history', 'monthly', 'stock', 'dues', 'settings'];
       allTabs.forEach(k => {
         const sec = document.getElementById('tab-' + k);
-        if (sec) sec.classList.toggle('hidden', k !== t);
+        if (sec) sec.classList.toggle('hidden', k !== currentActiveTab);
         const nav = document.getElementById('nav-' + k);
-        if (nav) nav.classList.toggle('active', k === t);
+        if (nav) nav.classList.toggle('active', k === currentActiveTab);
       });
-      document.querySelectorAll('.drawer-btn').forEach(b => b.classList.toggle('active', b.dataset.drawerTab === t));
-      if (t === 'monthly') { reportMode === 'monthly' ? loadMonthly() : loadRange(); }
-      if (t === 'stock' && !stockCache) loadStock();
-      if (t === 'dues') loadDues();
-      if (t === 'history') loadRecentHistoryTab();
-      if (t === 'settings') { const ci = document.getElementById('shiftCutoffInput'); if (ci) ci.value = getShiftCutoff(); }
+      document.querySelectorAll('.drawer-btn').forEach(b => {
+        const isAct = (b.dataset.drawerTab === currentActiveTab);
+        b.classList.toggle('active', isAct);
+        const sp = b.querySelector('span');
+        if (sp) sp.textContent = isAct ? '●' : '›';
+      });
+      const hb = document.getElementById('hdrHomeBtn');
+      const ob = document.getElementById('hdrOpdBtn');
+      if (hb) hb.classList.toggle('hidden', currentActiveTab === 'daily');
+      if (ob) ob.classList.toggle('hidden', currentActiveTab === 'opd');
+      if (currentActiveTab === 'monthly') { reportMode === 'monthly' ? loadMonthly() : loadRange(); }
+      if (currentActiveTab === 'stock' && !stockCache) loadStock();
+      if (currentActiveTab === 'dues') loadDues();
+      if (currentActiveTab === 'history') loadRecentHistoryTab();
+      if (currentActiveTab === 'settings') { const ci = document.getElementById('shiftCutoffInput'); if (ci) ci.value = getShiftCutoff(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     async function apiGet(params) { if (!navigator.onLine) throw new Error('No Internet Connection'); const r = await fetch(`${API_URL}?${new URLSearchParams(params)}`); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error'); markUpdated(); return j.data; }
@@ -1679,8 +1702,14 @@
       try { const d = await apiGet({ action: 'dashboard', date: dt }); cacheSet('dash_' + dt, d); renderDashboardData(d); } catch (e) { if (!cached) toast('Load Error: ' + e.message); }
     }
 
+    let isSavingPatient = false;
     async function submitPatient(ev) {
       ev.preventDefault();
+      if (isSavingPatient) { toast('⏳ सेव हो रहा है, कृपया प्रतीक्षा करें...'); return; }
+      isSavingPatient = true;
+      const saveBtn = document.getElementById('savePatBtn');
+      const origBtnText = saveBtn ? saveBtn.textContent : 'Save Patient Record';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.style.opacity = '0.65'; saveBtn.textContent = '⏳ Saving...'; }
       const meds = [];
       document.querySelectorAll('#medRows .med-card').forEach(r => {
         const name = r.querySelector('.m-name').value.trim();
@@ -1721,8 +1750,15 @@
       try {
         if (editingRowIndex) { await apiPost({ action: 'updatePatient', rowIndex: editingRowIndex, entry }); toast('पेशेंट रिकॉर्ड अपडेट हो गया!'); }
         else { await apiPost({ action: 'addPatient', entry }); toast('पेशेंट रिकॉर्ड सेव हो गया!'); }
+        clearOpdDraft(false);
         cancelEdit(); loadDashboard();
       } catch (e) { toast('Save Error: ' + e.message); }
+      finally {
+        setTimeout(() => {
+          isSavingPatient = false;
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.style.opacity = ''; saveBtn.textContent = editingRowIndex ? 'Update Patient Record' : 'Save Patient Record'; }
+        }, 2500);
+      }
     }
 
     function setQuickRange(days) { const now = new Date(); document.getElementById('rangeFrom').value = fmtISO(new Date(now.getTime() - (days - 1) * 86400000)); document.getElementById('rangeTo').value = fmtISO(now); loadRange(); }
@@ -2674,6 +2710,130 @@
     }
 
 
+    // ==========================================
+    // OPD DRAFT AUTO-SAVE & ANDROID BACK BUTTON
+    // ==========================================
+    const OPD_DRAFT_KEY = 'ent_opd_draft_v1';
+    let _opdDraftTimer = null;
+
+    function saveOpdDraftNow() {
+      if (editingRowIndex) return;
+      try {
+        const meds = [];
+        document.querySelectorAll('#medRows .med-card').forEach(r => {
+          const name = (r.querySelector('.m-name') && r.querySelector('.m-name').value || '').trim();
+          if (!name) return;
+          meds.push({
+            name,
+            frequency: r.querySelector('.m-freq') ? r.querySelector('.m-freq').value : '1-0-1',
+            timing: r.querySelector('.m-time') ? r.querySelector('.m-time').value : 'After Food',
+            doseNum: r.querySelector('.m-dose-num') ? r.querySelector('.m-dose-num').value : '1',
+            doseUnit: r.querySelector('.m-dose-unit') ? r.querySelector('.m-dose-unit').value : 'Tab',
+            durNum: r.querySelector('.m-dur-num') ? r.querySelector('.m-dur-num').value : '5',
+            durUnit: r.querySelector('.m-dur-unit') ? r.querySelector('.m-dur-unit').value : 'Days'
+          });
+        });
+        const draft = {
+          pDoctor: document.getElementById('pDoctor').value,
+          pMobile: document.getElementById('pMobile').value,
+          pName: document.getElementById('pName').value,
+          pAge: document.getElementById('pAge').value,
+          pGender: document.getElementById('pGender').value,
+          pDiagnosis: document.getElementById('pDiagnosis').value,
+          cFee: document.getElementById('cFee').value,
+          cMode: document.getElementById('cMode').value,
+          cPaidTo: document.getElementById('cPaidTo').value,
+          pProcSelect: document.getElementById('pProcSelect').value,
+          pProcOther: document.getElementById('pProcOther').value,
+          pFee: document.getElementById('pFee').value,
+          pMode: document.getElementById('pMode').value,
+          pPaidTo: document.getElementById('pPaidTo').value,
+          mFee: document.getElementById('mFee').value,
+          mMode: document.getElementById('mMode').value,
+          mPaidTo: document.getElementById('mPaidTo').value,
+          meds
+        };
+        const hasContent = Boolean((draft.pName || '').trim() || (draft.pMobile || '').trim() || (draft.pDiagnosis || '').trim() || meds.length || Number(draft.cFee) > 0 || Number(draft.mFee) > 0 || Number(draft.pFee) > 0);
+        if (hasContent) {
+          localStorage.setItem(OPD_DRAFT_KEY, JSON.stringify(draft));
+          const b = document.getElementById('opdDraftBanner');
+          if (b) b.classList.remove('hidden');
+        } else {
+          localStorage.removeItem(OPD_DRAFT_KEY);
+          const b = document.getElementById('opdDraftBanner');
+          if (b) b.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function scheduleOpdDraftSave() {
+      clearTimeout(_opdDraftTimer);
+      _opdDraftTimer = setTimeout(saveOpdDraftNow, 350);
+    }
+
+    function restoreOpdDraft() {
+      try {
+        const raw = localStorage.getItem(OPD_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return;
+        ['pDoctor','pMobile','pName','pAge','pGender','pDiagnosis','cFee','cMode','cPaidTo','pProcSelect','pProcOther','pFee','pMode','pPaidTo','mFee','mMode','mPaidTo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && d[id] !== undefined && d[id] !== null) el.value = d[id];
+        });
+        toggleOtherProc();
+        if (Array.isArray(d.meds) && d.meds.length) {
+          document.getElementById('medRows').innerHTML = '';
+          d.meds.forEach(m => addMedRow(m));
+        }
+        const b = document.getElementById('opdDraftBanner');
+        if (b) b.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    function clearOpdDraft(resetFormToo) {
+      try { localStorage.removeItem(OPD_DRAFT_KEY); } catch (e) {}
+      const b = document.getElementById('opdDraftBanner');
+      if (b) b.classList.add('hidden');
+      if (resetFormToo) { cancelEdit(); toast('ड्राफ़्ट क्लियर हो गया'); }
+    }
+
+    function initOpdDraftListeners() {
+      const form = document.getElementById('patientForm');
+      if (!form) return;
+      form.addEventListener('input', scheduleOpdDraftSave);
+      form.addEventListener('change', scheduleOpdDraftSave);
+    }
+
+    function initAndroidBackButton() {
+      let lastBackTs = 0;
+      const handleBack = () => {
+        const drawer = document.getElementById('sideDrawer');
+        if (drawer && drawer.classList.contains('open')) { closeSideDrawer(); return true; }
+        const openModal = document.querySelector('.modal-bg.open');
+        if (openModal) { openModal.classList.remove('open'); return true; }
+        if (currentActiveTab !== 'daily') { switchTab('daily'); return true; }
+        const now = Date.now();
+        if (now - lastBackTs < 2000) {
+          const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+          if (capApp && capApp.exitApp) capApp.exitApp();
+          return false;
+        }
+        lastBackTs = now;
+        toast('बाहर निकलने के लिए फिर से Back दबाएँ');
+        return true;
+      };
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && capApp.addListener) {
+          capApp.addListener('backButton', () => { handleBack(); });
+        }
+      } catch (e) {}
+      document.addEventListener('backbutton', (e) => {
+        if (handleBack()) e.preventDefault();
+      }, false);
+    }
+
     populateFontFamilyDropdown();
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
@@ -2681,7 +2841,7 @@
     applyRepDisplay();
     refreshDiagnosisOptions([]);
     updateOnlineStatus();
-    setToday(); applyShiftDoctorDefault(); addMedRow(); refreshAll(); syncReportSettingsFromCloud();
+    setToday(); applyShiftDoctorDefault(); addMedRow(); initOpdDraftListeners(); restoreOpdDraft(); initAndroidBackButton(); refreshAll(); syncReportSettingsFromCloud();
   </script>
 
 </body>
