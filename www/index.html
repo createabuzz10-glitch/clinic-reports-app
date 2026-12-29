@@ -560,300 +560,6 @@
     body.compact-l .kpi-v { font-size: 1.24rem; }
     body.compact-l input, body.compact-l select, body.compact-l textarea { padding: 9px 11px; font-size: 1rem; }
 
-
-    .dose-pattern-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(34,211,238,0.16), rgba(52,211,153,0.14));
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-    .dose-pattern-badge strong {
-      font-size: 0.96rem;
-      color: var(--amber);
-      letter-spacing: 0.6px;
-    }
-    [data-theme^="light-"] .dose-pattern-badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #0284c7;
-    }
-    [data-theme^="light-"] .dose-pattern-badge strong {
-      color: #b45309;
-    }
-    .edit-meds-alert {
-      margin-bottom: 10px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: rgba(251,191,36,0.14);
-      border: 1.5px solid var(--amber);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .edit-meds-alert .ema-raw {
-      margin-top: 4px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      background: var(--input-bg);
-      color: var(--emerald);
-      font-weight: 700;
-      word-break: break-word;
-    }
-    .save-guard-banner {
-      margin-bottom: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: rgba(244,63,94,0.14);
-      border: 1.5px solid var(--rose);
-      color: var(--rose);
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-
-    /* === MEDICINE PROFIT & SALES TAB === */
-    .seg-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin-bottom: 10px;
-      background: var(--input-bg);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    @media (max-width: 480px) { .seg-row-4 { grid-template-columns: repeat(2, 1fr); } }
-    .mp-hero-card {
-      background: linear-gradient(135deg, rgba(16,185,129,0.22) 0%, rgba(34,211,238,0.14) 55%, rgba(15,23,42,0.94) 100%);
-      border: 1.5px solid var(--emerald);
-      border-radius: 18px;
-      padding: 16px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 12px 30px rgba(16,185,129,0.16);
-      position: relative;
-      overflow: hidden;
-    }
-    [data-theme^="light-"] .mp-hero-card {
-      background: linear-gradient(135deg, #d1fae5 0%, #e0f2fe 58%, #ffffff 100%);
-      box-shadow: 0 8px 22px rgba(5,150,105,0.12);
-    }
-    .mp-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .mp-hero-lbl {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text);
-      opacity: 0.9;
-    }
-    .mp-hero-val {
-      font-size: 2.15rem;
-      font-weight: 900;
-      color: var(--emerald);
-      letter-spacing: -0.6px;
-      line-height: 1.15;
-      margin: 4px 0 6px;
-    }
-    .mp-hero-val.loss { color: var(--rose); }
-    .mp-hero-badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .mp-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-    .mp-badge.ok { color: var(--emerald); border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.14); }
-    .mp-badge.warn { color: var(--amber); border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.14); }
-    .mp-badge.bad { color: var(--rose); border-color: rgba(251,113,133,0.45); background: rgba(244,63,94,0.14); }
-    .mp-badge.info { color: var(--accent); border-color: rgba(34,211,238,0.45); background: rgba(34,211,238,0.12); }
-
-    .mp-sync-bar {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .mp-prog-track {
-      height: 8px;
-      background: var(--input-bg);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-      border: 1px solid var(--border);
-    }
-    .mp-prog-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--emerald));
-      transition: width .2s ease;
-    }
-
-    .mp-stack-bar {
-      height: 18px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      margin: 8px 0;
-    }
-    .mp-seg { height: 100%; transition: width .4s ease; }
-    .mp-seg.cost { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-    .mp-seg.profit { background: linear-gradient(90deg, #059669, #34d399); }
-    .mp-seg.disc10 { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
-    .mp-seg.extrad { background: linear-gradient(90deg, #e11d48, #fb7185); }
-    .mp-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .mp-legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .mp-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-
-    .mp-waterfall { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
-    .mp-wf-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 10px;
-      border-radius: 9px;
-      font-size: 0.87rem;
-      font-weight: 700;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-    }
-    .mp-wf-row.wf-mrp { border-left: 4px solid var(--accent); }
-    .mp-wf-row.wf-d10 { border-left: 4px solid var(--purple); color: var(--purple); }
-    .mp-wf-row.wf-exp { border-left: 4px solid var(--indigo); }
-    .mp-wf-row.wf-extra { border-left: 4px solid var(--rose); color: var(--rose); }
-    .mp-wf-row.wf-extra.gain { border-left: 4px solid var(--emerald); color: var(--emerald); }
-    .mp-wf-row.wf-actual { border-left: 4px solid var(--cyan); background: rgba(34,211,238,0.09); font-weight: 800; }
-    .mp-wf-row.wf-cost { border-left: 4px solid var(--amber); color: var(--amber); }
-    .mp-wf-row.wf-profit {
-      border: 1.5px solid var(--emerald);
-      background: rgba(16,185,129,0.16);
-      color: var(--emerald);
-      font-size: 1rem;
-      font-weight: 900;
-      padding: 10px 11px;
-    }
-    .mp-wf-row.wf-profit.loss {
-      border-color: var(--rose);
-      background: rgba(244,63,94,0.16);
-      color: var(--rose);
-    }
-
-    .mp-chart-wrap {
-      width: 100%;
-      overflow-x: auto;
-      padding: 6px 2px 2px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .mp-chart-detail {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .mp-top-item {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-bottom: 7px;
-    }
-    .mp-top-bar {
-      height: 7px;
-      background: var(--input-bg);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 5px;
-    }
-    .mp-top-fill { height: 100%; border-radius: 99px; }
-    .mp-chip-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-    .mp-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface2);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .mp-chip.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: var(--btn-text);
-      border-color: transparent;
-    }
-    .mp-margin-pill {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .mp-margin-pill.hi { background: rgba(16,185,129,0.18); color: var(--emerald); }
-    .mp-margin-pill.mid { background: rgba(251,191,36,0.18); color: var(--amber); }
-    .mp-margin-pill.lo { background: rgba(244,63,94,0.18); color: var(--rose); }
-    .mp-margin-pill.nocost { background: rgba(148,163,184,0.18); color: var(--muted); }
-    .mp-table-foot td {
-      font-weight: 900;
-      background: var(--surface2);
-      border-top: 2px solid var(--accent);
-      color: var(--text);
-    }
-
-
-    .med-lump-item {
-      background: linear-gradient(155deg, rgba(251,191,36,0.12), var(--surface2));
-      border: 1px solid rgba(251,191,36,0.42);
-      border-left: 4px solid var(--amber);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 0.84rem;
-    }
-
   </style>
 </head>
 <body>
@@ -873,7 +579,6 @@
     <button class="drawer-btn" data-drawer-tab="opd" onclick="switchTab('opd'); closeSideDrawer();">🩺 New Patient / OPD &amp; Rx<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="history" onclick="switchTab('history'); closeSideDrawer();">📜 Bill &amp; Search History<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="monthly" onclick="switchTab('monthly'); closeSideDrawer();">📅 Reports<span>›</span></button>
-    <button class="drawer-btn" data-drawer-tab="medprofit" onclick="switchTab('medprofit'); closeSideDrawer();">💰 Medicine Profit<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="stock" onclick="switchTab('stock'); closeSideDrawer();">💊 Stock<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="dues" onclick="switchTab('dues'); closeSideDrawer();">📦 MR Dues<span>›</span></button>
     <button class="drawer-btn" data-drawer-tab="settings" onclick="switchTab('settings'); closeSideDrawer();">⚙️ Settings &amp; Update<span>›</span></button>
@@ -937,7 +642,6 @@
           <span>Extra Disc / Round-off: <strong id="dRoundDiff" style="color:var(--amber);">₹0 (0%)</strong></span>
         </div>
         <div id="dailyRoundAlert" class="warn-alert hidden"></div>
-        <div id="dailyLumpMedNote" class="info-alert hidden" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"></div>
         <div class="cmp-box">
           <span>Avg / Patient (ARPP): <strong id="dArpp" style="color:var(--cyan);">₹0</strong></span>
           <span>Med Conversion: <strong id="dConvRate" style="color:var(--emerald);">0%</strong></span>
@@ -1020,18 +724,10 @@
           <span>📝 अधूरा ड्राफ़्ट अपने आप सेव है</span>
           <button type="button" class="btn xs sec" onclick="clearOpdDraft(true)">🗑️ Clear Draft</button>
         </div>
-        <div id="saveGuardBanner" class="save-guard-banner hidden"></div>
-        <div id="editMedsAlert" class="edit-meds-alert hidden"></div>
         <form id="patientForm" onsubmit="submitPatient(event)">
-          <div class="grid-2" style="margin-bottom:8px;">
-            <div>
-              <label style="color:var(--accent);">Doctor Name (किस डॉक्टर ने देखा) *</label>
-              <select id="pDoctor"><option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option><option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option></select>
-            </div>
-            <div>
-              <label style="color:var(--accent);">Visit Date (तारीख)</label>
-              <input type="date" id="pEntryDate" onchange="if(!editingRowIndex) document.getElementById('reportDate').value=this.value;" />
-            </div>
+          <div style="margin-bottom:8px;">
+            <label style="color:var(--accent);">Doctor Name (किस डॉक्टर ने देखा) *</label>
+            <select id="pDoctor"><option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option><option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option></select>
           </div>
           <div class="grid-2">
             <div>
@@ -1334,11 +1030,8 @@
             <div class="doc-progress-wrap"><div class="doc-progress-fill eve" id="mDocGauBar" style="width:0%"></div></div>
           </div>
         </div>
-                <div class="row no-print" style="margin-top:8px;justify-content:space-between;gap:6px;">
-          <div class="row" style="gap:6px;">
-            <button type="button" class="btn sm sec" onclick="openAdjustmentModal()">➕ Leave / OPD Adj</button>
-            <button type="button" class="btn sm" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;" onclick="openMedLumpSumModal()">💊 Lump-Sum Medicine</button>
-          </div>
+        <div class="row no-print" style="margin-top:8px;justify-content:space-between;">
+          <button type="button" class="btn sm sec" onclick="openAdjustmentModal()">➕ Leave / Manual Adjustment</button>
           <span id="mAdjBadge" style="font-size:0.79rem;font-weight:700;color:var(--amber);"></span>
         </div>
       </div>
@@ -1371,17 +1064,6 @@
         <div class="head"><h3 class="title">📊 Year-Round Comparison (Jan–Dec)</h3><span class="pill" id="yearCmpPill">2026</span></div>
         <div style="overflow-x:auto;"><table><thead><tr><th>Month</th><th>Pts</th><th>Cash</th><th>UPI</th><th>Grand Total</th></tr></thead><tbody id="yearCmpBody"></tbody></table></div>
       </div>
-      <div class="card hidden" id="medLumpListCard">
-        <div class="head">
-          <h3 class="title">📝 Lump-Sum Medicine Entries (इस अवधि में)</h3>
-          <div class="row" style="gap:5px;">
-            <span class="pill" id="medLumpCountPill">0 entries</span>
-            <button type="button" class="btn xs sec no-print" onclick="openMedLumpSumModal()">+ जोड़ें</button>
-          </div>
-        </div>
-        <div id="medLumpListBody"></div>
-      </div>
-
       <div class="card">
         <div class="head"><h3 class="title">🏆 Top-Selling Medicines</h3><span class="pill" id="mTopMedsPill">Selected Day Top 5</span></div>
         <div id="monthlyTopMedsList"></div>
@@ -1473,229 +1155,6 @@
         <div id="mrSummaryList"></div>
       </div>
     </section>
-    <!-- TAB: MEDICINE PROFIT & SALES (DEDICATED) -->
-    <section id="tab-medprofit" class="hidden">
-      <!-- CONTROLS CARD -->
-      <div class="card">
-        <div class="head">
-          <h3 class="title">💊 Medicine Profit &amp; Sales</h3>
-          <div class="row" style="gap:5px;">
-            <span class="pill" id="mpPeriodBadge">—</span>
-            <button type="button" class="btn sm wa no-print" onclick="shareMedProfitWA()">📲 WA</button>
-            <button type="button" class="btn sm pdf no-print" onclick="printReport()">🖨️ PDF</button>
-          </div>
-        </div>
-
-        <div class="seg-row-4 no-print">
-          <button type="button" class="seg-btn" id="mpModeWeek" onclick="setMpMode('week')">📅 हफ़्ता</button>
-          <button type="button" class="seg-btn active" id="mpModeMonth" onclick="setMpMode('month')">📆 महीना</button>
-          <button type="button" class="seg-btn" id="mpModeRange" onclick="setMpMode('range')">🗓️ डेट रेंज</button>
-          <button type="button" class="seg-btn" id="mpModeYear" onclick="setMpMode('year')">📊 पूरा साल</button>
-        </div>
-
-        <!-- WEEK CONTROLS -->
-        <div id="mpWeekBox" class="no-print hidden">
-          <div class="row" style="justify-content:space-between;gap:6px;">
-            <div class="row" style="gap:5px;">
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(1)">आज</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(2)">कल से</button>
-              <button type="button" class="btn xs" onclick="setMpQuickDays(7)">पिछले 7 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpWeekCurrentMonSat()">यह हफ़्ता (Mon–Sat)</button>
-            </div>
-            <span id="mpWeekLabel" style="font-size:0.78rem;color:var(--muted);font-weight:700;"></span>
-          </div>
-        </div>
-
-        <!-- MONTH CONTROLS -->
-        <div id="mpMonthBox" class="no-print">
-          <div class="row" style="justify-content:space-between;gap:6px;">
-            <div style="flex:1;min-width:150px;">
-              <label>महीना चुनें</label>
-              <input type="month" id="mpMonthInput" onchange="loadMedProfit(false)" />
-            </div>
-            <div class="row" style="padding-top:15px;gap:5px;">
-              <button type="button" class="btn sm sec" onclick="shiftMpMonth(-1)">◀ पिछला</button>
-              <button type="button" class="btn sm sec" onclick="shiftMpMonth(0)">यह महीना</button>
-              <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- CUSTOM RANGE CONTROLS (UP TO 1 YEAR) -->
-        <div id="mpRangeBox" class="no-print hidden">
-          <div class="grid-2" style="margin-bottom:6px;">
-            <div><label>From Date</label><input type="date" id="mpFromInput" /></div>
-            <div><label>To Date</label><input type="date" id="mpToInput" /></div>
-          </div>
-          <div class="row" style="justify-content:space-between;gap:5px;">
-            <div class="row" style="gap:5px;">
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(7)">7 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(15)">15 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(30)">30 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(90)">3 महीने</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(365)">1 साल</button>
-            </div>
-            <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
-          </div>
-        </div>
-
-        <!-- YEAR CONTROLS -->
-        <div id="mpYearBox" class="no-print hidden">
-          <div class="row" style="justify-content:space-between;gap:6px;">
-            <div style="flex:1;min-width:130px;">
-              <label>साल चुनें (Jan – Dec)</label>
-              <select id="mpYearInput" onchange="loadMedProfit(false)"></select>
-            </div>
-            <div class="row" style="padding-top:15px;gap:5px;">
-              <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- SYNC STATUS BAR -->
-        <div class="mp-sync-bar no-print" id="mpSyncBar">
-          <div class="row" style="justify-content:space-between;gap:6px;">
-            <span id="mpSyncText">⏳ डेटा तैयार हो रहा है...</span>
-            <div class="row" style="gap:5px;align-items:center;">
-              <label style="margin:0;display:inline-flex;align-items:center;gap:4px;font-size:0.74rem;cursor:pointer;">
-                <input type="checkbox" id="mpSkipSunChk" checked style="width:auto;margin:0;" /> रविवार छोड़ें
-              </label>
-              <button type="button" class="btn xs" id="mpSyncBtn" onclick="syncMpMissingDays(false)">🔄 Exact Sync</button>
-              <button type="button" class="btn xs sec" id="mpForceBtn" onclick="syncMpMissingDays(true)" title="आज व सभी तारीख़ें फिर से लाएँ">↻</button>
-              <button type="button" class="btn xs hidden" id="mpCancelSyncBtn" style="background:var(--rose);color:#fff;" onclick="cancelMpSync()">■ Stop</button>
-            </div>
-          </div>
-          <div id="mpProgressWrap" class="hidden">
-            <div class="mp-prog-track"><div class="mp-prog-fill" id="mpProgFill"></div></div>
-            <div id="mpProgText" style="font-size:0.72rem;color:var(--accent);margin-top:3px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 1. HERO NET PROFIT CARD (MAIN FOCUS) -->
-      <div class="mp-hero-card">
-        <div class="mp-hero-top">
-          <div>
-            <div class="mp-hero-lbl">💰 असली शुद्ध मुनाफ़ा (Net Actual Profit — 10% + Extra छूट के बाद)</div>
-            <div class="mp-hero-val" id="mpHeroProfit">₹0</div>
-          </div>
-          <div id="mpHeroSourceBadge" class="mp-badge info">लोड हो रहा...</div>
-        </div>
-        <div class="mp-hero-badges">
-          <span class="mp-badge ok" id="mpHeroMargin">Net Margin: 0%</span>
-          <span class="mp-badge info" id="mpHeroRoi">Cost पर Return: 0%</span>
-          <span class="mp-badge" id="mpHeroCompare">—</span>
-        </div>
-
-        <div class="kpi-grid" style="margin-top:12px;">
-          <div class="kpi cyan"><div class="kpi-l">असली बिक्री (Actual Sale)</div><div class="kpi-v" id="mpKpiActual">₹0</div><div class="kpi-sub" id="mpKpiActualSub">मरीज़ से आए</div></div>
-          <div class="kpi amber"><div class="kpi-l">ख़रीद लागत (Cost)</div><div class="kpi-v" id="mpKpiCost">₹0</div><div class="kpi-sub" id="mpKpiCostSub">बिकी दवा की लागत</div></div>
-          <div class="kpi purple"><div class="kpi-l">कुल छूट (10% + Extra)</div><div class="kpi-v" id="mpKpiTotDisc">₹0</div><div class="kpi-sub" id="mpKpiTotDiscSub">0% of MRP</div></div>
-          <div class="kpi rose"><div class="kpi-l">Extra Disc / Round-off</div><div class="kpi-v" id="mpKpiExtraDisc">₹0</div><div class="kpi-sub" id="mpKpiExtraDiscSub">10% से अतिरिक्त</div></div>
-          <div class="kpi emerald"><div class="kpi-l">10% Off पर प्रॉफ़िट</div><div class="kpi-v" id="mpKpiProfit10">₹0</div><div class="kpi-sub">बिना Extra छूट के</div></div>
-          <div class="kpi indigo"><div class="kpi-l">MRP बिक्री (Gross)</div><div class="kpi-v" id="mpKpiMrp">₹0</div><div class="kpi-sub" id="mpKpiQtySub">0 items</div></div>
-        </div>
-        <div class="cmp-box" id="mpPurchaseCompareBox" style="margin-top:10px;">
-          <span>📦 इस अवधि में Stock-In ख़रीद बिल: <strong id="mpStockInPurch" style="color:var(--amber);">—</strong></span>
-          <span id="mpCostCoveragePill" style="font-size:0.76rem;font-weight:700;color:var(--muted);">Cost coverage: —</span>
-        </div>
-        <div id="mpNoteAlert" class="info-alert hidden"></div>
-      </div>
-
-      <!-- 2. VISUAL BREAKDOWN: MRP -> DISCOUNTS -> COST -> PROFIT -->
-      <div class="card">
-        <div class="head">
-          <h3 class="title">📊 पूरा हिसाब (MRP से Net Profit तक)</h3>
-          <span class="pill" id="mpWfRatioPill">100% MRP</span>
-        </div>
-        <div class="mp-stack-bar">
-          <div class="mp-seg cost" id="mpBarCost" style="width:0%"></div>
-          <div class="mp-seg profit" id="mpBarProfit" style="width:0%"></div>
-          <div class="mp-seg disc10" id="mpBarDisc10" style="width:0%"></div>
-          <div class="mp-seg extrad" id="mpBarExtra" style="width:0%"></div>
-        </div>
-        <div class="mp-legend" id="mpStackLegend">
-          <span><i class="mp-dot" style="background:#f59e0b;"></i>ख़रीद लागत (0%)</span>
-          <span><i class="mp-dot" style="background:#10b981;"></i>Net Profit (0%)</span>
-          <span><i class="mp-dot" style="background:#8b5cf6;"></i>10% छूट (0%)</span>
-          <span><i class="mp-dot" style="background:#f43f5e;"></i>Extra छूट (0%)</span>
-        </div>
-        <div class="mp-waterfall" id="mpWaterfallBox"></div>
-      </div>
-
-      <!-- 3. VISUAL TREND CHART (DAILY / WEEKLY / MONTHLY 12-BAR SVG) -->
-      <div class="card">
-        <div class="head">
-          <h3 class="title" id="mpChartTitle">📈 Sale vs Profit ट्रेंड</h3>
-          <span class="pill" id="mpChartPill">—</span>
-        </div>
-        <div class="mp-legend" style="margin-bottom:4px;">
-          <span><i class="mp-dot" style="background:#38bdf8;"></i>Actual Sale (बिक्री)</span>
-          <span><i class="mp-dot" style="background:#10b981;"></i>Net Profit (मुनाफ़ा)</span>
-          <span style="font-size:0.72rem;color:var(--muted);">• किसी बार पर टैप करके डिटेल देखें</span>
-        </div>
-        <div class="mp-chart-wrap" id="mpChartBox"><span style="color:var(--muted);font-size:0.84rem;">डेटा लोड हो रहा है...</span></div>
-        <div class="mp-chart-detail" id="mpChartDetail">📊 किसी दिन या महीने की बार पर क्लिक करें</div>
-      </div>
-
-      <!-- 4. SECONDARY: TOP MEDICINES VISUAL BARS -->
-      <div class="card">
-        <div class="head">
-          <h3 class="title">🏆 सबसे ज़्यादा कमाई &amp; बिक्री वाली दवाइयाँ</h3>
-          <span class="pill" id="mpTopCountPill">Top 8</span>
-        </div>
-        <div class="mp-chip-row no-print" id="mpTopModeChips">
-          <button type="button" class="mp-chip active" data-mptop="profit" onclick="setMpTopMode('profit')">💰 सबसे ज़्यादा प्रॉफ़िट</button>
-          <button type="button" class="mp-chip" data-mptop="qty" onclick="setMpTopMode('qty')">📦 सबसे ज़्यादा बिकी (Qty)</button>
-          <button type="button" class="mp-chip" data-mptop="sale" onclick="setMpTopMode('sale')">💵 सबसे ज़्यादा Sale</button>
-          <button type="button" class="mp-chip" data-mptop="lowmargin" onclick="setMpTopMode('lowmargin')">⚠️ कम मार्जिन / बिना Cost</button>
-        </div>
-        <div id="mpTopBarsBox"><span style="color:var(--muted);font-size:0.86rem;">Exact medicine-wise डेटा सिंक होते ही यहाँ दवाइयाँ दिखेंगी।</span></div>
-      </div>
-
-      <!-- 5. SECONDARY: FULL MEDICINE-WISE PROFIT & SALES TABLE -->
-      <div class="card pdf-detail-section">
-        <div class="head">
-          <h3 class="title">📋 दवाई-वाइज़ पूरा प्रॉफ़िट चार्ट</h3>
-          <span class="pill" id="mpTblCountPill">0 दवाइयाँ</span>
-        </div>
-        <div class="grid-2 no-print" style="margin-bottom:8px;">
-          <input type="text" id="mpMedSearch" oninput="renderMpTable()" placeholder="🔍 दवा का नाम खोजें..." />
-          <select id="mpMedSort" onchange="renderMpTable()">
-            <option value="profit_desc">Sort: प्रॉफ़िट (ज़्यादा → कम)</option>
-            <option value="profit_asc">Sort: प्रॉफ़िट (कम → ज़्यादा)</option>
-            <option value="sale_desc">Sort: Sale ₹ (ज़्यादा → कम)</option>
-            <option value="qty_desc">Sort: Qty बिकी (ज़्यादा → कम)</option>
-            <option value="margin_desc">Sort: Margin % (ज़्यादा → कम)</option>
-            <option value="name_asc">Sort: नाम (A → Z)</option>
-          </select>
-        </div>
-        <div class="no-print" style="margin-bottom:8px;font-size:0.8rem;font-weight:700;">
-          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
-            <input type="checkbox" id="mpOnlyNoCostChk" style="width:auto;margin:0;" onchange="renderMpTable()" />
-            सिर्फ़ वही दवाइयाँ दिखाएँ जिनकी Purchase Cost दर्ज नहीं है
-          </label>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Medicine</th>
-                <th>Qty</th>
-                <th>MRP Val</th>
-                <th>10% Sale</th>
-                <th>Cost</th>
-                <th>Net Profit</th>
-                <th>Margin</th>
-              </tr>
-            </thead>
-            <tbody id="mpTableBody"></tbody>
-            <tfoot id="mpTableFoot" class="mp-table-foot"></tfoot>
-          </table>
-        </div>
-      </div>
-    </section>
-
   </div>
 
   <!-- THEME PICKER MODAL -->
@@ -1747,60 +1206,6 @@
       <div class="row" style="margin-top:10px;">
         <button class="btn" style="flex:1;" onclick="saveMonthAdjustment()">💾 Save Adjustment</button>
         <button class="btn sec" onclick="clearMonthAdjustment()">🗑️ Clear</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LUMP-SUM MEDICINE ENTRY MODAL -->
-  <div id="medLumpModal" class="modal-bg" onclick="if(event.target===this) closeMedLumpSumModal()">
-    <div class="modal">
-      <div class="head">
-        <h3 class="title" id="medLumpModalTitle">➕ Lump-Sum Medicine Entry</h3>
-        <button type="button" class="btn sm sec" onclick="closeMedLumpSumModal()">✕</button>
-      </div>
-      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px 0;">
-        छुट्टी या अनुपस्थिति के दिनों में जब क्लिनिक खुला था और दवाई के बिल बने थे (पेशेंट एंट्री नहीं हुई), तो उन दिनों की कुल Medicine पेमेंट यहाँ डालें — <b>Actual Sale जुड़ जाएगी और Extra Discount / Round-Off वार्निंग अपने आप टैली होकर हट जाएगी।</b>
-      </p>
-      <input type="hidden" id="mlEditId" value="" />
-      <div class="grid-2">
-        <div><label>कब से (From Date) *</label><input type="date" id="mlFrom" /></div>
-        <div><label>कब तक (To Date) *</label><input type="date" id="mlTo" /></div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div><label>Cash पेमेंट (₹)</label><input type="number" step="0.01" id="mlCash" value="0" oninput="syncMlTotalFromSplit()" /></div>
-        <div><label>Online / UPI पेमेंट (₹)</label><input type="number" step="0.01" id="mlUpi" value="0" oninput="syncMlTotalFromSplit()" /></div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <div><label style="color:var(--emerald);">कुल Medicine पेमेंट (₹) *</label><input type="number" step="0.01" id="mlTotal" value="0" placeholder="जैसे: 4500" /></div>
-        <div>
-          <label>Paid To / Account</label>
-          <select id="mlPaidTo">
-            <option value="Cash">Cash</option>
-            <option value="HUF">HUF</option>
-            <option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option>
-            <option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option>
-            <option value="Ajay">Ajay</option>
-            <option value="Cash + UPI (Mixed)">Cash + UPI (Mixed)</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:9px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:0.8rem;">
-        <label style="display:flex;align-items:flex-start;gap:7px;margin:0;cursor:pointer;color:var(--text);">
-          <input type="checkbox" id="mlBillsInSheet" checked style="width:auto;margin-top:2px;" />
-          <span><b>बिल Daily Sales Sheet में पहले से बने हैं</b> (सिर्फ़ Actual Payment जोड़ेगा, Extra Discount टैली करेगा)</span>
-        </label>
-        <label style="display:flex;align-items:flex-start;gap:7px;margin:7px 0 0 0;cursor:pointer;color:var(--text);">
-          <input type="checkbox" id="mlIncludeInGrand" checked style="width:auto;margin-top:2px;" />
-          <span><b>Daily / Monthly Total Cash-UPI व Grand Collection में भी जोड़ें</b></span>
-        </label>
-      </div>
-      <div style="margin-top:8px;">
-        <label>Reason / कारण *</label>
-        <input type="text" id="mlReason" placeholder="जैसे: 3 दिन छुट्टी पर था — क्लिनिक खुला था" />
-      </div>
-      <div class="row" style="margin-top:12px;">
-        <button type="button" class="btn" style="flex:1.4;" onclick="saveMedLumpSumEntry()">💾 Save Lump-Sum Entry</button>
-        <button type="button" class="btn sec" style="flex:0.6;" onclick="closeMedLumpSumModal()">Cancel</button>
       </div>
     </div>
   </div>
@@ -1889,8 +1294,7 @@
     function openThemeModal() { renderThemePicker(); document.getElementById('themeModal').classList.add('open'); }
     function closeThemeModal() { document.getElementById('themeModal').classList.remove('open'); }
     function updateOnlineStatus() { document.getElementById('offlineBar').classList.toggle('show', !navigator.onLine); }
-    window.addEventListener('online', () => { updateOnlineStatus(); toast('Internet wapas aa gaya! Refreshing...'); reconcilePendingOpdOnResume(); refreshAll(); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) reconcilePendingOpdOnResume(); });
+    window.addEventListener('online', () => { updateOnlineStatus(); toast('Internet wapas aa gaya! Refreshing...'); refreshAll(); });
     window.addEventListener('offline', () => { updateOnlineStatus(); toast('Offline: Saved data dikh raha hai'); });
 
     (function initPullToRefresh() {
@@ -1909,7 +1313,7 @@
     function setSplitBar(prefix, cash, upi) { const c = Number(cash) || 0, u = Number(upi) || 0, tot = c + u; const cp = tot > 0 ? Math.round((c / tot) * 100) : 0, up = tot > 0 ? (100 - cp) : 0; document.getElementById(prefix + 'SplitCash').textContent = `Cash: ${inr(c)} (${cp}%)`; document.getElementById(prefix + 'SplitUpi').textContent = `Online/UPI: ${inr(u)} (${up}%)`; document.getElementById(prefix + 'BarCash').style.width = (tot > 0 ? cp : 50) + '%'; document.getElementById(prefix + 'BarUpi').style.width = (tot > 0 ? up : 50) + '%'; }
     function pctBadge(cur, prev) { const c = Number(cur) || 0, p = Number(prev) || 0; if (p <= 0) return c > 0 ? '<span class="badge-up">▲ New</span>' : '<span style="color:var(--muted);">—</span>'; const diff = ((c - p) / p) * 100; return `<span class="${diff >= 0 ? 'badge-up' : 'badge-down'}">${diff >= 0 ? '▲ +' : '▼ '}${diff.toFixed(1)}%</span>`; }
     function getPrevMonthStr(ym) { const [y, m] = (ym || '').split('-').map(Number); if (!y || !m) return ''; const d = new Date(y, m - 2, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
-    function setToday() { const now = new Date(), iso = fmtISO(now), ym = iso.slice(0, 7); document.getElementById('reportDate').value = iso; const _ped = document.getElementById('pEntryDate'); if (_ped && !editingRowIndex) _ped.value = iso; document.getElementById('reportMonth').value = ym; document.getElementById('duesMonth').value = ym; const weekAgo = new Date(now.getTime() - 6 * 86400000); document.getElementById('rangeFrom').value = fmtISO(weekAgo); document.getElementById('rangeTo').value = iso; }
+    function setToday() { const now = new Date(), iso = fmtISO(now), ym = iso.slice(0, 7); document.getElementById('reportDate').value = iso; document.getElementById('reportMonth').value = ym; document.getElementById('duesMonth').value = ym; const weekAgo = new Date(now.getTime() - 6 * 86400000); document.getElementById('rangeFrom').value = fmtISO(weekAgo); document.getElementById('rangeTo').value = iso; }
     function openSideDrawer() { document.getElementById('sideDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.add('open'); }
     function closeSideDrawer() { document.getElementById('sideDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.remove('open'); }
     let currentActiveTab = 'daily';
@@ -1918,11 +1322,10 @@
       const iso = fmtISO(yest);
       const el = document.getElementById('reportDate');
       if (el) el.value = iso;
-      const _ped = document.getElementById('pEntryDate'); if (_ped && !editingRowIndex) _ped.value = iso;
     }
     function switchTab(t) {
       currentActiveTab = t || 'daily';
-      const allTabs = ['daily', 'opd', 'history', 'monthly', 'medprofit', 'stock', 'dues', 'settings'];
+      const allTabs = ['daily', 'opd', 'history', 'monthly', 'stock', 'dues', 'settings'];
       allTabs.forEach(k => {
         const sec = document.getElementById('tab-' + k);
         if (sec) sec.classList.toggle('hidden', k !== currentActiveTab);
@@ -1940,7 +1343,6 @@
       if (hb) hb.classList.toggle('hidden', currentActiveTab === 'daily');
       if (ob) ob.classList.toggle('hidden', currentActiveTab === 'opd');
       if (currentActiveTab === 'monthly') { reportMode === 'monthly' ? loadMonthly() : loadRange(); }
-      if (currentActiveTab === 'medprofit') initAndLoadMedProfitTab();
       if (currentActiveTab === 'stock' && !stockCache) loadStock();
       if (currentActiveTab === 'dues') loadDues();
       if (currentActiveTab === 'history') loadRecentHistoryTab();
@@ -2063,580 +1465,77 @@
       if (includeCustom) h += '<option value="Custom"' + (String(defaultVal) === 'Custom' ? ' selected' : '') + '>Custom</option>';
       return h;
     }
-    const BASE_FREQ_LIST = [
-      { key: '1-0-1', slots: [1,0,1], hi: 'दिन में दो बार (सुबह-शाम)', short: 'दो बार / सुबह-शाम' },
-      { key: '1-0-0', slots: [1,0,0], hi: 'सुबह एक बार', short: 'सुबह' },
-      { key: '0-1-0', slots: [0,1,0], hi: 'दोपहर में एक बार', short: 'दोपहर' },
-      { key: '0-0-1', slots: [0,0,1], hi: 'रात में एक बार', short: 'रात में' },
-      { key: '1-1-1', slots: [1,1,1], hi: 'दिन में तीन बार (सुबह-दोपहर-रात)', short: 'तीन बार / TDS' },
-      { key: '1-1-1-1', slots: [1,1,1,1], hi: 'दिन में चार बार (QID)', short: 'चार बार / QID' },
-      { key: '1-1-1-1-1', slots: [1,1,1,1,1], hi: 'दिन में पाँच बार', short: 'पाँच बार' },
-      { key: '1-1-1-1-1-1', slots: [1,1,1,1,1,1], hi: 'दिन में छह बार', short: 'छह बार' }
-    ];
-    const HI_FREQ_MAP = {
-      '1-0-1': 'दिन में दो बार (सुबह-शाम)',
-      '1-0-0': 'सुबह एक बार',
-      '0-1-0': 'दोपहर में एक बार',
-      '0-0-1': 'रात में एक बार',
-      '1-1-1': 'दिन में तीन बार (सुबह-दोपहर-रात)',
-      '1-1-1-1': 'दिन में चार बार (QID)',
-      '1-1-1-1-1': 'दिन में पाँच बार',
-      '1-1-1-1-1-1': 'दिन में छह बार',
-      'SOS': 'ज़रूरत पड़ने पर (SOS)'
-    };
+    const HI_FREQ_MAP = { '1-0-1': 'दिन में दो बार (सुबह-शाम)', '1-1-1': 'दिन में तीन बार (सुबह-दोपहर-रात)', '1-1-1-1': 'दिन में चार बार (QID)', '0-0-1': 'रात में एक बार', '1-0-0': 'सुबह एक बार', 'SOS': 'ज़रूरत पड़ने पर (SOS)' };
     const HI_TIME_MAP = { 'After Food': 'खाने के बाद', 'Before Breakfast': 'नाश्ते से पहले', 'Before Food': 'खाने से पहले', 'Empty Stomach': 'खाली पेट', 'At Bedtime': 'सोने से पहले', 'After Steam': 'भाप लेने के बाद', 'Before Steam': 'भाप लेने से पहले', 'Any Time / Nil': 'कभी भी' };
-
-    function getDoseDisplayToken(rawQty) {
-      const s = String(rawQty || '1').trim();
-      if (s === 'Half' || s === '0.5' || s === '½') return '½';
-      return s || '1';
-    }
-
-    function formatDosePattern(baseFreq, rawDoseQty) {
-      const b = String(baseFreq || '').trim();
-      if (!b || b === 'SOS' || b === 'Custom') return b;
-      const def = BASE_FREQ_LIST.find(x => x.key === b);
-      const tok = getDoseDisplayToken(rawDoseQty);
-      if (def) return def.slots.map(v => v ? tok : '0').join('-');
-      return b;
-    }
-
-    function parseScaledFreqPattern(rawFreq) {
-      const s = String(rawFreq || '').trim();
-      if (!s) return { baseFreq: '1-0-1', doseNum: null };
-      if (/^sos$/i.test(s)) return { baseFreq: 'SOS', doseNum: null };
-      const clean = s.replace(/\s+/g, '');
-      const m = clean.match(/^((?:0|[1-9]\d*(?:\.\d+)?|½)(?:-(?:0|[1-9]\d*(?:\.\d+)?|½)){2,5})$/);
-      if (m) {
-        const parts = m[1].split('-');
-        const nonZeros = parts.filter(p => p !== '0');
-        const uniq = Array.from(new Set(nonZeros));
-        if (uniq.length === 1) {
-          const baseKey = parts.map(p => p === '0' ? '0' : '1').join('-');
-          const dTok = uniq[0] === '½' ? 'Half' : uniq[0];
-          if (BASE_FREQ_LIST.some(x => x.key === baseKey)) {
-            return { baseFreq: baseKey, doseNum: dTok };
-          }
-        }
-      }
-      return { baseFreq: null, doseNum: null };
-    }
-
-    function getCardDoseQty(card) {
-      if (!card) return '1';
-      const dqSel = card.querySelector('.m-dose-num');
-      if (!dqSel) return '1';
-      if (dqSel.value === 'Custom') {
-        const cInp = card.querySelector('.m-dose-custom');
-        return (cInp && cInp.value.trim()) ? cInp.value.trim() : '1';
-      }
-      return dqSel.value || '1';
-    }
-
-    function syncFreqOptionLabels(card) {
-      if (!card) return;
-      const freqSel = card.querySelector('.m-freq');
-      if (!freqSel) return;
-      const qty = getCardDoseQty(card);
-      Array.from(freqSel.options).forEach(opt => {
-        const def = BASE_FREQ_LIST.find(x => x.key === opt.value);
-        if (def) {
-          const pat = formatDosePattern(def.key, qty);
-          opt.textContent = `${pat} (${def.short})`;
-        }
-      });
-    }
-
-    function setCardDoseQty(card, val) {
-      if (!card) return;
-      const dqSel = card.querySelector('.m-dose-num');
-      const customInp = card.querySelector('.m-dose-custom');
-      if (!dqSel) return;
-      const raw = String(val === undefined || val === null || val === '' ? '1' : val).trim();
-      const normalized = (raw === '0.5' || raw === '½' || /^half$/i.test(raw)) ? 'Half' : raw;
-      const optVals = Array.from(dqSel.options).map(o => o.value);
-      if (optVals.includes(normalized) && normalized !== 'Custom') {
-        dqSel.value = normalized;
-        if (customInp) { customInp.value = ''; customInp.classList.add('hidden'); }
-      } else {
-        dqSel.value = 'Custom';
-        if (customInp) { customInp.value = normalized; customInp.classList.remove('hidden'); }
-      }
-      syncFreqOptionLabels(card);
-    }
-
     function updateMedHindiPreview(card) {
-      if (!card) return;
-      syncFreqOptionLabels(card);
-      const patBadge = card.querySelector('.dose-pattern-badge');
-      const pv = card.querySelector('.hi-preview');
+      if (!card) return; const pv = card.querySelector('.hi-preview'); if (!pv) return;
       const nm = (card.querySelector('.m-name').value || '').trim();
-      const isOint = card.querySelector('.m-oint-box') && !card.querySelector('.m-oint-box').classList.contains('hidden');
-      const fqSel = card.querySelector('.m-freq').value;
-      const dqTxt = getCardDoseQty(card);
-      const duTxt = card.querySelector('.m-dose-unit').value;
-      const patternStr = fqSel === 'Custom'
-        ? (card.querySelector('.m-freq-custom').value.trim() || 'Custom')
-        : (fqSel === 'SOS' ? 'SOS' : formatDosePattern(fqSel, dqTxt));
-      const fqTxt = fqSel === 'Custom'
-        ? (card.querySelector('.m-freq-custom').value.trim() || 'Custom')
-        : (HI_FREQ_MAP[fqSel] || fqSel);
-      const tmSel = card.querySelector('.m-time').value;
-      const tmTxt = HI_TIME_MAP[tmSel] || tmSel;
-      const isSos = (fqSel === 'SOS');
-
-      if (patBadge) {
-        if (isOint) {
-          const oQty = (card.querySelector('.m-oint-qty') && card.querySelector('.m-oint-qty').value) || '1';
-          patBadge.innerHTML = `🧴 Ointment • <strong>सुबह-शाम (Qty: ${esc(oQty)})</strong>`;
-        } else if (isSos) {
-          patBadge.innerHTML = `📌 पैटर्न: <strong>SOS</strong> • ज़रूरत पड़ने पर (${esc(getDoseDisplayToken(dqTxt))} ${esc(duTxt)})`;
-        } else {
-          patBadge.innerHTML = `📌 पैटर्न: <strong>${esc(patternStr)}</strong> • ${esc(getDoseDisplayToken(dqTxt))} ${esc(duTxt)} हर बार (${esc(fqTxt)})`;
-        }
-      }
-
-      if (!pv) return;
       if (!nm) { pv.textContent = ''; pv.classList.add('hidden'); return; }
-      if (isOint) {
-        const oQty = (card.querySelector('.m-oint-qty') && card.querySelector('.m-oint-qty').value) || '1';
-        pv.textContent = `🇮🇳 ${nm} — ${fqTxt}, मात्रा: ${oQty} ट्यूब/पैक, ${tmTxt}`;
-        pv.classList.remove('hidden');
-        return;
-      }
+      const fqSel = card.querySelector('.m-freq').value;
+      const fqTxt = fqSel === 'Custom' ? (card.querySelector('.m-freq-custom').value.trim() || 'Custom') : (HI_FREQ_MAP[fqSel] || fqSel);
+      const tmSel = card.querySelector('.m-time').value; const tmTxt = HI_TIME_MAP[tmSel] || tmSel;
+      const dqSel = card.querySelector('.m-dose-num').value; const dqTxt = dqSel === 'Custom' ? (card.querySelector('.m-dose-custom').value.trim() || '1') : dqSel;
+      const duTxt = card.querySelector('.m-dose-unit').value; const isSos = (fqSel === 'SOS');
       const durTxt = isSos ? '' : `, ${card.querySelector('.m-dur-num').value} ${card.querySelector('.m-dur-unit').value}`;
-      pv.textContent = `🇮🇳 ${nm} — ${patternStr} (${getDoseDisplayToken(dqTxt)} ${duTxt}, ${fqTxt}, ${tmTxt}${durTxt})`;
-      pv.classList.remove('hidden');
+      pv.textContent = `🇮🇳 ${nm} — ${dqTxt} ${duTxt}, ${fqTxt}, ${tmTxt}${durTxt}`; pv.classList.remove('hidden');
     }
-
     function onMedFreqChange(sel) {
       const card = sel.closest('.med-card'); if (!card) return;
       const isSos = (sel.value === 'SOS'); const isCustom = (sel.value === 'Custom');
       card.querySelector('.m-freq-custom-wrap').classList.toggle('hidden', !isCustom);
-      const isOint = card.querySelector('.m-oint-box') && !card.querySelector('.m-oint-box').classList.contains('hidden');
-      card.querySelector('.m-dur-wrap').classList.toggle('hidden', isSos || isOint);
-      card.querySelector('.m-per-wrap').classList.toggle('hidden', isSos || isOint);
+      card.querySelector('.m-dur-wrap').classList.toggle('hidden', isSos);
+      card.querySelector('.m-per-wrap').classList.toggle('hidden', isSos);
       updateMedHindiPreview(card);
     }
-    function onMedDoseQtyChange(sel) {
-      const card = sel.closest('.med-card'); if (!card) return;
-      const customInp = card.querySelector('.m-dose-custom');
-      if (customInp) customInp.classList.toggle('hidden', sel.value !== 'Custom');
-      updateMedHindiPreview(card);
-    }
-
+    function onMedDoseQtyChange(sel) { const card = sel.closest('.med-card'); if (!card) return; card.querySelector('.m-dose-custom').classList.toggle('hidden', sel.value !== 'Custom'); updateMedHindiPreview(card); }
     function addMedRow(m) {
-      const box = document.getElementById('medRows');
-      const div = document.createElement('div');
-      div.className = 'med-card';
-      const freqOptsHtml = BASE_FREQ_LIST.map(f => `<option value="${f.key}">${f.key} (${f.short})</option>`).join('') +
-        '<option value="SOS">SOS (ज़रूरत पड़ने पर)</option><option value="Custom">Custom (खुद लिखें)</option>';
+      const box = document.getElementById('medRows'); const div = document.createElement('div'); div.className = 'med-card';
       div.innerHTML = `<div class="med-grid">
         <input type="text" class="m-name" list="stockMedList" placeholder="दवा का नाम" value="${esc(m ? m.name : '')}" style="grid-column:span 2;" oninput="updateMedHindiPreview(this.closest('.med-card'))" />
-        <select class="m-freq" onchange="onMedFreqChange(this)">${freqOptsHtml}</select>
+        <select class="m-freq" onchange="onMedFreqChange(this)">
+          <option value="1-0-1">1-0-1 (दो बार / सुबह-शाम)</option><option value="1-1-1">1-1-1 (तीन बार / TDS)</option>
+          <option value="1-1-1-1">1-1-1-1 (चार बार / QID)</option><option value="0-0-1">0-0-1 (रात में)</option>
+          <option value="1-0-0">1-0-0 (सुबह)</option><option value="SOS">SOS (ज़रूरत पड़ने पर)</option><option value="Custom">Custom (खुद लिखें)</option>
+        </select>
         <select class="m-time" onchange="updateMedHindiPreview(this.closest('.med-card'))">
           <option value="After Food">After Food</option><option value="Before Breakfast">Before Breakfast</option>
           <option value="Before Food">Before Food</option><option value="Empty Stomach">Empty Stomach</option>
           <option value="At Bedtime">At Bedtime</option><option value="After Steam">After Steam</option>
           <option value="Before Steam">Before Steam</option><option value="Any Time / Nil">Any Time / Nil</option>
         </select>
-        <button type="button" class="btn sm sec" onclick="this.closest('.med-card').remove(); scheduleOpdDraftSave();">✕</button>
+        <button type="button" class="btn sm sec" onclick="this.closest('.med-card').remove()">✕</button>
       </div>
-      <div class="dose-pattern-badge">📌 पैटर्न: <strong>1-0-1</strong></div>
       <div class="m-freq-custom-wrap hidden" style="margin-top:6px;">
-        <input type="text" class="m-freq-custom" placeholder="Custom Dosage लिखें (जैसे: 2-0-2-2, हर 4 घंटे)" oninput="updateMedHindiPreview(this.closest('.med-card'))" />
+        <input type="text" class="m-freq-custom" placeholder="Custom Dosage लिखें (जैसे: 2-2-2, हर 6 घंटे)" oninput="updateMedHindiPreview(this.closest('.med-card'))" />
       </div>
       <div class="med-row-2">
-        <div><label>Dose Qty</label><select class="m-dose-num" onchange="onMedDoseQtyChange(this)">${buildCountOpts(true, 10, '1', true)}</select><input type="text" class="m-dose-custom hidden" placeholder="जैसे: 3.5, 4.5" style="margin-top:4px;" oninput="updateMedHindiPreview(this.closest('.med-card'))" /></div>
+        <div><label>Dose Qty</label><select class="m-dose-num" onchange="onMedDoseQtyChange(this)">${buildCountOpts(true, 10, m && m.doseNum ? m.doseNum : '1', true)}</select><input type="text" class="m-dose-custom hidden" placeholder="जैसे: 3.5, 4.5" style="margin-top:4px;" oninput="updateMedHindiPreview(this.closest('.med-card'))" /></div>
         <div><label>Dose Unit</label><select class="m-dose-unit" onchange="updateMedHindiPreview(this.closest('.med-card'))"><option value="Tab">Tab</option><option value="Cap">Cap</option><option value="ml">ml</option><option value="Drop">Drop</option><option value="Drops">Drops</option><option value="Spray">Spray</option><option value="Puff">Puff</option><option value="Puffs">Puffs</option><option value="Sachet">Sachet</option></select></div>
         <div class="m-dur-wrap"><label>Duration</label><select class="m-dur-num" onchange="updateMedHindiPreview(this.closest('.med-card'))">${buildCountOpts(false, 30, m && m.durNum ? m.durNum : '5', false)}</select></div>
         <div class="m-per-wrap"><label>Period</label><select class="m-dur-unit" onchange="updateMedHindiPreview(this.closest('.med-card'))"><option value="Days" selected>Days</option><option value="Week">Week</option><option value="Month">Month</option></select></div>
       </div>
       <div class="hi-preview hidden"></div>`;
       box.appendChild(div);
-
       const freqSel = div.querySelector('.m-freq');
-      let resolvedDose = (m && m.doseNum !== undefined && m.doseNum !== null && m.doseNum !== '') ? String(m.doseNum) : '1';
-      if (m && m.baseFrequency && Array.from(freqSel.options).some(o => o.value === m.baseFrequency)) {
-        freqSel.value = m.baseFrequency;
-      } else if (m && m.frequency) {
-        const std = Array.from(freqSel.options).map(o => o.value);
-        if (std.includes(m.frequency)) {
-          freqSel.value = m.frequency;
-        } else {
-          const parsedScaled = parseScaledFreqPattern(m.frequency);
-          if (parsedScaled.baseFreq) {
-            freqSel.value = parsedScaled.baseFreq;
-            if ((!m.doseNum || m.doseNum === '1') && parsedScaled.doseNum) {
-              resolvedDose = parsedScaled.doseNum;
-            }
-          } else {
-            freqSel.value = 'Custom';
-            div.querySelector('.m-freq-custom').value = m.frequency;
-          }
-        }
-      }
-      setCardDoseQty(div, resolvedDose);
-      if (m && m.timing) {
-        const tSel = div.querySelector('.m-time');
-        if (Array.from(tSel.options).some(o => o.value === m.timing)) tSel.value = m.timing;
-      }
-      if (m && m.doseUnit) {
-        const uSel = div.querySelector('.m-dose-unit');
-        const uMatch = Array.from(uSel.options).find(o => o.value.toLowerCase() === String(m.doseUnit).toLowerCase());
-        if (uMatch) uSel.value = uMatch.value;
-      }
-      if (m && m.durNum) {
-        const dnSel = div.querySelector('.m-dur-num');
-        if (Array.from(dnSel.options).some(o => o.value === String(m.durNum))) dnSel.value = String(m.durNum);
-      }
-      if (m && m.durUnit) {
-        const duSel = div.querySelector('.m-dur-unit');
-        const duMatch = Array.from(duSel.options).find(o => o.value.toLowerCase() === String(m.durUnit).toLowerCase());
-        if (duMatch) duSel.value = duMatch.value;
-      }
-
+      if (m && m.frequency) { const std = Array.from(freqSel.options).map(o => o.value); if (std.includes(m.frequency)) freqSel.value = m.frequency; else { freqSel.value = 'Custom'; div.querySelector('.m-freq-custom').value = m.frequency; } }
+      if (m && m.timing) div.querySelector('.m-time').value = m.timing;
+      if (m && m.doseUnit) div.querySelector('.m-dose-unit').value = m.doseUnit;
+      if (m && m.durUnit) div.querySelector('.m-dur-unit').value = m.durUnit;
       const ointWrap = document.createElement('div');
       ointWrap.className = 'ointment-box hidden m-oint-box';
-      ointWrap.innerHTML = '<div class="row" style="justify-content:space-between;"><strong style="font-size:0.82rem;color:var(--accent);">🧴 Ointment Quantity (सुबह-शाम बेस)</strong><label style="margin:0;display:flex;align-items:center;gap:6px;">Qty: <input type="number" min="1" value="' + esc(m && m.ointmentQty ? m.ointmentQty : '1') + '" class="m-oint-qty" style="width:82px;" oninput="updateMedHindiPreview(this.closest('.med-card'))" /></label></div>';
+      ointWrap.innerHTML = '<div class="row" style="justify-content:space-between;"><strong style="font-size:0.82rem;color:var(--accent);">🧴 Ointment Quantity (सुबह-शाम बेस)</strong><label style="margin:0;display:flex;align-items:center;gap:6px;">Qty: <input type="number" min="1" value="' + esc(m && m.ointmentQty ? m.ointmentQty : '1') + '" class="m-oint-qty" style="width:82px;" oninput="updateMedHindiPreview(this.closest(\'.med-card\'))" /></label></div>';
       div.insertBefore(ointWrap, div.querySelector('.hi-preview'));
       const nameInp = div.querySelector('.m-name');
-      const syncOint = (isInitialLoad) => {
-        const explicitNonOint = isInitialLoad && m && m.isOintment === false;
-        const isOint = !explicitNonOint && (/\b(oint|ointment|cream|gel|tube|balm)\b/i.test(nameInp.value || '') || (isInitialLoad && m && m.isOintment === true));
+      const syncOint = () => {
+        const isOint = /oint|cream|gel|tube|balm/i.test(nameInp.value || '') || (m && m.isOintment);
         ointWrap.classList.toggle('hidden', !isOint);
         div.querySelector('.med-row-2').classList.toggle('hidden', !!isOint);
-        const isSosNow = (div.querySelector('.m-freq').value === 'SOS');
-        div.querySelector('.m-dur-wrap').classList.toggle('hidden', !!isOint || isSosNow);
-        div.querySelector('.m-per-wrap').classList.toggle('hidden', !!isOint || isSosNow);
-        updateMedHindiPreview(div);
+        div.querySelector('.m-dur-wrap').classList.toggle('hidden', !!isOint);
+        div.querySelector('.m-per-wrap').classList.toggle('hidden', !!isOint);
       };
-      nameInp.addEventListener('change', () => syncOint(false));
-      nameInp.addEventListener('input', () => syncOint(false));
-      syncOint(true);
-      onMedFreqChange(freqSel);
-      updateMedHindiPreview(div);
-    }
-
-    // ---------------------------------------------------------
-    // LOCAL STRUCTURED MEDICINE BACKUP & DUPLICATE SAVE GUARD
-    // ---------------------------------------------------------
-    const OPD_MEDS_BACKUP_KEY = 'ent_opd_meds_backup_v1';
-    const OPD_SAVE_GUARD_KEY = 'ent_opd_save_guard_v1';
-    let editingOriginalDate = '';
-    let editingOriginalMedsRaw = '';
-    let editingMedsRestoreFailed = false;
-
-    function buildOpdRecordKey(dateStr, mobileStr, nameStr) {
-      const d = normalizeDateISO(dateStr);
-      const mob = String(mobileStr || '').replace(/\D/g, '').slice(-10);
-      const nm = String(nameStr || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      return `${d}|${mob}|${nm}`;
-    }
-
-    function buildOpdDupSignature(entry) {
-      const d = normalizeDateISO(entry.date);
-      const mob = String(entry.mobile || '').replace(/\D/g, '').slice(-10);
-      const nm = String(entry.patientName || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      const doc = String(entry.doctorName || '').trim().toLowerCase();
-      const c = Number(entry.consultFee) || 0;
-      const p = Number(entry.procFee) || 0;
-      const m = Number(entry.medAmount) || 0;
-      return `${d}|${nm}|${mob}|${doc}|${c}|${p}|${m}`;
-    }
-
-    function saveOpdMedsBackup(entry, meds, rowIndex, procMeta) {
-      try {
-        const map = JSON.parse(localStorage.getItem(OPD_MEDS_BACKUP_KEY) || '{}');
-        const key = buildOpdRecordKey(entry.date, entry.mobile, entry.patientName);
-        const recObj = {
-          meds: Array.isArray(meds) ? meds : [],
-          procMeta: procMeta || null,
-          split: {
-            consultCash: entry.consultCash,
-            consultOnline: entry.consultOnline,
-            procCash: entry.procCash,
-            procOnline: entry.procOnline,
-            medCash: entry.medCash,
-            medOnline: entry.medOnline
-          },
-          ts: Date.now()
-        };
-        if (key) map[key] = recObj;
-        if (rowIndex) map['row_' + rowIndex] = recObj;
-        const keys = Object.keys(map);
-        if (keys.length > 250) {
-          keys.sort((a, b) => ((map[b] && map[b].ts) || 0) - ((map[a] && map[a].ts) || 0));
-          const pruned = {};
-          keys.slice(0, 250).forEach(k => { pruned[k] = map[k]; });
-          localStorage.setItem(OPD_MEDS_BACKUP_KEY, JSON.stringify(pruned));
-          return;
-        }
-        localStorage.setItem(OPD_MEDS_BACKUP_KEY, JSON.stringify(map));
-      } catch (e) {}
-    }
-
-    function getOpdRecordBackup(p) {
-      if (!p) return null;
-      try {
-        const map = JSON.parse(localStorage.getItem(OPD_MEDS_BACKUP_KEY) || '{}');
-        if (p.rowIndex && map['row_' + p.rowIndex]) return map['row_' + p.rowIndex];
-        const key = buildOpdRecordKey(p.date, p.mobile, p.patientName);
-        if (key && map[key]) return map[key];
-      } catch (e) {}
-      return null;
-    }
-
-    function getOpdMedsBackup(p) {
-      const b = getOpdRecordBackup(p);
-      return (b && Array.isArray(b.meds) && b.meds.length) ? b.meds : null;
-    }
-
-    function getOpdSaveGuardMap() {
-      try { return JSON.parse(localStorage.getItem(OPD_SAVE_GUARD_KEY) || '{}'); } catch (e) { return {}; }
-    }
-
-    function setOpdSaveGuardState(sig, obj) {
-      if (!sig) return;
-      try {
-        const map = getOpdSaveGuardMap();
-        map[sig] = obj;
-        const keys = Object.keys(map);
-        if (keys.length > 120) {
-          keys.sort((a, b) => ((map[b] && map[b].ts) || 0) - ((map[a] && map[a].ts) || 0));
-          const next = {};
-          keys.slice(0, 120).forEach(k => { next[k] = map[k]; });
-          localStorage.setItem(OPD_SAVE_GUARD_KEY, JSON.stringify(next));
-          return;
-        }
-        localStorage.setItem(OPD_SAVE_GUARD_KEY, JSON.stringify(map));
-      } catch (e) {}
-    }
-
-    function showSaveGuardBanner(msg) {
-      const el = document.getElementById('saveGuardBanner');
-      if (!el) return;
-      if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function parseMedicinesDosageString(rawStr) {
-      if (!rawStr) return [];
-      const txt = String(rawStr).trim();
-      if (!txt) return [];
-
-      const timingKeys = Object.keys(HI_TIME_MAP).sort((a, b) => b.length - a.length);
-      const durQtyParenRx = /^\s*(\d+)\s*(Days?|Weeks?|Months?)\s*\(\s*(Half|0\.5|½|\d+(?:\.\d+)?)\s*(Drops|Drop|Puffs|Puff|Tabs|Tab|Caps|Cap|Sachets|Sachet|Sprays|Spray|ml)\s*\)\s*$/i;
-      const sosQtyParenRx = /^\s*\(\s*(Half|0\.5|½|\d+(?:\.\d+)?)\s*(Drops|Drop|Puffs|Puff|Tabs|Tab|Caps|Cap|Sachets|Sachet|Sprays|Spray|ml)\s*\)\s*$/i;
-      const unitRx = /\b(Drops|Drop|Puffs|Puff|Tabs|Tab|Caps|Cap|Sachets|Sachet|Sprays|Spray|ml)\b/i;
-      const durRx = /(\d+)\s*(Days?|Weeks?|Months?)/i;
-      const qtyUnitRx = /\(\s*(Half|0\.5|½|\d+(?:\.\d+)?)\s*(Drops|Drop|Puffs|Puff|Tabs|Tab|Caps|Cap|Sachets|Sachet|Sprays|Spray|ml)\s*\)/i;
-      const patRx = /\b((?:0|[1-9]\d*(?:\.\d+)?|½)(?:-(?:0|[1-9]\d*(?:\.\d+)?|½)){2,5}|SOS)\b/i;
-
-      const normalizeUnit = (uRaw) => {
-        const low = String(uRaw || 'Tab').toLowerCase();
-        const map = { tab:'Tab', tabs:'Tab', cap:'Cap', caps:'Cap', ml:'ml', drop:'Drop', drops:'Drops', spray:'Spray', sprays:'Spray', puff:'Puff', puffs:'Puffs', sachet:'Sachet', sachets:'Sachet' };
-        return map[low] || uRaw || 'Tab';
-      };
-      const normalizeDurUnit = (dRaw) => {
-        const low = String(dRaw || 'Days').toLowerCase();
-        if (low.startsWith('week')) return 'Week';
-        if (low.startsWith('month')) return 'Month';
-        return 'Days';
-      };
-      const normalizeDoseNum = (vRaw) => {
-        const s = String(vRaw || '1').trim();
-        return (/^(half|0\.5|½)$/i.test(s)) ? 'Half' : s;
-      };
-
-      // Step 1: Split ONLY between separate medicines (` ; ` or newline).
-      // Never blindly split on `|` because clinic Sheet uses `|` INSIDE a medicine's parentheses!
-      let chunks = [];
-      if (txt.includes(';') || txt.includes('\n')) {
-        chunks = txt.split(/\s*[;\n]+\s*/).map(s => s.trim()).filter(Boolean);
-      } else if (/\([^()]*\|[^()]*\)/.test(txt)) {
-        // Single medicine formatted with parens and pipes inside
-        chunks = [txt];
-      } else if (txt.includes('|')) {
-        // Legacy format separated purely by `|`
-        chunks = txt.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
-      } else {
-        chunks = [txt];
-      }
-
-      const parsed = [];
-      for (const rawCh of chunks) {
-        const ch = rawCh.replace(/^\d+\.\s*/, '').trim();
-        if (!ch) continue;
-
-        let name = '';
-        let inner = '';
-        let isStructured = false;
-
-        // Find FIRST '(' and LAST ')' so nested "(1 Tab)" stays intact inside inner!
-        const firstP = ch.indexOf('(');
-        const lastP = ch.lastIndexOf(')');
-        if (firstP > 0 && lastP > firstP) {
-          name = ch.slice(0, firstP).trim();
-          inner = ch.slice(firstP + 1, lastP).trim();
-          if (inner.includes('|')) isStructured = true;
-        } else {
-          const colonIdx = ch.indexOf(':');
-          const dashIdx = ch.indexOf('—');
-          if (colonIdx > 0 && colonIdx < 50) {
-            name = ch.slice(0, colonIdx).trim();
-            inner = ch.slice(colonIdx + 1).trim();
-          } else if (dashIdx > 0 && dashIdx < 50) {
-            name = ch.slice(0, dashIdx).trim();
-            inner = ch.slice(dashIdx + 1).trim();
-          } else {
-            name = ch;
-            inner = '';
-          }
-        }
-
-        name = name.replace(/^\d+\.\s*/, '').trim();
-        if (!name) continue;
-
-        let frequency = '1-0-1';
-        let baseFrequency = null;
-        let doseNum = '1';
-        let doseUnit = 'Tab';
-        let durNum = '5';
-        let durUnit = 'Days';
-        let timing = 'After Food';
-        let isOint = false;
-        let ointmentQty = '1';
-        let hasExplicitNonOintUnit = false;
-
-        if (isStructured) {
-          const segs = inner.split(/\s*\|\s*/).map(s => s.trim());
-          const daysPart = segs[0] || '';
-          const freqPart = segs[1] || '';
-          const timePart = segs[2] || '';
-
-          // Parse daysPart: e.g. "2 Week (1 Tab)", "15 Days (2 Puffs)", "(1 Tab)", "Qty 2"
-          const dmFull = daysPart.match(durQtyParenRx);
-          const smSos = daysPart.match(sosQtyParenRx);
-          const omQty = daysPart.match(/^qty\s*[:\-]?\s*(\d+)\s*$/i);
-          if (dmFull) {
-            durNum = dmFull[1];
-            durUnit = normalizeDurUnit(dmFull[2]);
-            doseNum = normalizeDoseNum(dmFull[3]);
-            doseUnit = normalizeUnit(dmFull[4]);
-            hasExplicitNonOintUnit = true;
-          } else if (smSos) {
-            doseNum = normalizeDoseNum(smSos[1]);
-            doseUnit = normalizeUnit(smSos[2]);
-            hasExplicitNonOintUnit = true;
-          } else if (omQty) {
-            isOint = true;
-            ointmentQty = omQty[1];
-            doseUnit = 'Tube';
-          } else {
-            const qm = daysPart.match(qtyUnitRx);
-            if (qm) { doseNum = normalizeDoseNum(qm[1]); doseUnit = normalizeUnit(qm[2]); hasExplicitNonOintUnit = true; }
-            else {
-              const um = daysPart.match(unitRx);
-              if (um) { doseUnit = normalizeUnit(um[1]); hasExplicitNonOintUnit = true; }
-            }
-            const dm = daysPart.match(durRx);
-            if (dm) { durNum = dm[1]; durUnit = normalizeDurUnit(dm[2]); }
-          }
-
-          // Parse freqPart EXACTLY (preserve complex text like "24mg for 1 week 1-0-1, ..." as Custom!)
-          if (freqPart) {
-            const pScaled = parseScaledFreqPattern(freqPart);
-            if (pScaled.baseFreq) {
-              baseFrequency = pScaled.baseFreq;
-              frequency = pScaled.baseFreq;
-              if (pScaled.doseNum && (!dmFull && !smSos)) doseNum = pScaled.doseNum;
-            } else {
-              // Complex custom schedule -> keep verbatim as Custom!
-              baseFrequency = 'Custom';
-              frequency = freqPart;
-            }
-          }
-
-          // Parse timingPart
-          if (timePart) {
-            const tLow = timePart.toLowerCase();
-            const foundT = timingKeys.find(tk => tLow === tk.toLowerCase() || tLow.includes(tk.toLowerCase()));
-            if (foundT) timing = foundT;
-          }
-        } else {
-          // Fallback loose parser for legacy strings
-          const pm = inner.match(patRx);
-          if (pm) {
-            const pScaled = parseScaledFreqPattern(pm[1]);
-            if (pScaled.baseFreq) {
-              baseFrequency = pScaled.baseFreq;
-              frequency = pScaled.baseFreq;
-              if (pScaled.doseNum) doseNum = pScaled.doseNum;
-            } else {
-              baseFrequency = 'Custom';
-              frequency = pm[1];
-            }
-          }
-          const qm = inner.match(qtyUnitRx);
-          if (qm) {
-            doseNum = normalizeDoseNum(qm[1]);
-            doseUnit = normalizeUnit(qm[2]);
-            hasExplicitNonOintUnit = true;
-          } else {
-            const um = inner.match(unitRx);
-            if (um) { doseUnit = normalizeUnit(um[1]); hasExplicitNonOintUnit = true; }
-          }
-          const dm = inner.match(durRx);
-          if (dm) { durNum = dm[1]; durUnit = normalizeDurUnit(dm[2]); }
-          const rLow = inner.toLowerCase();
-          for (const tk of timingKeys) {
-            if (rLow.includes(tk.toLowerCase())) { timing = tk; break; }
-          }
-          const om = inner.match(/qty[:\s]*(\d+)/i);
-          if (om && !hasExplicitNonOintUnit) { isOint = true; ointmentQty = om[1]; doseUnit = 'Tube'; }
-        }
-
-        if (!hasExplicitNonOintUnit && /\b(oint|ointment|cream|gel|tube|balm)\b/i.test(name)) {
-          isOint = true;
-          doseUnit = 'Tube';
-        }
-
-        parsed.push({
-          name,
-          baseFrequency,
-          frequency,
-          timing,
-          doseNum,
-          doseUnit,
-          durNum,
-          durUnit,
-          isOintment: isOint,
-          ointmentQty
-        });
-      }
-      return parsed;
-    }
-
-    async function reconcilePendingOpdOnResume() {
-      if (!navigator.onLine || isSavingPatient || editingRowIndex) return;
-      const map = getOpdSaveGuardMap();
-      const pendingEntries = Object.entries(map).filter(([, v]) => v && v.status === 'pending' && (Date.now() - (v.ts || 0)) < 6 * 3600000);
-      if (!pendingEntries.length) return;
-      for (const [sig, info] of pendingEntries) {
-        try {
-          const dt = info.date || document.getElementById('reportDate').value;
-          const d = await apiGet({ action: 'dashboard', date: dt });
-          const pts = (d && Array.isArray(d.patients)) ? d.patients : [];
-          const hit = pts.find(p => buildOpdDupSignature(p) === sig);
-          if (hit) {
-            setOpdSaveGuardState(sig, Object.assign({}, info, { status: 'saved', ts: Date.now() }));
-            showSaveGuardBanner(`✅ पिछला रिकॉर्ड "${hit.patientName}" (${dt}) Google Sheet में सेव हो चुका था — डबल एंट्री से बचने के लिए फ़ॉर्म जाँच लें।`);
-            loadDashboard();
-          }
-        } catch (e) {}
-      }
+      nameInp.addEventListener('change', syncOint);
+      syncOint();
+      onMedFreqChange(freqSel); onMedDoseQtyChange(div.querySelector('.m-dose-num')); updateMedHindiPreview(div);
     }
 
     async function lookupRepeatPatient() {
@@ -2744,228 +1643,43 @@
     function renderDatePatients() {
       const q = (document.getElementById('patFilter').value || '').trim().toLowerCase();
       const list = datePatientsCache.filter(p => !q || (p.patientName || '').toLowerCase().includes(q) || (p.doctorName || '').toLowerCase().includes(q) || (p.diagnosis || '').toLowerCase().includes(q) || (p.procName || '').toLowerCase().includes(q));
-      document.getElementById('datePatientsList').innerHTML = list.length ? list.map(p => `<div class="item"><div class="row" style="justify-content:space-between;"><strong style="color:var(--accent);">${esc(p.patientName)} (${esc(p.age || '-')})</strong><div class="row" style="gap:4px;"><span style="color:var(--emerald);font-weight:700;">${inr(p.totalPaid)}</span><button class="btn xs sec no-print" onclick="editPatient('${esc(p.rowIndex)}')">✏️</button><button class="btn xs sec no-print" style="color:var(--rose);" onclick="deletePatient(${p.rowIndex}, '${esc(p.patientName)}')">🗑️</button></div></div><div style="font-size: 0.86rem;color:var(--purple);margin-top:2px;">👨‍⚕️ ${esc(p.doctorName)} ${p.mobile ? '• 📞 ' + esc(p.mobile) : ''}</div><div style="font-size: 0.86rem;color:var(--muted);margin-top:2px;">Consult: ${inr(p.consultFee)} (${esc(p.consultMode)} → ${esc(p.consultPaidTo)}) | Med: ${inr(p.medAmount)} (${esc(p.medMode)} → ${esc(p.medPaidTo)})</div>${(p.procFee > 0 || p.procName) ? `<div style="font-size: 0.86rem;color:var(--rose);margin-top:2px;">🩺 Procedure: ${esc(p.procName || 'Procedure')} — ${inr(p.procFee)} (${esc(p.procMode)} → ${esc(p.procPaidTo)})</div>` : ''}${p.diagnosis ? `<div style="margin-top:3px;"><strong>Diagnosis:</strong> ${esc(p.diagnosis)}</div>` : ''}${p.medicinesDosage ? `<div style="margin-top:2px;color:var(--emerald);"><strong>Meds:</strong> ${esc(p.medicinesDosage)}</div>` : ''}</div>`).join('') : '<span style="color:var(--muted);font-size: 0.93rem;">कोई पेशेंट एंट्री नहीं मिली।</span>';
+      document.getElementById('datePatientsList').innerHTML = list.length ? list.map(p => `<div class="item"><div class="row" style="justify-content:space-between;"><strong style="color:var(--accent);">${esc(p.patientName)} (${esc(p.age || '-')})</strong><div class="row" style="gap:4px;"><span style="color:var(--emerald);font-weight:700;">${inr(p.totalPaid)}</span><button class="btn xs sec no-print" onclick="editPatient(${p.rowIndex})">✏️</button><button class="btn xs sec no-print" style="color:var(--rose);" onclick="deletePatient(${p.rowIndex}, '${esc(p.patientName)}')">🗑️</button></div></div><div style="font-size: 0.86rem;color:var(--purple);margin-top:2px;">👨‍⚕️ ${esc(p.doctorName)} ${p.mobile ? '• 📞 ' + esc(p.mobile) : ''}</div><div style="font-size: 0.86rem;color:var(--muted);margin-top:2px;">Consult: ${inr(p.consultFee)} (${esc(p.consultMode)} → ${esc(p.consultPaidTo)}) | Med: ${inr(p.medAmount)} (${esc(p.medMode)} → ${esc(p.medPaidTo)})</div>${(p.procFee > 0 || p.procName) ? `<div style="font-size: 0.86rem;color:var(--rose);margin-top:2px;">🩺 Procedure: ${esc(p.procName || 'Procedure')} — ${inr(p.procFee)} (${esc(p.procMode)} → ${esc(p.procPaidTo)})</div>` : ''}${p.diagnosis ? `<div style="margin-top:3px;"><strong>Diagnosis:</strong> ${esc(p.diagnosis)}</div>` : ''}${p.medicinesDosage ? `<div style="margin-top:2px;color:var(--emerald);"><strong>Meds:</strong> ${esc(p.medicinesDosage)}</div>` : ''}</div>`).join('') : '<span style="color:var(--muted);font-size: 0.93rem;">कोई पेशेंट एंट्री नहीं मिली।</span>';
     }
 
-    function editPatient(rowIndex, optionalObj) {
-      let p = optionalObj || datePatientsCache.find(x => String(x.rowIndex) === String(rowIndex));
-      if (!p && Array.isArray(historyCacheAll)) {
-        p = historyCacheAll.find(x => String(x.rowIndex) === String(rowIndex));
-      }
-      if (!p) return toast('इस रिकॉर्ड का पूरा डेटा नहीं मिला, पहले तारीख रिफ्रेश करें');
-
-      const rawIdx = p.rowIndex !== undefined ? p.rowIndex : rowIndex; editingRowIndex = (/^\d+$/.test(String(rawIdx)) ? Number(rawIdx) : rawIdx);
-      editingOriginalDate = normalizeDateISO(p.date || document.getElementById('reportDate').value);
-      editingOriginalMedsRaw = String(p.medicinesDosage || '').trim();
-      editingMedsRestoreFailed = false;
-
-      // Hide unfinished new-patient draft banner while editing (draft stays safe!)
-      const _db = document.getElementById('opdDraftBanner');
-      if (_db) _db.classList.add('hidden');
-      // Switch to OPD tab so the Edit form ACTUALLY OPENS!
-      switchTab('opd');
-      showSaveGuardBanner('');
-
-      document.getElementById('formTitle').textContent = `✏️ Edit Patient: ${p.patientName}`;
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
-      document.getElementById('savePatBtn').textContent = 'Update Patient Record';
-      if (editingOriginalDate) {
-        document.getElementById('reportDate').value = editingOriginalDate;
-        const pe = document.getElementById('pEntryDate');
-        if (pe) pe.value = editingOriginalDate;
-      }
-
-      document.getElementById('pDoctor').value = p.doctorName || 'Dr. Gaurav Mahajan';
-      document.getElementById('pMobile').value = p.mobile || '';
-      document.getElementById('pName').value = p.patientName || '';
-      document.getElementById('pAge').value = p.age || '';
-      document.getElementById('pGender').value = p.gender || 'Male';
-      document.getElementById('pDiagnosis').value = p.diagnosis || '';
-
-      const recBkp = getOpdRecordBackup(p);
-      const spBkp = (recBkp && recBkp.split) ? recBkp.split : {};
-
-      // Restore Consult / Procedure / Medicine fees + Split boxes
-      document.getElementById('cFee').value = p.consultFee || 0;
-      document.getElementById('cMode').value = p.consultMode || 'Cash';
-      document.getElementById('cPaidTo').value = p.consultPaidTo || 'Cash';
-      document.getElementById('cCashAmt').value = (Number(p.consultCash) > 0 ? p.consultCash : (spBkp.consultCash || 0));
-      document.getElementById('cUpiAmt').value = (Number(p.consultOnline) > 0 ? p.consultOnline : (spBkp.consultOnline || 0));
-      toggleSplitBox('c');
-
-      document.getElementById('mFee').value = p.medAmount || 0;
-      document.getElementById('mMode').value = p.medMode || 'Cash';
-      document.getElementById('mPaidTo').value = p.medPaidTo || 'Cash';
-      document.getElementById('mCashAmt').value = (Number(p.medCash) > 0 ? p.medCash : (spBkp.medCash || 0));
-      document.getElementById('mUpiAmt').value = (Number(p.medOnline) > 0 ? p.medOnline : (spBkp.medOnline || 0));
-      toggleSplitBox('m');
-
-      document.getElementById('pFee').value = p.procFee || 0;
-      document.getElementById('pMode').value = p.procMode || 'Cash';
-      document.getElementById('pPaidTo').value = p.procPaidTo || 'Cash';
-      document.getElementById('pCashAmt').value = (Number(p.procCash) > 0 ? p.procCash : (spBkp.procCash || 0));
-      document.getElementById('pUpiAmt').value = (Number(p.procOnline) > 0 ? p.procOnline : (spBkp.procOnline || 0));
-      toggleSplitBox('p');
-
-      // Restore Single or Multiple Procedures (with exact saved individual fees if available!)
-      document.getElementById('extraProcRows').innerHTML = '';
-      const procSel = document.getElementById('pProcSelect');
-      const opts = Array.from(procSel.options).map(o => o.value);
-      const pmBkp = (recBkp && recBkp.procMeta) ? recBkp.procMeta : null;
-      const rawProc = String(p.procName || '').trim();
-      if (pmBkp && (pmBkp.mainProc || (Array.isArray(pmBkp.extraProcs) && pmBkp.extraProcs.length))) {
-        const mp = String(pmBkp.mainProc || '').trim();
-        if (!mp) { procSel.value = ''; document.getElementById('pProcOther').value = ''; }
-        else if (opts.includes(mp)) { procSel.value = mp; document.getElementById('pProcOther').value = ''; }
-        else { procSel.value = 'Other'; document.getElementById('pProcOther').value = mp; }
-        document.getElementById('pFee').value = pmBkp.mainFee !== undefined ? pmBkp.mainFee : (p.procFee || 0);
-        (pmBkp.extraProcs || []).forEach(ep => {
-          addExtraProcRow();
-          const allEx = document.querySelectorAll('#extraProcRows .proc-extra-row');
-          const last = allEx[allEx.length - 1];
-          if (last) {
-            last.querySelector('.ep-name').value = ep.name || '';
-            last.querySelector('.ep-fee').value = ep.fee || 0;
-          }
-        });
-      } else if (!rawProc) {
-        procSel.value = '';
-        document.getElementById('pProcOther').value = '';
-      } else {
-        const parts = rawProc.split(/\s*\+\s*/).map(x => x.trim()).filter(Boolean);
-        const firstP = parts[0] || '';
-        if (opts.includes(firstP)) {
-          procSel.value = firstP;
-          document.getElementById('pProcOther').value = '';
-        } else {
-          procSel.value = 'Other';
-          document.getElementById('pProcOther').value = firstP;
-        }
-        parts.slice(1).forEach(extraName => {
-          addExtraProcRow();
-          const allEx = document.querySelectorAll('#extraProcRows .proc-extra-row');
-          const last = allEx[allEx.length - 1];
-          if (last) {
-            last.querySelector('.ep-name').value = extraName;
-            last.querySelector('.ep-fee').value = 0;
-          }
-        });
-      }
-      toggleOtherProc();
-
-      // Restore Medicines (3-layer recovery: structured array -> local backup -> text parser)
-      let restoredMeds = [];
-      let restoreSource = '';
-      if (Array.isArray(p.medicines) && p.medicines.length) {
-        restoredMeds = p.medicines;
-        restoreSource = 'server';
-      } else {
-        const bkp = getOpdMedsBackup(p);
-        if (bkp && bkp.length) {
-          restoredMeds = bkp;
-          restoreSource = 'backup';
-        } else if (editingOriginalMedsRaw) {
-          restoredMeds = parseMedicinesDosageString(editingOriginalMedsRaw);
-          restoreSource = 'parsed';
-        }
-      }
-
-      const medBox = document.getElementById('medRows');
-      medBox.innerHTML = '';
-      if (restoredMeds.length) {
-        restoredMeds.forEach(m => addMedRow(m));
-      } else {
-        addMedRow();
-        if (editingOriginalMedsRaw) editingMedsRestoreFailed = true;
-      }
-
-      // Show Edit Safety Alert with original Sheet meds string so nothing gets accidentally wiped
-      const alertBox = document.getElementById('editMedsAlert');
-      if (alertBox) {
-        if (editingOriginalMedsRaw) {
-          const note = restoreSource === 'backup'
-            ? '✅ दवाइयाँ आपके लोकल बैकअप से पूरी तरह रीस्टोर हो गई हैं — नीचे चेक करके Update दबाएँ।'
-            : (restoreSource === 'server'
-              ? '✅ दवाइयाँ Sheet डेटा से लोड हो गई हैं — चेक करके Update दबाएँ।'
-              : (restoredMeds.length
-                ? '⚠️ दवाइयाँ Sheet टेक्स्ट से ऑटो-रीड की गई हैं — कृपया Dose/Timing एक बार जाँच लें:'
-                : '🚨 दवाइयाँ ऑटो-लोड नहीं हो सकीं! नीचे देखकर दोबारा भरें, वरना Update दबाने पर पुरानी दवाइयाँ खाली हो सकती हैं:'));
-          alertBox.innerHTML = `<div>${note}</div><div class="ema-raw">📋 Sheet में सेव दवाइयाँ: ${esc(editingOriginalMedsRaw)}</div>`;
-          alertBox.classList.remove('hidden');
-        } else {
-          alertBox.innerHTML = `✏️ Edit Mode चालू है (Row #${esc(editingRowIndex)}) — बदलाव करके Update दबाएँ, यही पुराना रिकॉर्ड रिप्लेस होगा।`;
-          alertBox.classList.remove('hidden');
-        }
-      }
-
-      setTimeout(() => {
-        const fc = document.getElementById('patientFormCard');
-        if (fc) fc.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-      toast('Edit mode खुल गया — सारी डिटेल्स जाँचकर Update दबाएँ');
+    function editPatient(rowIndex) {
+      const p = datePatientsCache.find(x => x.rowIndex === rowIndex); if (!p) return;
+      editingRowIndex = rowIndex; document.getElementById('formTitle').textContent = `✏️ Edit Patient: ${p.patientName}`;
+      document.getElementById('cancelEditBtn').classList.remove('hidden'); document.getElementById('savePatBtn').textContent = 'Update Patient Record';
+      document.getElementById('pDoctor').value = p.doctorName || 'Dr. Gaurav Mahajan'; document.getElementById('pMobile').value = p.mobile || '';
+      document.getElementById('pName').value = p.patientName || ''; document.getElementById('pAge').value = p.age || '';
+      document.getElementById('pGender').value = p.gender || 'Male'; document.getElementById('pDiagnosis').value = p.diagnosis || '';
+      document.getElementById('cFee').value = p.consultFee || 0; document.getElementById('cMode').value = p.consultMode || 'Cash'; document.getElementById('cPaidTo').value = p.consultPaidTo || 'Cash';
+      document.getElementById('mFee').value = p.medAmount || 0; document.getElementById('mMode').value = p.medMode || 'Cash'; document.getElementById('mPaidTo').value = p.medPaidTo || 'Cash';
+      document.getElementById('pFee').value = p.procFee || 0; document.getElementById('pMode').value = p.procMode || 'Cash'; document.getElementById('pPaidTo').value = p.procPaidTo || 'Cash';
+      const procSel = document.getElementById('pProcSelect'); const opts = Array.from(procSel.options).map(o => o.value);
+      if (!p.procName) procSel.value = ''; else if (opts.includes(p.procName)) procSel.value = p.procName; else { procSel.value = 'Other'; document.getElementById('pProcOther').value = p.procName; }
+      toggleOtherProc(); document.getElementById('patientFormCard').scrollIntoView({ behavior: 'smooth' }); toast('Edit mode on — बदलाव करके Update दबाएं');
     }
 
     function cancelEdit() {
-      editingRowIndex = null;
-      editingOriginalDate = '';
-      editingOriginalMedsRaw = '';
-      editingMedsRestoreFailed = false;
-      document.getElementById('formTitle').textContent = 'नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-      document.getElementById('savePatBtn').textContent = 'Save Patient Record';
-      document.getElementById('repeatHint').textContent = '';
-      document.getElementById('btnRepeatLastMeds').classList.add('hidden');
-      const ea = document.getElementById('editMedsAlert');
-      if (ea) { ea.innerHTML = ''; ea.classList.add('hidden'); }
-      showSaveGuardBanner('');
-      document.getElementById('patientForm').reset();
-      document.getElementById('pProcOtherWrap').classList.add('hidden');
+      editingRowIndex = null; document.getElementById('formTitle').textContent = 'नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)';
+      document.getElementById('cancelEditBtn').classList.add('hidden'); document.getElementById('savePatBtn').textContent = 'Save Patient Record';
+      document.getElementById('repeatHint').textContent = ''; document.getElementById('btnRepeatLastMeds').classList.add('hidden');
+      document.getElementById('patientForm').reset(); document.getElementById('pProcOtherWrap').classList.add('hidden');
       document.getElementById('extraProcRows').innerHTML = '';
       ['c','p','m'].forEach(k => { const sb = document.getElementById(k+'SplitBox'); if (sb) sb.classList.add('hidden'); });
-      const pe = document.getElementById('pEntryDate');
-      if (pe) pe.value = document.getElementById('reportDate').value || fmtISO(new Date());
-      applyShiftDoctorDefault();
-      document.getElementById('medRows').innerHTML = '';
-      addMedRow();
-      try {
-        if (localStorage.getItem(OPD_DRAFT_KEY)) {
-          const _db = document.getElementById('opdDraftBanner');
-          if (_db) _db.classList.remove('hidden');
-        }
-      } catch (e) {}
+      applyShiftDoctorDefault(); document.getElementById('medRows').innerHTML = ''; addMedRow();
     }
 
     async function deletePatient(rowIndex, name) { if (!confirm(`क्या आप "${name}" का रिकॉर्ड डिलीट करना चाहते हैं?`)) return; try { await apiPost({ action: 'deletePatient', rowIndex }); toast('रिकॉर्ड डिलीट हो गया!'); loadDashboard(); } catch (e) { toast('Delete Error: ' + e.message); } }
 
     function renderDashboardData(d) {
-      dailyCache = d;
-      const dtIso = document.getElementById('reportDate').value;
-      const dayLump = computeLumpSummaryForRange(dtIso, dtIso, true);
-      const effMedActual = (Number(d.medicineTotal) || 0) + dayLump.singleTotal;
-      const effMedCash = (Number(d.medicineCashOnly) || 0) + dayLump.singleCash;
-      const effAllCash = (Number(d.totalCashCollection) || 0) + dayLump.singleGrandCash;
-      const effOnline = (Number(d.onlineTotal) || 0) + dayLump.singleGrandUpi;
-      const effTotalSale = (Number(d.totalDailySale) || 0) + dayLump.singleGrandTotal;
-      const effExp10 = (Number(d.expectedMedSale10) || 0) + dayLump.singleNoBillTotal;
-      const effRoundDiff = dayLump.singleTotal > 0 ? (effExp10 - effMedActual) : (Number(d.roundingDiff) || 0);
-      const effRoundPct = dayLump.singleTotal > 0 ? (effExp10 > 0 ? ((effRoundDiff / effExp10) * 100) : 0) : (parseFloat(d.roundingPct) || 0);
-      document.getElementById('sTotal').textContent = inr(effTotalSale); document.getElementById('sConsult').textContent = inr(d.consultTotal);
-      document.getElementById('sProc').textContent = inr(d.procTotal || 0); document.getElementById('sMedActual').textContent = inr(effMedActual);
-      document.getElementById('sMedCashSub').textContent = `Cash: ${inr(effMedCash)}${dayLump.singleTotal > 0 ? ' (Incl. Lump)' : ''}`; document.getElementById('sAllCash').textContent = inr(effAllCash);
-      document.getElementById('sOnline').textContent = inr(effOnline); document.getElementById('sPatCount').textContent = d.patientCount;
-      setSplitBar('d', effAllCash, effOnline); document.getElementById('dExpMed').textContent = inr(effExp10);
-      document.getElementById('dRoundDiff').textContent = `${inr(effRoundDiff)} (${effRoundPct.toFixed(1)}%)`;
-      const dNoteEl = document.getElementById('dailyLumpMedNote');
-      if (dNoteEl) {
-        if (dayLump.singleTotal > 0) {
-          dNoteEl.innerHTML = `<span>📝 आज की Lump-Sum Medicine Entry (+${inr(dayLump.singleTotal)}) जुड़ी है — Extra Discount टैली हो गया।</span><button type="button" class="btn xs sec no-print" onclick="switchTab('monthly')">Manage →</button>`;
-          dNoteEl.classList.remove('hidden');
-        } else if (dayLump.multiMatches.length > 0) {
-          const m = dayLump.multiMatches[0];
-          dNoteEl.innerHTML = `<span>ℹ️ Multi-day Lump-Sum Medicine Entry (${esc(m.from)} → ${esc(m.to)}: ${inr(m.total)}) सेव है — Monthly/Range में टैली होगा।</span><button type="button" class="btn xs sec no-print" onclick="switchTab('monthly')">देखें →</button>`;
-          dNoteEl.classList.remove('hidden');
-        } else { dNoteEl.classList.add('hidden'); }
-      }
+      dailyCache = d; document.getElementById('sTotal').textContent = inr(d.totalDailySale); document.getElementById('sConsult').textContent = inr(d.consultTotal);
+      document.getElementById('sProc').textContent = inr(d.procTotal || 0); document.getElementById('sMedActual').textContent = inr(d.medicineTotal);
+      document.getElementById('sMedCashSub').textContent = `Cash: ${inr(d.medicineCashOnly)}`; document.getElementById('sAllCash').textContent = inr(d.totalCashCollection);
+      document.getElementById('sOnline').textContent = inr(d.onlineTotal); document.getElementById('sPatCount').textContent = d.patientCount;
+      setSplitBar('d', d.totalCashCollection, d.onlineTotal); document.getElementById('dExpMed').textContent = inr(d.expectedMedSale10 || 0);
+      document.getElementById('dRoundDiff').textContent = `${inr(d.roundingDiff || 0)} (${d.roundingPct || 0}%)`;
       renderDoctorTable(d.doctors, 'dailyDocBody'); renderAccountTable(d.accounts, 'dailyAccBody');
       soldMedsCache = d.soldMedicines || []; document.getElementById('soldCountPill').textContent = `${soldMedsCache.length} items`;
       renderSoldMeds(); renderTopMeds(soldMedsCache, 'topSoldList');
@@ -2992,153 +1706,58 @@
     async function submitPatient(ev) {
       ev.preventDefault();
       if (isSavingPatient) { toast('⏳ सेव हो रहा है, कृपया प्रतीक्षा करें...'); return; }
-
+      isSavingPatient = true;
+      const saveBtn = document.getElementById('savePatBtn');
+      const origBtnText = saveBtn ? saveBtn.textContent : 'Save Patient Record';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.style.opacity = '0.65'; saveBtn.textContent = '⏳ Saving...'; }
       const meds = [];
       document.querySelectorAll('#medRows .med-card').forEach(r => {
         const name = r.querySelector('.m-name').value.trim();
-        if (!name) return;
-        const isOint = r.querySelector('.m-oint-box') && !r.querySelector('.m-oint-box').classList.contains('hidden');
-        const freqVal = r.querySelector('.m-freq').value;
-        const isSos = (freqVal === 'SOS');
-        const dNum = getCardDoseQty(r);
-        const dUnit = r.querySelector('.m-dose-unit').value;
-        const durNum = (isSos || isOint) ? '' : r.querySelector('.m-dur-num').value;
-        const durUnit = (isSos || isOint) ? '' : r.querySelector('.m-dur-unit').value;
-        const finalFreq = (freqVal === 'Custom')
-          ? (r.querySelector('.m-freq-custom').value.trim() || 'Custom')
-          : (isOint ? freqVal : (isSos ? 'SOS' : formatDosePattern(freqVal, dNum)));
-        if (isOint) {
-          const oQty = (r.querySelector('.m-oint-qty') && r.querySelector('.m-oint-qty').value) || '1';
-          meds.push({
-            name,
-            days: `Qty ${oQty}`,
-            doseNum: oQty,
-            doseUnit: 'Tube',
-            durNum: '',
-            durUnit: '',
-            baseFrequency: freqVal,
-            frequency: finalFreq,
-            timing: r.querySelector('.m-time').value,
-            isOintment: true,
-            ointmentQty: oQty
-          });
-        } else {
-          const daysStr = isSos ? `(${getDoseDisplayToken(dNum)} ${dUnit})` : `${durNum} ${durUnit} (${getDoseDisplayToken(dNum)} ${dUnit})`;
-          meds.push({
-            name,
-            days: daysStr,
-            doseNum: dNum,
-            doseUnit: dUnit,
-            durNum,
-            durUnit,
-            baseFrequency: freqVal,
-            frequency: finalFreq,
-            timing: r.querySelector('.m-time').value,
-            isOintment: false
-          });
+        if (name) {
+          const freqVal = r.querySelector('.m-freq').value;
+          const finalFreq = (freqVal === 'Custom') ? (r.querySelector('.m-freq-custom').value.trim() || 'Custom') : freqVal;
+          const isSos = (freqVal === 'SOS');
+          const dNumSel = r.querySelector('.m-dose-num').value;
+          const dNum = (dNumSel === 'Custom') ? (r.querySelector('.m-dose-custom').value.trim() || '1') : dNumSel;
+          const dUnit = r.querySelector('.m-dose-unit').value;
+          const durNum = isSos ? '' : r.querySelector('.m-dur-num').value;
+          const durUnit = isSos ? '' : r.querySelector('.m-dur-unit').value;
+          const daysStr = isSos ? `(${dNum} ${dUnit})` : `${durNum} ${durUnit} (${dNum} ${dUnit})`;
+          meds.push({ name, days: daysStr, doseNum: dNum, doseUnit: dUnit, durNum, durUnit, frequency: finalFreq, timing: r.querySelector('.m-time').value });
         }
       });
-
-      // Edit Safety Guard: prevent accidentally wiping medicines in Sheet!
-      if (editingRowIndex && editingOriginalMedsRaw && meds.length === 0) {
-        const okWipe = confirm(
-          `⚠️ सुरक्षा चेतावनी!\nइस मरीज़ के रिकॉर्ड में पहले से ये दवाइयाँ सेव हैं:\n"${editingOriginalMedsRaw}"\n\nअभी फ़ॉर्म में एक भी दवाई नहीं भरी है। Update दबाने से Sheet में दवाइयाँ खाली हो सकती हैं!\n\nक्या आप सच में बिना दवाइयों के Update करना चाहते हैं?`
-        );
-        if (!okWipe) return;
-      }
-
       const selProc = document.getElementById('pProcSelect').value;
       const mainProc = selProc === 'Other' ? document.getElementById('pProcOther').value.trim() : selProc;
-      const extraProcs = []; const extraProcObjs = []; let extraProcSum = 0;
+      const extraProcs = []; let extraProcSum = 0;
       document.querySelectorAll('#extraProcRows .proc-extra-row').forEach(pr => {
         const pn = pr.querySelector('.ep-name').value.trim(); const pf = parseFloat(pr.querySelector('.ep-fee').value || 0) || 0;
-        if (pn) { extraProcs.push(pn); extraProcObjs.push({ name: pn, fee: pf }); } extraProcSum += pf;
+        if (pn) extraProcs.push(pn); extraProcSum += pf;
       });
-      const mainProcFeeVal = parseFloat(document.getElementById('pFee').value || 0) || 0;
-      const procMetaObj = { mainProc, mainFee: mainProcFeeVal, extraProcs: extraProcObjs };
       const procName = [mainProc, ...extraProcs].filter(Boolean).join(' + ');
-      const totalProcFee = mainProcFeeVal + extraProcSum;
-      const activeDate = (document.getElementById('pEntryDate') && document.getElementById('pEntryDate').value)
-        || (editingRowIndex && editingOriginalDate)
-        || document.getElementById('reportDate').value;
+      const totalProcFee = (parseFloat(document.getElementById('pFee').value || 0) || 0) + extraProcSum;
+      const mobClean = (document.getElementById('pMobile').value || '').replace(/\D/g, '');
+      if (mobClean.length >= 10) saveLocalPatientVisit(mobClean, meds);
 
       const entry = {
-        date: activeDate,
-        doctorName: document.getElementById('pDoctor').value,
-        patientName: document.getElementById('pName').value.trim(),
-        mobile: document.getElementById('pMobile').value.trim(),
-        age: document.getElementById('pAge').value.trim(),
-        gender: document.getElementById('pGender').value,
-        diagnosis: document.getElementById('pDiagnosis').value.trim(),
-        medicines: meds,
+        date: document.getElementById('reportDate').value, doctorName: document.getElementById('pDoctor').value,
+        patientName: document.getElementById('pName').value.trim(), mobile: document.getElementById('pMobile').value.trim(),
+        age: document.getElementById('pAge').value.trim(), gender: document.getElementById('pGender').value,
+        diagnosis: document.getElementById('pDiagnosis').value.trim(), medicines: meds,
         consultFee: document.getElementById('cFee').value, consultMode: document.getElementById('cMode').value, consultCash: document.getElementById('cCashAmt').value, consultOnline: document.getElementById('cUpiAmt').value, consultPaidTo: document.getElementById('cPaidTo').value,
         procName, procFee: totalProcFee, procMode: document.getElementById('pMode').value, procCash: document.getElementById('pCashAmt').value, procOnline: document.getElementById('pUpiAmt').value, procPaidTo: document.getElementById('pPaidTo').value,
         medAmount: document.getElementById('mFee').value, medMode: document.getElementById('mMode').value, medCash: document.getElementById('mCashAmt').value, medOnline: document.getElementById('mUpiAmt').value, medPaidTo: document.getElementById('mPaidTo').value
       };
-
-      const sig = buildOpdDupSignature(entry);
-      // Duplicate Save Guard (for NEW patient entries only!)
-      if (!editingRowIndex) {
-        const gMap = getOpdSaveGuardMap();
-        const prevG = gMap[sig];
-        const recentDup = prevG && (Date.now() - (prevG.ts || 0) < 12 * 3600000) && (prevG.status === 'saved' || prevG.status === 'pending');
-        const cacheDup = (datePatientsCache || []).some(p => buildOpdDupSignature(p) === sig);
-        if (recentDup || cacheDup) {
-          const dupMsg = (prevG && prevG.status === 'pending')
-            ? `🛡️ डुप्लिकेट सुरक्षा अलर्ट!\n"${entry.patientName}" का बिल्कुल यही रिकॉर्ड कुछ देर पहले सेव होने भेजा गया था (नेटवर्क रुका था)।\nपहले Home टैब पर जाकर देख लें कि वह Sheet में सेव हुआ या नहीं!\n\nफिर भी नया रिकॉर्ड जोड़ना है?`
-            : `🛡️ डुप्लिकेट सुरक्षा अलर्ट!\n"${entry.patientName}" (${activeDate}, कुल ₹${(Number(entry.consultFee)||0)+(Number(entry.procFee)||0)+(Number(entry.medAmount)||0)}) पहले से सेव दिख रहा है!\n\nगलती से डबल एंट्री रोकने के लिए Cancel दबाएँ। अगर अलग विज़िट है तभी OK दबाएँ।`;
-          if (!confirm(dupMsg)) {
-            showSaveGuardBanner('🛡️ डबल एंट्री रोक दी गई — "' + entry.patientName + '" पहले ही सेव है।');
-            return;
-          }
-        }
-      }
-
-      isSavingPatient = true;
-      const saveBtn = document.getElementById('savePatBtn');
-      if (saveBtn) { saveBtn.disabled = true; saveBtn.style.opacity = '0.65'; saveBtn.textContent = editingRowIndex ? '⏳ Updating...' : '⏳ Saving...'; }
-      showSaveGuardBanner('');
-
-      const mobClean = (entry.mobile || '').replace(/\D/g, '');
-      if (mobClean.length >= 10) saveLocalPatientVisit(mobClean, meds);
-
       try {
-        const wasEditing = Boolean(editingRowIndex);
-        if (wasEditing) {
-          await apiPost({ action: 'updatePatient', rowIndex: editingRowIndex, entry });
-          saveOpdMedsBackup(entry, meds, editingRowIndex, procMetaObj);
-          setOpdSaveGuardState(sig, { status: 'saved', ts: Date.now(), date: entry.date, name: entry.patientName });
-          toast('✅ पुराना रिकॉर्ड नई डिटेल्स से अपडेट/रिप्लेस हो गया!');
-        } else {
-          setOpdSaveGuardState(sig, { status: 'pending', ts: Date.now(), date: entry.date, name: entry.patientName });
-          const res = await apiPost({ action: 'addPatient', entry });
-          const newRowIdx = res && (res.rowIndex || res.row);
-          saveOpdMedsBackup(entry, meds, newRowIdx, procMetaObj);
-          setOpdSaveGuardState(sig, { status: 'saved', ts: Date.now(), date: entry.date, name: entry.patientName });
-          toast('✅ पेशेंट रिकॉर्ड सेव हो गया!');
-        }
-        if (wasEditing) {
-          cancelEdit();
-          document.getElementById('reportDate').value = normalizeDateISO(entry.date);
-          switchTab('daily');
-          loadDashboard();
-        } else {
-          clearOpdDraft(false);
-          cancelEdit();
-          loadDashboard();
-        }
-      } catch (e) {
-        toast('Save Error: ' + e.message);
-        showSaveGuardBanner('❌ सेव नहीं हो पाया: ' + e.message + ' — दोबारा सेव करने से पहले एक बार Home टैब में चेक कर लें।');
-      } finally {
+        if (editingRowIndex) { await apiPost({ action: 'updatePatient', rowIndex: editingRowIndex, entry }); toast('पेशेंट रिकॉर्ड अपडेट हो गया!'); }
+        else { await apiPost({ action: 'addPatient', entry }); toast('पेशेंट रिकॉर्ड सेव हो गया!'); }
+        clearOpdDraft(false);
+        cancelEdit(); loadDashboard();
+      } catch (e) { toast('Save Error: ' + e.message); }
+      finally {
         setTimeout(() => {
           isSavingPatient = false;
-          if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.style.opacity = '';
-            saveBtn.textContent = editingRowIndex ? 'Update Patient Record' : 'Save Patient Record';
-          }
-        }, 2000);
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.style.opacity = ''; saveBtn.textContent = editingRowIndex ? 'Update Patient Record' : 'Save Patient Record'; }
+        }, 2500);
       }
     }
 
@@ -3261,7 +1880,7 @@
       closePdfFilterModal();
       if (typeof html2pdf === 'undefined') return toast('PDF tool load ho raha hai');
       document.body.classList.toggle('pdf-summary-only', !!summaryOnly);
-      const activeTab = ['daily','monthly','medprofit','stock','dues'].find(k => !document.getElementById('tab-' + k).classList.contains('hidden')) || 'daily';
+      const activeTab = ['daily','monthly','stock','dues'].find(k => !document.getElementById('tab-' + k).classList.contains('hidden')) || 'daily';
       const el = document.getElementById('tab-' + activeTab);
       const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#070b14';
       const fileName = `Mahajan_ENT_${activeTab}_${new Date().toISOString().slice(0,10)}.pdf`;
@@ -3336,7 +1955,8 @@
     function getAllRxTemplates() { let custom = {}; try { custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); } catch (e) {} return Object.assign({}, DEFAULT_RX_TEMPLATES, custom); }
     function populateDiagTemplatesDropdown() { const sel = document.getElementById('diagTemplateSel'); if (!sel) return; const all = getAllRxTemplates(); sel.innerHTML = '<option value="">⚡ Favorite Rx Template लोड करें...</option>' + Object.keys(all).map(k => `<option value="${esc(k)}">${esc(k)} (${all[k].length} meds)</option>`).join(''); }
     function applyDiagTemplate(key) { if (!key) return; const all = getAllRxTemplates(); if (!all[key]) return; if (!document.getElementById('pDiagnosis').value.trim()) document.getElementById('pDiagnosis').value = key; document.getElementById('medRows').innerHTML = ''; all[key].forEach(m => addMedRow(m)); toast('✓ Template loaded: ' + key); }
-    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (!name) return; const isOint = r.querySelector('.m-oint-box') && !r.querySelector('.m-oint-box').classList.contains('hidden'); const fSel = r.querySelector('.m-freq').value; meds.push({ name, baseFrequency: fSel, frequency: fSel === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : fSel, timing: r.querySelector('.m-time').value, doseNum: getCardDoseQty(r), doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value, isOintment: isOint, ointmentQty: (r.querySelector('.m-oint-qty') && r.querySelector('.m-oint-qty').value) || '1' }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
+    function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (name) meds.push({ name, frequency: r.querySelector('.m-freq').value === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : r.querySelector('.m-freq').value, timing: r.querySelector('.m-time').value, doseNum: r.querySelector('.m-dose-num').value === 'Custom' ? r.querySelector('.m-dose-custom').value.trim() : r.querySelector('.m-dose-num').value, doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateFontFamilyDropdown();
+    populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
 
     function openPrescriptionModal() {
       const pName = (document.getElementById('pName').value || 'Patient').trim(), pAge = (document.getElementById('pAge').value || '').trim(), pGen = document.getElementById('pGender').value, doc = document.getElementById('pDoctor').value, dt = document.getElementById('reportDate').value, diag = (document.getElementById('pDiagnosis').value || '').trim();
@@ -3551,13 +2171,8 @@
       const medPts = (d.patients || []).filter(p => (Number(p.medAmount) || 0) > 0).length;
       document.getElementById('dConvRate').textContent = pts > 0 ? Math.round((medPts / pts) * 100) + '%' : '0%';
       renderDoctorShiftCards('d', d);
-      const dtIsoA = document.getElementById('reportDate').value;
-      const dayLumpA = computeLumpSummaryForRange(dtIsoA, dtIsoA, true);
-      const effExpA = (Number(d.expectedMedSale10) || 0) + dayLumpA.singleNoBillTotal;
-      const effMedA = (Number(d.medicineTotal) || 0) + dayLumpA.singleTotal;
-      const effPctA = dayLumpA.singleTotal > 0 ? (effExpA > 0 ? Math.abs(((effExpA - effMedA) / effExpA) * 100) : 0) : Math.abs(parseFloat(d.roundingPct) || 0);
-      const rAlert = document.getElementById('dailyRoundAlert');
-      if (effPctA > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${effPctA.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
+      const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAlert = document.getElementById('dailyRoundAlert');
+      if (rPct > 2) { rAlert.textContent = `⚠️ High Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAlert.classList.remove('hidden'); } else { rAlert.classList.add('hidden'); }
       const procMap = {}; let procCnt = 0;
       (d.patients || []).forEach(p => { const pf = Number(p.procFee) || 0; if (pf > 0 || p.procName) { const k = p.procName || 'Other Procedure'; procMap[k] = (procMap[k] || 0) + pf; procCnt++; } });
       document.getElementById('dProcPill').textContent = procCnt + ' procs';
@@ -3586,46 +2201,15 @@
     function saveMonthAdjustment() { const obj = { cash: parseFloat(document.getElementById('adjCash').value) || 0, online: parseFloat(document.getElementById('adjOnline').value) || 0, pts: parseInt(document.getElementById('adjPts').value, 10) || 0, note: document.getElementById('adjNote').value.trim() }; localStorage.setItem(getMonthAdjKey(), JSON.stringify(obj)); closeAdjustmentModal(); pushReportSettingsToCloud(); loadMonthly(); toast('✓ Manual Adjustment saved!'); }
     function clearMonthAdjustment() { localStorage.removeItem(getMonthAdjKey()); closeAdjustmentModal(); pushReportSettingsToCloud(); loadMonthly(); toast('Adjustment cleared'); }
 
-    function getMonthlyReportBounds() {
-      if (reportMode === 'range') {
-        const f = document.getElementById('rangeFrom').value || '';
-        const t = document.getElementById('rangeTo').value || f;
-        return { from: f, to: t };
-      }
-      const ym = document.getElementById('reportMonth').value || fmtISO(new Date()).slice(0, 7);
-      const [y, m] = ym.split('-').map(Number);
-      const lastD = new Date(y, m, 0).getDate();
-      return { from: `${ym}-01`, to: `${ym}-${String(lastD).padStart(2, '0')}` };
-    }
     function renderMonthlyAnalytics(d) {
       const adj = (reportMode === 'monthly') ? getMonthAdjustment() : null;
       const adjCash = adj ? (adj.cash || 0) : 0, adjOnline = adj ? (adj.online || 0) : 0, adjPts = adj ? (adj.pts || 0) : 0;
-      const mb = getMonthlyReportBounds();
-      const mLump = (mb.from && mb.to) ? computeLumpSummaryForRange(mb.from, mb.to, false) : { total: 0, grandCash: 0, grandUpi: 0, noBillTotal: 0, count: 0, matches: [] };
-      const effMedActual = (Number(d.totalOpdMed) || 0) + mLump.total;
-      const effExp10 = (Number(d.expectedMedSale10) || 0) + mLump.noBillTotal;
-      const effRoundDiff = mLump.total > 0 ? (effExp10 - effMedActual) : (Number(d.roundingDiff) || 0);
-      const effRoundPct = mLump.total > 0 ? (effExp10 > 0 ? ((effRoundDiff / effExp10) * 100) : 0) : (parseFloat(d.roundingPct) || 0);
-      const totCash = (Number(d.totalCash) || 0) + adjCash + mLump.grandCash;
-      const totOnline = (Number(d.totalOnline) || 0) + adjOnline + mLump.grandUpi;
-      const totGrand = totCash + totOnline, totPts = (Number(d.patientCount) || 0) + adjPts;
-      document.getElementById('mMeds').textContent = inr(effMedActual);
-      document.getElementById('mExpMed').textContent = inr(effExp10);
-      document.getElementById('mRoundDiff').textContent = `${inr(effRoundDiff)} (${effRoundPct.toFixed(1)}%)`;
-      const badges = [];
-      if (adj && (adjCash || adjOnline || adjPts)) badges.push(`OPD Adj: +${inr(adjCash + adjOnline)}`);
-      if (mLump.total > 0) badges.push(`Med Lump: +${inr(mLump.total)} (${mLump.count})`);
-      if (badges.length) {
-        document.getElementById('mCash').textContent = inr(totCash); document.getElementById('mOnline').textContent = inr(totOnline);
-        document.getElementById('mGrand').textContent = inr(totGrand); document.getElementById('mPatients').textContent = totPts;
-        setSplitBar('m', totCash, totOnline);
-        document.getElementById('mAdjBadge').textContent = 'Incl. ' + badges.join(' • ');
-      } else { document.getElementById('mAdjBadge').textContent = ''; }
-      renderMedLumpListCard(mb.from, mb.to);
+      const totCash = (Number(d.totalCash) || 0) + adjCash, totOnline = (Number(d.totalOnline) || 0) + adjOnline, totGrand = totCash + totOnline, totPts = (Number(d.patientCount) || 0) + adjPts;
+      if (adj && (adjCash || adjOnline || adjPts)) { document.getElementById('mCash').textContent = inr(totCash); document.getElementById('mOnline').textContent = inr(totOnline); document.getElementById('mGrand').textContent = inr(totGrand); document.getElementById('mPatients').textContent = totPts; document.getElementById('mAdjBadge').textContent = `Incl. Adj: +${inr(adjCash + adjOnline)} (${adj.note || 'Leave'})`; } else { document.getElementById('mAdjBadge').textContent = ''; }
       document.getElementById('mArpp').textContent = totPts > 0 ? inr(totGrand / totPts) : '₹0';
-      document.getElementById('mConvRate').textContent = (totGrand > 0 ? Math.min(100, Math.round((effMedActual / totGrand) * 100)) : 0) + '% (Med Share)';
+      document.getElementById('mConvRate').textContent = (totGrand > 0 ? Math.min(100, Math.round(((Number(d.totalOpdMed) || 0) / totGrand) * 100)) : 0) + '% (Med Share)';
       renderDoctorShiftCards('m', d);
-      const rPct = Math.abs(effRoundPct), rAl = document.getElementById('monthlyRoundAlert');
+      const rPct = Math.abs(parseFloat(d.roundingPct) || 0), rAl = document.getElementById('monthlyRoundAlert');
       if (rPct > 2) { rAl.textContent = `⚠️ Monthly Round-Off / Extra Discount Alert: ${rPct.toFixed(1)}% (2% se zyada)`; rAl.classList.remove('hidden'); } else { rAl.classList.add('hidden'); }
       const ym = d.month || document.getElementById('reportMonth').value;
       if (ym && reportMode === 'monthly') { try { const yMap = JSON.parse(localStorage.getItem('ent_year_cmp') || '{}'); yMap[ym] = { pts: totPts, cash: totCash, online: totOnline, grand: totGrand }; localStorage.setItem('ent_year_cmp', JSON.stringify(yMap)); } catch (e) {} }
@@ -3684,8 +2268,7 @@
       if (tot > 0) { document.getElementById('weeklySummaryBody').innerHTML = `Last Week (Mon–Sat): <b>${pts} Patients</b> • Total: <strong style="color:var(--emerald);">${inr(tot)}</strong> (Cash: ${inr(cash)} | UPI: ${inr(upi)})`; document.getElementById('weeklySummaryBanner').classList.remove('hidden'); }
     }
 
-    function refreshAll() { toast('Refreshing data...'); loadDashboard(); loadStock(); loadDues(); if (!document.getElementById('tab-monthly').classList.contains('hidden')) { reportMode === 'monthly' ? loadMonthly() : loadRange(); }
-      if (!document.getElementById('tab-medprofit').classList.contains('hidden')) { loadMedProfit(false); } }
+    function refreshAll() { toast('Refreshing data...'); loadDashboard(); loadStock(); loadDues(); if (!document.getElementById('tab-monthly').classList.contains('hidden')) { reportMode === 'monthly' ? loadMonthly() : loadRange(); } }
 
     // ==========================================
     // GEMINI AI RX SCAN (DIAGNOSIS + PATIENT + MEDICINES)
@@ -3821,9 +2404,9 @@
         if (!apiKey) throw new Error('Gemini API key set nahi hai.');
         const medList = (stockCache && Array.isArray(stockCache.medicineNames)) ? stockCache.medicineNames.slice(0, 60).join(', ') : '';
         const promptText = 'You are an ENT clinic prescription OCR assistant in India. Extract patient details, TOP-WRITTEN DIAGNOSIS, and prescribed medicines with exact dosage and duration from this prescription photo. Return ONLY valid JSON with this exact schema: ' +
-          '{"patientName":"string","age":"string","gender":"Male|Female|Other","mobile":"string","diagnosis":"string","medicines":[{"name":"string","frequency":"1-0-1|1-0-0|0-1-0|0-0-1|1-1-1|1-1-1-1|1-1-1-1-1|1-1-1-1-1-1|SOS|Custom string","timing":"After Food|Before Breakfast|Before Food|Empty Stomach|At Bedtime|After Steam|Before Steam|Any Time / Nil","doseNum":"1","doseUnit":"Tab|Cap|ml|Drop|Drops|Spray|Puff|Puffs|Sachet","durNum":"5","durUnit":"Days|Week|Month"}]}. ' +
+          '{"patientName":"string","age":"string","gender":"Male|Female|Other","mobile":"string","diagnosis":"string","medicines":[{"name":"string","frequency":"1-0-1|1-1-1|1-1-1-1|0-0-1|1-0-0|SOS|Custom string","timing":"After Food|Before Breakfast|Before Food|Empty Stomach|At Bedtime|After Steam|Before Steam|Any Time / Nil","doseNum":"1","doseUnit":"Tab|Cap|ml|Drop|Drops|Spray|Puff|Puffs|Sachet","durNum":"5","durUnit":"Days|Week|Month"}]}. ' +
           'Rules: 1) Carefully read the top section of the prescription for Diagnosis / Chief Complaints (e.g., ASOM, CSOM, Allergic Rhinitis, DNS, Sinusitis, Otitis Externa, Pharyngitis, Vertigo, Wax, etc.) and put it in "diagnosis". ' +
-          '2) Map abbreviations: BD -> "1-0-1", TDS -> "1-1-1", QID -> "1-1-1-1", HS / 0-0-1 -> frequency "0-0-1" & timing "At Bedtime", OD / 1-0-0 -> "1-0-0", Afternoon only -> "0-1-0", 5 times/day -> "1-1-1-1-1", 6 times/day -> "1-1-1-1-1-1", SOS -> "SOS". ' +
+          '2) Map abbreviations: BD -> "1-0-1", TDS -> "1-1-1", QID -> "1-1-1-1", HS / 0-0-1 -> frequency "0-0-1" & timing "At Bedtime", OD / 1-0-0 -> "1-0-0", SOS -> "SOS". ' +
           '3) Match medicine names to this clinic inventory list if close: [' + medList + ']. ' +
           '4) For durations like 7 days -> durNum:"7", durUnit:"Days"; 1 week -> durNum:"1", durUnit:"Week"; 10 days -> durNum:"10", durUnit:"Days".';
 
@@ -3880,7 +2463,7 @@
     // ==========================================
     // CLOUD AUTO-SYNC FOR REPORT APP SETTINGS (App_Settings TAB)
     // ==========================================
-    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'ent_med_lumpsum_v1', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact', 'clinic_rep_compact_size', 'clinic_rep_font_family'];
+    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact', 'clinic_rep_compact_size', 'clinic_rep_font_family'];
     let _repCloudTimer = null;
 
     function pushReportSettingsToCloud() {
@@ -4112,7 +2695,7 @@
         return `<div class="item">
           <div class="row" style="justify-content:space-between;">
             <strong style="color:var(--accent);">#${sorted.length - i} • ${esc(pName)}</strong>
-            <div class="row" style="gap:4px;"><strong style="color:var(--emerald);">${inr(tot)}</strong>${r.rowIndex ? `<button class="btn xs sec no-print" onclick="editPatient('${esc(r.rowIndex)}')">✏️</button>` : ''}</div>
+            <strong style="color:var(--emerald);">${inr(tot)}</strong>
           </div>
           <div style="font-size:0.82rem;color:var(--purple);margin-top:2px;">📅 ${esc(r.date || '-')} • 👨‍⚕️ ${esc(r.doctorName || '-')} ${mob ? '• 📞 ' + esc(mob) : ''} ${inv ? '• 🧾 ' + esc(inv) : ''}</div>
           <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">Consult: ${inr(r.consultFee)} ${r.consultMode ? '(' + esc(r.consultMode) + ')' : ''} | Med: ${inr(r.medAmount)} ${r.medMode ? '(' + esc(r.medMode) + ')' : ''}${(Number(r.procFee)||0) > 0 ? ` | Proc: ${inr(r.procFee)}` : ''}</div>
@@ -4140,19 +2723,14 @@
         document.querySelectorAll('#medRows .med-card').forEach(r => {
           const name = (r.querySelector('.m-name') && r.querySelector('.m-name').value || '').trim();
           if (!name) return;
-          const fSel = r.querySelector('.m-freq') ? r.querySelector('.m-freq').value : '1-0-1';
-          const isOint = r.querySelector('.m-oint-box') && !r.querySelector('.m-oint-box').classList.contains('hidden');
           meds.push({
             name,
-            baseFrequency: fSel,
-            frequency: fSel === 'Custom' ? ((r.querySelector('.m-freq-custom') && r.querySelector('.m-freq-custom').value.trim()) || 'Custom') : fSel,
+            frequency: r.querySelector('.m-freq') ? r.querySelector('.m-freq').value : '1-0-1',
             timing: r.querySelector('.m-time') ? r.querySelector('.m-time').value : 'After Food',
-            doseNum: getCardDoseQty(r),
+            doseNum: r.querySelector('.m-dose-num') ? r.querySelector('.m-dose-num').value : '1',
             doseUnit: r.querySelector('.m-dose-unit') ? r.querySelector('.m-dose-unit').value : 'Tab',
             durNum: r.querySelector('.m-dur-num') ? r.querySelector('.m-dur-num').value : '5',
-            durUnit: r.querySelector('.m-dur-unit') ? r.querySelector('.m-dur-unit').value : 'Days',
-            isOintment: isOint,
-            ointmentQty: (r.querySelector('.m-oint-qty') && r.querySelector('.m-oint-qty').value) || '1'
+            durUnit: r.querySelector('.m-dur-unit') ? r.querySelector('.m-dur-unit').value : 'Days'
           });
         });
         const draft = {
@@ -4163,15 +2741,15 @@
           pGender: document.getElementById('pGender').value,
           pDiagnosis: document.getElementById('pDiagnosis').value,
           cFee: document.getElementById('cFee').value,
-          cMode: document.getElementById('cMode').value, cCashAmt: document.getElementById('cCashAmt').value, cUpiAmt: document.getElementById('cUpiAmt').value,
+          cMode: document.getElementById('cMode').value,
           cPaidTo: document.getElementById('cPaidTo').value,
           pProcSelect: document.getElementById('pProcSelect').value,
           pProcOther: document.getElementById('pProcOther').value,
           pFee: document.getElementById('pFee').value,
-          pMode: document.getElementById('pMode').value, pCashAmt: document.getElementById('pCashAmt').value, pUpiAmt: document.getElementById('pUpiAmt').value,
+          pMode: document.getElementById('pMode').value,
           pPaidTo: document.getElementById('pPaidTo').value,
           mFee: document.getElementById('mFee').value,
-          mMode: document.getElementById('mMode').value, mCashAmt: document.getElementById('mCashAmt').value, mUpiAmt: document.getElementById('mUpiAmt').value,
+          mMode: document.getElementById('mMode').value,
           mPaidTo: document.getElementById('mPaidTo').value,
           meds
         };
@@ -4199,11 +2777,11 @@
         if (!raw) return;
         const d = JSON.parse(raw);
         if (!d || typeof d !== 'object') return;
-        ['pDoctor','pMobile','pName','pAge','pGender','pDiagnosis','cFee','cMode','cPaidTo','cCashAmt','cUpiAmt','pProcSelect','pProcOther','pFee','pMode','pPaidTo','pCashAmt','pUpiAmt','mFee','mMode','mPaidTo','mCashAmt','mUpiAmt'].forEach(id => {
+        ['pDoctor','pMobile','pName','pAge','pGender','pDiagnosis','cFee','cMode','cPaidTo','pProcSelect','pProcOther','pFee','pMode','pPaidTo','mFee','mMode','mPaidTo'].forEach(id => {
           const el = document.getElementById(id);
           if (el && d[id] !== undefined && d[id] !== null) el.value = d[id];
         });
-        toggleOtherProc(); ['c','p','m'].forEach(toggleSplitBox);
+        toggleOtherProc();
         if (Array.isArray(d.meds) && d.meds.length) {
           document.getElementById('medRows').innerHTML = '';
           d.meds.forEach(m => addMedRow(m));
@@ -4256,1121 +2834,6 @@
       }, false);
     }
 
-
-    // ==============================================================
-    // DEDICATED MEDICINE PROFIT & SALES ANALYTICS ENGINE
-    // ==============================================================
-    let mpMode = 'month';       // 'week' | 'month' | 'range' | 'year'
-    let mpTopMode = 'profit';   // 'profit' | 'qty' | 'sale' | 'lowmargin'
-    let mpInitialized = false;
-    let mpSyncCancelled = false;
-    let mpSyncing = false;
-    let mpCurrentState = null;  // holds latest computed analytics for WA / Table / Chart
-    let mpChartSeries = [];     // stores bar click payloads
-
-    function normMedKey(name) {
-      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-    }
-
-    function getStockCostMap() {
-      const exactMap = {};
-      const accum = {};
-      const items = (stockCache && Array.isArray(stockCache.items)) ? stockCache.items : [];
-      items.forEach(it => {
-        const k = normMedKey(it.name);
-        if (!k) return;
-        const mrp = parseFloat(it.mrp) || 0;
-        const cost = parseFloat(it.purchasePrice) || 0;
-        const stk = Math.max(0, parseFloat(it.currentStock) || 0);
-        if (!accum[k]) accum[k] = { name: it.name, wMrp: 0, wCost: 0, sMrp: 0, sCost: 0, validCnt: 0, mrpFallback: 0, tabs: parseFloat(it.tabsPerStrip || it.tabs || 0) || 0 };
-        if (mrp > 0 && !accum[k].mrpFallback) accum[k].mrpFallback = mrp;
-        if (mrp > 0 && cost > 0) {
-          accum[k].validCnt++;
-          accum[k].sMrp += mrp;
-          accum[k].sCost += cost;
-          if (stk > 0) {
-            accum[k].wMrp += mrp * stk;
-            accum[k].wCost += cost * stk;
-          }
-        }
-      });
-
-      let catMrpSum = 0, catCostSum = 0;
-      Object.keys(accum).forEach(k => {
-        const a = accum[k];
-        let costRatio = null;
-        if (a.validCnt > 0) {
-          costRatio = (a.wMrp > 0 && a.wCost > 0) ? (a.wCost / a.wMrp) : (a.sCost / a.sMrp);
-          if (costRatio > 0 && costRatio < 1.5) {
-            catMrpSum += (a.wMrp > 0 ? a.wMrp : a.sMrp);
-            catCostSum += (a.wCost > 0 ? a.wCost : a.sCost);
-          }
-        }
-        exactMap[k] = {
-          name: a.name,
-          costRatio,
-          unitMrp: a.mrpFallback || 0,
-          unitCost: (costRatio !== null && a.mrpFallback > 0) ? (a.mrpFallback * costRatio) : 0,
-          tabs: a.tabs || 0
-        };
-      });
-
-      // Fallback weighted average margin % of catalog (only used for labeled "~अनुमानित" when no synced item data yet)
-      const catalogCostRatio = (catMrpSum > 0 && catCostSum > 0) ? (catCostSum / catMrpSum) : null;
-      return { exactMap, catalogCostRatio };
-    }
-
-    function enumerateDatesISO(fromISO, toISO, skipSunday) {
-      const out = [];
-      if (!fromISO || !toISO || fromISO > toISO) return out;
-      const cur = new Date(fromISO + 'T00:00:00');
-      const end = new Date(toISO + 'T00:00:00');
-      let guard = 0;
-      while (cur <= end && guard < 370) {
-        if (!skipSunday || cur.getDay() !== 0) {
-          out.push(fmtISO(cur));
-        }
-        cur.setDate(cur.getDate() + 1);
-        guard++;
-      }
-      return out;
-    }
-
-    function initMpControls() {
-      const now = new Date();
-      const todayISO = fmtISO(now);
-      const curYM = todayISO.slice(0, 7);
-      const curYr = now.getFullYear();
-
-      const mInp = document.getElementById('mpMonthInput');
-      if (mInp && !mInp.value) mInp.value = curYM;
-
-      const fInp = document.getElementById('mpFromInput');
-      const tInp = document.getElementById('mpToInput');
-      if (fInp && !fInp.value) fInp.value = fmtISO(new Date(now.getTime() - 6 * 86400000));
-      if (tInp && !tInp.value) tInp.value = todayISO;
-
-      const ySel = document.getElementById('mpYearInput');
-      if (ySel && !ySel.options.length) {
-        const yrs = [];
-        for (let y = curYr; y >= Math.max(2023, curYr - 4); y--) yrs.push(y);
-        ySel.innerHTML = yrs.map(y => `<option value="${y}">${y} (Jan – Dec)</option>`).join('');
-        ySel.value = String(curYr);
-      }
-    }
-
-    async function initAndLoadMedProfitTab() {
-      initMpControls();
-      if (!mpInitialized) {
-        mpInitialized = true;
-        if (!stockCache) await loadStock();
-        if (!allBillsCache.length) loadDues().catch(() => {});
-      }
-      await loadMedProfit(false);
-    }
-
-    function setMpMode(mode) {
-      mpMode = mode || 'month';
-      [['week','mpModeWeek','mpWeekBox'], ['month','mpModeMonth','mpMonthBox'], ['range','mpModeRange','mpRangeBox'], ['year','mpModeYear','mpYearBox']]
-        .forEach(([k, bId, boxId]) => {
-          const b = document.getElementById(bId);
-          const x = document.getElementById(boxId);
-          if (b) b.classList.toggle('active', k === mpMode);
-          if (x) x.classList.toggle('hidden', k !== mpMode);
-        });
-      initMpControls();
-      loadMedProfit(false);
-    }
-
-    function shiftMpMonth(delta) {
-      const mInp = document.getElementById('mpMonthInput');
-      if (!mInp) return;
-      if (delta === 0) {
-        mInp.value = fmtISO(new Date()).slice(0, 7);
-      } else {
-        const [y, m] = (mInp.value || fmtISO(new Date()).slice(0, 7)).split('-').map(Number);
-        const d = new Date(y, (m - 1) + delta, 1);
-        mInp.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      }
-      loadMedProfit(false);
-    }
-
-    function setMpQuickDays(days) {
-      const now = new Date();
-      const todayISO = fmtISO(now);
-      const fromISO = fmtISO(new Date(now.getTime() - (days - 1) * 86400000));
-      document.getElementById('mpFromInput').value = fromISO;
-      document.getElementById('mpToInput').value = todayISO;
-      const wl = document.getElementById('mpWeekLabel');
-      if (wl) wl.textContent = `${fromISO} → ${todayISO}`;
-      if (mpMode !== 'week') {
-        mpMode = 'range';
-        [['week','mpModeWeek','mpWeekBox'], ['month','mpModeMonth','mpMonthBox'], ['range','mpModeRange','mpRangeBox'], ['year','mpModeYear','mpYearBox']]
-          .forEach(([k, bId, boxId]) => {
-            document.getElementById(bId).classList.toggle('active', k === mpMode);
-            document.getElementById(boxId).classList.toggle('hidden', k !== mpMode);
-          });
-      }
-      loadMedProfit(false);
-    }
-
-    function setMpWeekCurrentMonSat() {
-      const now = new Date();
-      const day = now.getDay(); // 0=Sun, 1=Mon
-      const diffToMon = (day === 0 ? -6 : 1 - day);
-      const mon = new Date(now.getTime() + diffToMon * 86400000);
-      const todayISO = fmtISO(now);
-      document.getElementById('mpFromInput').value = fmtISO(mon);
-      document.getElementById('mpToInput').value = todayISO;
-      const wl = document.getElementById('mpWeekLabel');
-      if (wl) wl.textContent = `${fmtISO(mon)} → ${todayISO}`;
-      loadMedProfit(false);
-    }
-
-    function getActiveMpBounds() {
-      const todayISO = fmtISO(new Date());
-      if (mpMode === 'week') {
-        let f = document.getElementById('mpFromInput').value || fmtISO(new Date(Date.now() - 6 * 86400000));
-        let t = document.getElementById('mpToInput').value || todayISO;
-        if (t > todayISO) t = todayISO;
-        if (f > t) f = t;
-        const wl = document.getElementById('mpWeekLabel');
-        if (wl) wl.textContent = `${f} → ${t}`;
-        return { from: f, to: t, label: `${f} → ${t}`, mode: 'week' };
-      }
-      if (mpMode === 'month') {
-        const ym = document.getElementById('mpMonthInput').value || todayISO.slice(0, 7);
-        const [y, m] = ym.split('-').map(Number);
-        const lastD = new Date(y, m, 0).getDate();
-        const f = `${ym}-01`;
-        let t = `${ym}-${String(lastD).padStart(2, '0')}`;
-        if (t > todayISO) t = todayISO;
-        return { from: f, to: t, ym, label: ym, mode: 'month' };
-      }
-      if (mpMode === 'year') {
-        const yr = parseInt(document.getElementById('mpYearInput').value, 10) || new Date().getFullYear();
-        const f = `${yr}-01-01`;
-        let t = `${yr}-12-31`;
-        if (t > todayISO) t = todayISO;
-        return { from: f, to: t, year: yr, label: `साल ${yr}`, mode: 'year' };
-      }
-      let f = document.getElementById('mpFromInput').value || fmtISO(new Date(Date.now() - 29 * 86400000));
-      let t = document.getElementById('mpToInput').value || todayISO;
-      if (f > t) { const tmp = f; f = t; t = tmp; }
-      return { from: f, to: t, label: `${f} → ${t}`, mode: 'range' };
-    }
-
-    function unwrapCachedMonthlyObj(c) {
-      if (!c || !c.data) return null;
-      return c.data.cur ? c.data.cur : c.data;
-    }
-
-    async function fetchMpSummaryAndCompare(bounds) {
-      const result = { summaryActual: 0, summaryExp10: 0, summaryDays: 0, prevActual: null, prevLabel: '', monthlySeries: [] };
-      try {
-        if (bounds.mode === 'month') {
-          const prevYm = getPrevMonthStr(bounds.ym);
-          const curC = unwrapCachedMonthlyObj(cacheGet('mon_' + bounds.ym));
-          const prevC = prevYm ? unwrapCachedMonthlyObj(cacheGet('mon_' + prevYm)) : null;
-          if (curC) {
-            result.summaryActual = Number(curC.totalOpdMed) || 0;
-            result.summaryExp10 = Number(curC.expectedMedSale10) || 0;
-            result.summaryDays = Number(curC.activeDays) || 0;
-          }
-          if (prevC) { result.prevActual = Number(prevC.totalOpdMed) || 0; result.prevLabel = prevYm; }
-          if (navigator.onLine) {
-            const [freshCur, freshPrev] = await Promise.all([
-              apiGet({ action: 'monthly', month: bounds.ym }).catch(() => curC),
-              prevYm ? apiGet({ action: 'monthly', month: prevYm }).catch(() => prevC) : Promise.resolve(null)
-            ]);
-            if (freshCur) {
-              cacheSet('mon_' + bounds.ym, { cur: freshCur, prev: freshPrev || prevC || null });
-              result.summaryActual = Number(freshCur.totalOpdMed) || 0;
-              result.summaryExp10 = Number(freshCur.expectedMedSale10) || 0;
-              result.summaryDays = Number(freshCur.activeDays) || 0;
-            }
-            if (freshPrev) { result.prevActual = Number(freshPrev.totalOpdMed) || 0; result.prevLabel = prevYm; }
-          }
-        } else if (bounds.mode === 'year') {
-          const yr = bounds.year;
-          const now = new Date();
-          const maxMo = (yr === now.getFullYear()) ? (now.getMonth() + 1) : 12;
-          const moNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-          const months = [];
-          for (let m = 1; m <= maxMo; m++) months.push(`${yr}-${String(m).padStart(2, '0')}`);
-
-          // Seed immediately from cache
-          const moMap = {};
-          months.forEach(ym => {
-            const c = unwrapCachedMonthlyObj(cacheGet('mon_' + ym));
-            if (c) moMap[ym] = c;
-          });
-
-          // Fetch uncached or current month in gentle batches of 4
-          if (navigator.onLine) {
-            const curYmNow = fmtISO(now).slice(0, 7);
-            const needFetch = months.filter(ym => !moMap[ym] || ym === curYmNow);
-            for (let i = 0; i < needFetch.length; i += 4) {
-              const chunk = needFetch.slice(i, i + 4);
-              const fetched = await Promise.all(chunk.map(ym => apiGet({ action: 'monthly', month: ym }).catch(() => null)));
-              fetched.forEach((d, idx) => {
-                if (d) {
-                  const ym = chunk[idx];
-                  moMap[ym] = d;
-                  cacheSet('mon_' + ym, { cur: d, prev: null });
-                }
-              });
-            }
-          }
-
-          let totAct = 0, totExp = 0, totDays = 0;
-          for (let m = 1; m <= 12; m++) {
-            const ym = `${yr}-${String(m).padStart(2, '0')}`;
-            const d = moMap[ym];
-            const act = d ? (Number(d.totalOpdMed) || 0) : 0;
-            const exp10 = d ? (Number(d.expectedMedSale10) || 0) : 0;
-            const actDays = d ? (Number(d.activeDays) || 0) : 0;
-            totAct += act; totExp += exp10; totDays += actDays;
-            result.monthlySeries.push({ key: ym, label: moNames[m - 1], actualSale: act, exp10, activeDays: actDays, hasData: !!d });
-          }
-          result.summaryActual = totAct;
-          result.summaryExp10 = totExp;
-          result.summaryDays = totDays;
-        } else {
-          // week or custom range
-          const rngKey = `rng_${bounds.from}_${bounds.to}`;
-          const c = cacheGet(rngKey);
-          if (c && c.data) {
-            result.summaryActual = Number(c.data.totalOpdMed) || 0;
-            result.summaryExp10 = Number(c.data.expectedMedSale10) || 0;
-            result.summaryDays = Number(c.data.activeDays) || 0;
-          }
-          if (navigator.onLine) {
-            const fresh = await apiGet({ action: 'range', from: bounds.from, to: bounds.to }).catch(() => (c ? c.data : null));
-            if (fresh) {
-              cacheSet(rngKey, fresh);
-              result.summaryActual = Number(fresh.totalOpdMed) || 0;
-              result.summaryExp10 = Number(fresh.expectedMedSale10) || 0;
-              result.summaryDays = Number(fresh.activeDays) || 0;
-            }
-          }
-          // Previous equivalent period comparison for week
-          if (bounds.mode === 'week' && navigator.onLine) {
-            const fD = new Date(bounds.from + 'T00:00:00');
-            const tD = new Date(bounds.to + 'T00:00:00');
-            const spanDays = Math.max(1, Math.round((tD - fD) / 86400000) + 1);
-            const pTo = fmtISO(new Date(fD.getTime() - 86400000));
-            const pFrom = fmtISO(new Date(fD.getTime() - spanDays * 86400000));
-            const pKey = `rng_${pFrom}_${pTo}`;
-            const pCached = cacheGet(pKey);
-            let pData = pCached ? pCached.data : null;
-            if (!pData) {
-              pData = await apiGet({ action: 'range', from: pFrom, to: pTo }).catch(() => null);
-              if (pData) cacheSet(pKey, pData);
-            }
-            if (pData) {
-              result.prevActual = Number(pData.totalOpdMed) || 0;
-              result.prevLabel = `पिछले ${spanDays} दिन`;
-            }
-          }
-        }
-      } catch (e) {}
-      return result;
-    }
-
-    function cancelMpSync() {
-      mpSyncCancelled = true;
-      toast('Sync रोका जा रहा है...');
-    }
-
-    function aggregateMpFromCache(bounds, summaryInfo) {
-      const skipSun = document.getElementById('mpSkipSunChk') ? document.getElementById('mpSkipSunChk').checked : true;
-      const allDates = enumerateDatesISO(bounds.from, bounds.to, skipSun);
-      const { exactMap, catalogCostRatio } = getStockCostMap();
-
-      const medAgg = {};
-      const daySeries = [];
-      let syncedDays = 0;
-      let syncedMrp = 0, syncedExp10 = 0, syncedActual = 0;
-      let syncedCostedMrp = 0, syncedCostedSale10 = 0, syncedCostedCost = 0;
-      let missingDays = [];
-
-      allDates.forEach(dt => {
-        const c = cacheGet('dash_' + dt);
-        if (!c || !c.data) {
-          missingDays.push(dt);
-          return;
-        }
-        syncedDays++;
-        const d = c.data;
-        const dMeds = Array.isArray(d.soldMedicines) ? d.soldMedicines : [];
-        const dActual = Number(d.medicineTotal) || 0;
-        let dMrp = 0, dExp10 = 0, dCostedMrp = 0, dCostedSale10 = 0, dCostedCost = 0;
-
-        dMeds.forEach(m => {
-          const nm = String(m.name || '').trim();
-          if (!nm) return;
-          const k = normMedKey(nm);
-          const gMrp = parseFloat(m.grossMrp) || 0;
-          const s10 = parseFloat(m.netSale10) || (gMrp * 0.9);
-          const stp = parseFloat(m.strips) || 0;
-          const tab = parseFloat(m.tablets) || 0;
-          dMrp += gMrp;
-          dExp10 += s10;
-
-          if (!medAgg[k]) {
-            medAgg[k] = {
-              name: nm,
-              strips: 0,
-              tablets: 0,
-              grossMrp: 0,
-              netSale10: 0,
-              cost: 0,
-              hasCost: false,
-              daysCount: 0,
-              _daySet: {},
-              qtyEq: 0
-            };
-          }
-          const rec = medAgg[k];
-          rec.strips += stp;
-          rec.tablets += tab;
-          rec.grossMrp += gMrp;
-          rec.netSale10 += s10;
-          if (!rec._daySet[dt]) { rec._daySet[dt] = true; rec.daysCount++; }
-
-          const info = exactMap[k];
-          if (info && info.costRatio !== null && gMrp > 0) {
-            const itemCost = gMrp * info.costRatio;
-            rec.cost += itemCost;
-            rec.hasCost = true;
-            dCostedMrp += gMrp;
-            dCostedSale10 += s10;
-            dCostedCost += itemCost;
-          }
-          if (info && info.unitMrp > 0 && gMrp > 0) {
-            rec.qtyEq += (gMrp / info.unitMrp);
-          } else {
-            const tps = (info && info.tabs > 1) ? info.tabs : 10;
-            rec.qtyEq += (stp + (tab / tps));
-          }
-        });
-
-        const dExpUse = dExp10 > 0 ? dExp10 : (Number(d.expectedMedSale10) || 0);
-        const dExtraDisc = dExpUse - dActual;
-        const dScaledExtra = (dExpUse > 0 && dCostedSale10 > 0) ? (dExtraDisc * (dCostedSale10 / dExpUse)) : 0;
-        const dNetProfit = (dCostedSale10 > 0) ? ((dCostedSale10 - dCostedCost) - dScaledExtra) : 0;
-
-        syncedMrp += dMrp;
-        syncedExp10 += dExpUse;
-        syncedActual += dActual;
-        syncedCostedMrp += dCostedMrp;
-        syncedCostedSale10 += dCostedSale10;
-        syncedCostedCost += dCostedCost;
-
-        if (dActual > 0 || dMrp > 0 || dMeds.length > 0) {
-          daySeries.push({
-            key: dt,
-            label: dt.slice(5),
-            actualSale: dActual,
-            mrp: dMrp,
-            exp10: dExpUse,
-            cost: dCostedCost,
-            extraDisc: dExtraDisc,
-            profit: dNetProfit,
-            hasExact: dCostedSale10 > 0
-          });
-        }
-      });
-
-      // Finalize per-medicine Profit after proportional Extra Discount share!
-      const globalExtraDisc = syncedExp10 - syncedActual;
-      const medList = Object.keys(medAgg).map(k => {
-        const r = medAgg[k];
-        const profit10 = r.hasCost ? (r.netSale10 - r.cost) : null;
-        const extraShare = (syncedExp10 > 0) ? (globalExtraDisc * (r.netSale10 / syncedExp10)) : 0;
-        const netProfit = r.hasCost ? (profit10 - extraShare) : null;
-        const estActualSale = Math.max(0, r.netSale10 - extraShare);
-        const marginPct = (r.hasCost && estActualSale > 0) ? ((netProfit / estActualSale) * 100) : null;
-        return {
-          name: r.name,
-          strips: r.strips,
-          tablets: r.tablets,
-          qtyEq: r.qtyEq,
-          daysCount: r.daysCount,
-          grossMrp: r.grossMrp,
-          netSale10: r.netSale10,
-          estActualSale,
-          cost: r.hasCost ? r.cost : null,
-          hasCost: r.hasCost,
-          profit10,
-          extraShare,
-          netProfit,
-          marginPct
-        };
-      });
-
-      const costedCount = medList.filter(x => x.hasCost).length;
-      const totalMedCount = medList.length;
-
-      // Exact margin % from actually synced costed items (if available), else catalog weighted margin
-      const exactSyncedCostRatio = (syncedCostedMrp > 0 && syncedCostedCost > 0)
-        ? (syncedCostedCost / syncedCostedMrp)
-        : catalogCostRatio;
-
-      // Period Totals: combine exact synced data OR honest labeled estimate when partial/unsynced
-      const isFullExact = (allDates.length > 0 && missingDays.length === 0 && totalMedCount > 0 && costedCount === totalMedCount);
-      const isPartialExact = (syncedDays > 0 && (missingDays.length > 0 || costedCount < totalMedCount));
-
-      let dispMrp = 0, dispExp10 = 0, dispActual = 0, dispCost = 0, dispProfit10 = 0, dispNetProfit = 0;
-      let isEstimated = false;
-      let profitScopeNote = '';
-
-      if (missingDays.length === 0 && syncedDays > 0) {
-        // All days in period synced!
-        dispMrp = syncedMrp;
-        dispExp10 = syncedExp10;
-        dispActual = syncedActual || (summaryInfo.summaryActual || 0);
-        if (costedCount === totalMedCount && totalMedCount > 0) {
-          dispCost = syncedCostedCost;
-          dispProfit10 = syncedCostedSale10 - syncedCostedCost;
-          dispNetProfit = dispProfit10 - (dispExp10 - dispActual);
-        } else if (syncedCostedSale10 > 0) {
-          // Some meds missing purchase price -> compute strictly on costed subset and warn clearly!
-          const scaledEx = (dispExp10 > 0) ? ((dispExp10 - dispActual) * (syncedCostedSale10 / dispExp10)) : 0;
-          dispCost = syncedCostedCost;
-          dispProfit10 = syncedCostedSale10 - syncedCostedCost;
-          dispNetProfit = dispProfit10 - scaledEx;
-          profitScopeNote = `ℹ️ ${totalMedCount - costedCount} दवाई की Purchase Price Stock शीट में दर्ज नहीं है, इसलिए Profit/Cost केवल ${costedCount}/${totalMedCount} दवाइयों पर गिना गया है।`;
-        } else if (exactSyncedCostRatio !== null) {
-          isEstimated = true;
-          dispCost = dispMrp * exactSyncedCostRatio;
-          dispProfit10 = dispExp10 - dispCost;
-          dispNetProfit = dispActual - dispCost;
-        }
-      } else {
-        // Use Summary API totals for exact Sale + Extra Disc, and weighted costRatio for labeled "~अनुमानित" Profit
-        isEstimated = true;
-        dispActual = summaryInfo.summaryActual || syncedActual;
-        dispExp10 = summaryInfo.summaryExp10 || (syncedExp10 > 0 ? syncedExp10 : dispActual);
-        dispMrp = dispExp10 > 0 ? (dispExp10 / 0.9) : syncedMrp;
-        if (exactSyncedCostRatio !== null && dispMrp > 0) {
-          dispCost = dispMrp * exactSyncedCostRatio;
-          dispProfit10 = dispExp10 - dispCost;
-          dispNetProfit = dispActual - dispCost;
-          if (syncedDays > 0 && syncedCostedSale10 > 0) {
-            profitScopeNote = `⚡ अभी ${syncedDays}/${allDates.length} दिन सिंक हुए हैं। कुल Sale (${inr(dispActual)}) Summary API से ली गई है और Net Profit सिंक की गई दवाइयों के असली औसत मार्जिन पर ~अनुमानित है। सटीक दवाई-वाइज़ प्रॉफ़िट के लिए ऊपर "🔄 Exact Sync" दबाएँ।`;
-          } else {
-            profitScopeNote = `⚡ Exact दवाई-वाइज़ डेटा अभी सिंक नहीं हुआ है। कुल Sale (${inr(dispActual)}) Summary API से है और Net Profit आपके Stock के औसत मार्जिन पर ~अनुमानित है। "🔄 Exact Sync" दबाते ही असली दिन-वाइज़ व दवाई-वाइज़ प्रॉफ़िट दिखेगा।`;
-          }
-        } else {
-          profitScopeNote = `⚠️ Stock डेटा में Purchase Price उपलब्ध नहीं मिली, इसलिए अभी केवल Sale & Discount दिख रहा है।`;
-        }
-      }
-
-      // Build Stock-In Supplier Purchase sum in the same date range (secondary reference)
-      let stockInPurch = null;
-      if (Array.isArray(allBillsCache) && allBillsCache.length) {
-        stockInPurch = allBillsCache
-          .filter(b => b.date && b.date >= bounds.from && b.date <= bounds.to)
-          .reduce((s, b) => s + (Number(b.amount) || 0), 0);
-      }
-
-      // Build Chart Series (Year => 12 months; >35 days => grouped by month; <=35 days => daily bars)
-      let chartSeries = [];
-      let chartModeLabel = 'Daily';
-      if (bounds.mode === 'year' && summaryInfo.monthlySeries && summaryInfo.monthlySeries.length) {
-        chartModeLabel = 'Monthly (Jan–Dec)';
-        // Overlay exact synced daily profits onto each month when available!
-        const moExact = {};
-        daySeries.forEach(ds => {
-          const ym = ds.key.slice(0, 7);
-          if (!moExact[ym]) moExact[ym] = { sale: 0, cost: 0, profit: 0, mrp: 0, exp10: 0, extra: 0, days: 0 };
-          moExact[ym].sale += ds.actualSale;
-          moExact[ym].cost += ds.cost;
-          moExact[ym].profit += ds.profit;
-          moExact[ym].mrp += ds.mrp;
-          moExact[ym].exp10 += ds.exp10;
-          moExact[ym].extra += ds.extraDisc;
-          moExact[ym].days++;
-        });
-        chartSeries = summaryInfo.monthlySeries.map(ms => {
-          const ex = moExact[ms.key];
-          const act = ms.actualSale;
-          const exp10 = ms.exp10 || act;
-          const mrp = exp10 / 0.9;
-          const monthFullySynced = Boolean(ex && ex.cost > 0 && (ms.activeDays <= 0 || ex.days >= ms.activeDays));
-          const estCost = (exactSyncedCostRatio !== null && mrp > 0) ? (mrp * exactSyncedCostRatio) : 0;
-          const estProf = act > 0 ? (act - estCost) : 0;
-          return {
-            key: ms.key,
-            label: ms.label,
-            actualSale: monthFullySynced ? ex.sale : act,
-            exp10: monthFullySynced ? ex.exp10 : exp10,
-            extraDisc: monthFullySynced ? ex.extra : (exp10 - act),
-            cost: monthFullySynced ? ex.cost : estCost,
-            profit: monthFullySynced ? ex.profit : estProf,
-            isEst: !monthFullySynced,
-            jumpMonth: ms.key
-          };
-        });
-      } else if (daySeries.length > 35) {
-        chartModeLabel = 'Monthly Grouped';
-        const g = {};
-        daySeries.forEach(ds => {
-          const ym = ds.key.slice(0, 7);
-          if (!g[ym]) g[ym] = { key: ym, label: ym.slice(2), actualSale: 0, cost: 0, extraDisc: 0, profit: 0, exp10: 0 };
-          g[ym].actualSale += ds.actualSale;
-          g[ym].cost += ds.cost;
-          g[ym].extraDisc += ds.extraDisc;
-          g[ym].profit += ds.profit;
-          g[ym].exp10 += ds.exp10;
-        });
-        chartSeries = Object.keys(g).sort().map(k => g[k]);
-      } else {
-        chartSeries = daySeries;
-      }
-
-      return {
-        bounds,
-        summaryInfo,
-        allDates,
-        missingDays,
-        syncedDays,
-        medList,
-        costedCount,
-        totalMedCount,
-        isFullExact,
-        isPartialExact,
-        isEstimated,
-        dispMrp,
-        dispExp10,
-        dispActual,
-        dispCost,
-        dispProfit10,
-        dispNetProfit,
-        extraDisc: dispExp10 - dispActual,
-        baseDisc10: dispMrp - dispExp10,
-        totalDisc: dispMrp - dispActual,
-        stockInPurch,
-        profitScopeNote,
-        chartSeries,
-        chartModeLabel,
-        hasCostData: (dispCost > 0 || costedCount > 0 || exactSyncedCostRatio !== null)
-      };
-    }
-
-    async function loadMedProfit(autoSyncSmallRange) {
-      initMpControls();
-      const bounds = getActiveMpBounds();
-      document.getElementById('mpPeriodBadge').textContent = bounds.label;
-
-      // Step 1: instant render from local cache + summary
-      const summaryLocal = await fetchMpSummaryAndCompare(bounds);
-      let state = aggregateMpFromCache(bounds, summaryLocal);
-      mpCurrentState = state;
-      renderMedProfitUI(state);
-
-      // Step 2: auto-sync missing days when range is small (≤7 days, e.g., Weekly view)
-      if ((autoSyncSmallRange || bounds.mode === 'week') && navigator.onLine && state.missingDays.length > 0 && state.missingDays.length <= 7 && !mpSyncing) {
-        await syncMpMissingDays(false, true);
-      }
-    }
-
-    async function syncMpMissingDays(forceRefreshAll, silentStart) {
-      if (mpSyncing) return;
-      if (!navigator.onLine) return toast('Offline हैं — Sync के लिए इंटरनेट चालू करें');
-      const bounds = getActiveMpBounds();
-      const skipSun = document.getElementById('mpSkipSunChk') ? document.getElementById('mpSkipSunChk').checked : true;
-      const allDates = enumerateDatesISO(bounds.from, bounds.to, skipSun);
-      const todayISO = fmtISO(new Date());
-
-      const targetDates = forceRefreshAll
-        ? allDates
-        : allDates.filter(dt => !cacheGet('dash_' + dt) || dt === todayISO);
-
-      if (!targetDates.length) {
-        if (!silentStart) toast('✅ सभी तारीख़ें पहले से सिंक हैं!');
-        return;
-      }
-      if (targetDates.length > 60 && !silentStart) {
-        const ok = confirm(`कुल ${targetDates.length} दिनों का Exact डेटा डाउनलोड होगा (इसमें थोड़ा समय लग सकता है)। बीच में कभी भी "■ Stop" दबा सकते हैं।\n\nक्या Sync शुरू करें?`);
-        if (!ok) return;
-      }
-
-      if (!stockCache) await loadStock().catch(() => {});
-
-      mpSyncing = true;
-      mpSyncCancelled = false;
-      const progWrap = document.getElementById('mpProgressWrap');
-      const progFill = document.getElementById('mpProgFill');
-      const progText = document.getElementById('mpProgText');
-      const cancelBtn = document.getElementById('mpCancelSyncBtn');
-      const syncBtn = document.getElementById('mpSyncBtn');
-      if (progWrap) progWrap.classList.remove('hidden');
-      if (cancelBtn) cancelBtn.classList.remove('hidden');
-      if (syncBtn) syncBtn.disabled = true;
-
-      let done = 0;
-      const total = targetDates.length;
-      const summaryLatest = mpCurrentState ? mpCurrentState.summaryInfo : await fetchMpSummaryAndCompare(bounds);
-
-      for (let i = 0; i < targetDates.length; i += 4) {
-        if (mpSyncCancelled) break;
-        const batch = targetDates.slice(i, i + 4);
-        await Promise.all(batch.map(async dt => {
-          try {
-            const d = await apiGet({ action: 'dashboard', date: dt });
-            cacheSet('dash_' + dt, d);
-          } catch (e) {}
-          done++;
-          const pct = Math.round((done / total) * 100);
-          if (progFill) progFill.style.width = pct + '%';
-          if (progText) progText.textContent = `सिंक हो रहा है: ${done} / ${total} दिन (${pct}%)`;
-        }));
-        // Live incremental update so user sees numbers build in real time!
-        const liveState = aggregateMpFromCache(bounds, summaryLatest);
-        mpCurrentState = liveState;
-        renderMedProfitUI(liveState);
-      }
-
-      mpSyncing = false;
-      if (cancelBtn) cancelBtn.classList.add('hidden');
-      if (syncBtn) syncBtn.disabled = false;
-      setTimeout(() => { if (progWrap && !mpSyncing) progWrap.classList.add('hidden'); }, 1200);
-      if (!silentStart) {
-        toast(mpSyncCancelled ? `Sync रोका गया (${done}/${total} दिन सेव)` : `✅ Exact Sync पूरा हुआ (${done} दिन)!`);
-      }
-    }
-
-    function renderMedProfitUI(st) {
-      if (!st) return;
-      const pref = st.isEstimated ? '~' : '';
-      const heroValEl = document.getElementById('mpHeroProfit');
-      heroValEl.textContent = st.hasCostData ? (pref + inr(st.dispNetProfit)) : 'Cost मिसिंग';
-      heroValEl.classList.toggle('loss', st.hasCostData && st.dispNetProfit < 0);
-
-      const srcBadge = document.getElementById('mpHeroSourceBadge');
-      if (st.isFullExact) { srcBadge.className = 'mp-badge ok'; srcBadge.textContent = '✅ Exact डेटा (100% सिंक)'; }
-      else if (st.isEstimated && st.syncedDays > 0) { srcBadge.className = 'mp-badge warn'; srcBadge.textContent = `⚡ Partial (${st.syncedDays}/${st.allDates.length} दिन)`; }
-      else if (st.isEstimated) { srcBadge.className = 'mp-badge warn'; srcBadge.textContent = '⚡ ~अनुमानित (Sync बाकी)'; }
-      else { srcBadge.className = 'mp-badge info'; srcBadge.textContent = 'ℹ️ Partial Cost'; }
-
-      const netMargin = (st.dispActual > 0 && st.hasCostData) ? ((st.dispNetProfit / st.dispActual) * 100) : 0;
-      const roi = (st.dispCost > 0 && st.hasCostData) ? ((st.dispNetProfit / st.dispCost) * 100) : 0;
-      document.getElementById('mpHeroMargin').textContent = `Net Margin: ${st.hasCostData ? pref + netMargin.toFixed(1) + '%' : '—'}`;
-      document.getElementById('mpHeroMargin').className = 'mp-badge ' + (netMargin >= 15 ? 'ok' : (netMargin > 0 ? 'warn' : 'bad'));
-      document.getElementById('mpHeroRoi').textContent = `Cost पर Return: ${st.hasCostData ? pref + roi.toFixed(1) + '%' : '—'}`;
-
-      const cmpEl = document.getElementById('mpHeroCompare');
-      if (st.summaryInfo && st.summaryInfo.prevActual !== null && st.summaryInfo.prevActual !== undefined) {
-        cmpEl.innerHTML = `vs ${esc(st.summaryInfo.prevLabel)}: ${pctBadge(st.dispActual, st.summaryInfo.prevActual)}`;
-      } else {
-        cmpEl.textContent = `${st.bounds.label}`;
-      }
-
-      document.getElementById('mpKpiActual').textContent = inr(st.dispActual);
-      document.getElementById('mpKpiCost').textContent = st.hasCostData ? (pref + inr(st.dispCost)) : '—';
-      document.getElementById('mpKpiTotDisc').textContent = inr(Math.max(0, st.totalDisc));
-      const discPctMrp = st.dispMrp > 0 ? ((st.totalDisc / st.dispMrp) * 100) : 0;
-      document.getElementById('mpKpiTotDiscSub').textContent = `${discPctMrp.toFixed(1)}% of MRP`;
-
-      const exEl = document.getElementById('mpKpiExtraDisc');
-      if (st.extraDisc > 0.01) {
-        exEl.textContent = '-' + inr(st.extraDisc);
-        exEl.style.color = 'var(--rose)';
-        document.getElementById('mpKpiExtraDiscSub').textContent = '10% से अतिरिक्त छूट गई';
-      } else if (st.extraDisc < -0.01) {
-        exEl.textContent = '+' + inr(Math.abs(st.extraDisc));
-        exEl.style.color = 'var(--emerald)';
-        document.getElementById('mpKpiExtraDiscSub').textContent = 'Round-up / ज़्यादा मिले';
-      } else {
-        exEl.textContent = '₹0';
-        exEl.style.color = 'var(--muted)';
-        document.getElementById('mpKpiExtraDiscSub').textContent = 'बिल्कुल 10% बराबर';
-      }
-
-      document.getElementById('mpKpiProfit10').textContent = st.hasCostData ? (pref + inr(st.dispProfit10)) : '—';
-      document.getElementById('mpKpiMrp').textContent = inr(st.dispMrp);
-      document.getElementById('mpKpiQtySub').textContent = st.totalMedCount > 0 ? `${st.totalMedCount} अलग दवाइयाँ` : 'Summary मोड';
-
-      document.getElementById('mpStockInPurch').textContent = (st.stockInPurch !== null) ? inr(st.stockInPurch) : 'MR Dues लोड नहीं';
-      document.getElementById('mpCostCoveragePill').textContent = st.totalMedCount > 0
-        ? `Cost उपलब्ध: ${st.costedCount}/${st.totalMedCount} दवाइयाँ`
-        : `Sync: ${st.syncedDays}/${st.allDates.length} दिन`;
-
-      const syncTxt = document.getElementById('mpSyncText');
-      if (st.missingDays.length === 0 && st.allDates.length > 0) {
-        syncTxt.textContent = `✅ सभी ${st.syncedDays} दिन सिंक हैं`;
-      } else {
-        syncTxt.textContent = `📅 सिंक: ${st.syncedDays}/${st.allDates.length} दिन (${st.missingDays.length} बाकी)`;
-      }
-
-      const noteEl = document.getElementById('mpNoteAlert');
-      if (st.profitScopeNote) { noteEl.textContent = st.profitScopeNote; noteEl.classList.remove('hidden'); }
-      else { noteEl.classList.add('hidden'); }
-
-      // 2. Stacked Bar + Waterfall
-      const mrpBase = Math.max(st.dispMrp, 1);
-      const pCost = st.hasCostData ? Math.max(0, (st.dispCost / mrpBase) * 100) : 0;
-      const pProf = st.hasCostData ? Math.max(0, (st.dispNetProfit / mrpBase) * 100) : 0;
-      const pD10  = Math.max(0, (st.baseDisc10 / mrpBase) * 100);
-      const pEx   = Math.max(0, (st.extraDisc / mrpBase) * 100);
-      const sumP = Math.max(pCost + pProf + pD10 + pEx, 1);
-      document.getElementById('mpBarCost').style.width   = ((pCost / sumP) * 100).toFixed(1) + '%';
-      document.getElementById('mpBarProfit').style.width = ((pProf / sumP) * 100).toFixed(1) + '%';
-      document.getElementById('mpBarDisc10').style.width = ((pD10 / sumP) * 100).toFixed(1) + '%';
-      document.getElementById('mpBarExtra').style.width  = ((pEx / sumP) * 100).toFixed(1) + '%';
-      document.getElementById('mpStackLegend').innerHTML =
-        `<span><i class="mp-dot" style="background:#f59e0b;"></i>Cost (${pCost.toFixed(1)}%)</span>` +
-        `<span><i class="mp-dot" style="background:#10b981;"></i>Profit (${pProf.toFixed(1)}%)</span>` +
-        `<span><i class="mp-dot" style="background:#8b5cf6;"></i>10% छूट (${pD10.toFixed(1)}%)</span>` +
-        `<span><i class="mp-dot" style="background:#f43f5e;"></i>Extra छूट (${pEx.toFixed(1)}%)</span>`;
-
-      const exGainCls = st.extraDisc < -0.01 ? ' gain' : '';
-      const exSign = st.extraDisc > 0.01 ? '-' : (st.extraDisc < -0.01 ? '+' : '');
-      const wfHtml = [
-        `<div class="mp-wf-row wf-mrp"><span>🏷️ कुल MRP बिक्री (Gross MRP)</span><strong>${inr(st.dispMrp)}</strong></div>`,
-        `<div class="mp-wf-row wf-d10"><span>(-) बेस 10% स्टैंडर्ड छूट</span><strong>-${inr(Math.max(0, st.baseDisc10))}</strong></div>`,
-        `<div class="mp-wf-row wf-exp"><span>(=) 10% छूट के बाद बनती बिक्री</span><strong>${inr(st.dispExp10)}</strong></div>`,
-        `<div class="mp-wf-row wf-extra${exGainCls}"><span>(${st.extraDisc < 0 ? '+' : '-'}) Extra Discount / Round-off</span><strong>${exSign}${inr(Math.abs(st.extraDisc))}</strong></div>`,
-        `<div class="mp-wf-row wf-actual"><span>(=) असली कलेक्शन (Actual Med Sale)</span><strong>${inr(st.dispActual)}</strong></div>`,
-        `<div class="mp-wf-row wf-cost"><span>(-) ख़रीद लागत (Purchase Cost)</span><strong>${st.hasCostData ? ('-' + pref + inr(st.dispCost)) : '—'}</strong></div>`,
-        `<div class="mp-wf-row wf-profit${st.dispNetProfit < 0 ? ' loss' : ''}"><span>(=) असली शुद्ध मुनाफ़ा (Net Actual Profit)</span><strong>${st.hasCostData ? (pref + inr(st.dispNetProfit) + ' (' + netMargin.toFixed(1) + '%)') : '—'}</strong></div>`
-      ].join('');
-      document.getElementById('mpWaterfallBox').innerHTML = wfHtml;
-
-      // 3. Trend Chart (SVG)
-      renderMpChart(st);
-
-      // 4. Top Medicines Bars & 5. Full Table
-      renderMpTopBars();
-      renderMpTable();
-    }
-
-    function renderMpChart(st) {
-      const box = document.getElementById('mpChartBox');
-      const pill = document.getElementById('mpChartPill');
-      const title = document.getElementById('mpChartTitle');
-      const series = st.chartSeries || [];
-      pill.textContent = `${st.chartModeLabel} • ${series.length} bars`;
-      title.textContent = st.bounds.mode === 'year'
-        ? `📈 ${st.bounds.year} — महीना-वाइज़ Sale vs Profit`
-        : '📈 Sale vs Profit ट्रेंड';
-      mpChartSeries = series;
-
-      if (!series.length) {
-        box.innerHTML = '<span style="color:var(--muted);font-size:0.84rem;">इस अवधि के लिए ग्राफ़ डेटा अभी उपलब्ध नहीं है — "🔄 Exact Sync" दबाएँ।</span>';
-        document.getElementById('mpChartDetail').textContent = 'कोई डेटा पॉइंट नहीं';
-        return;
-      }
-
-      const maxVal = Math.max(...series.map(x => Math.max(x.actualSale || 0, Math.abs(x.profit || 0))), 1);
-      const barGroupW = series.length <= 8 ? 58 : (series.length <= 15 ? 46 : 36);
-      const svgW = Math.max(320, series.length * barGroupW + 24);
-      const svgH = 188;
-      const chartTop = 20, chartBottom = 148;
-      const chartH = chartBottom - chartTop;
-
-      const cs = getComputedStyle(document.documentElement);
-      const colAccent = cs.getPropertyValue('--accent').trim() || '#38bdf8';
-      const colEm = cs.getPropertyValue('--emerald').trim() || '#10b981';
-      const colRose = cs.getPropertyValue('--rose').trim() || '#fb7185';
-      const colMuted = cs.getPropertyValue('--muted').trim() || '#94a3b8';
-      const colBorder = cs.getPropertyValue('--border').trim() || '#334155';
-
-      const barsSvg = series.map((item, idx) => {
-        const xBase = 14 + idx * barGroupW;
-        const bw = Math.max(9, Math.floor((barGroupW - 14) / 2));
-        const saleH = Math.max(item.actualSale > 0 ? 4 : 0, Math.round((item.actualSale / maxVal) * chartH));
-        const profPos = Math.max(0, item.profit || 0);
-        const profH = Math.max(profPos > 0 ? 4 : 0, Math.round((profPos / maxVal) * chartH));
-        const saleY = chartBottom - saleH;
-        const profY = chartBottom - profH;
-        const profColor = (item.profit || 0) < 0 ? colRose : colEm;
-        const shortVal = item.profit > 0 ? (item.profit >= 1000 ? (item.profit / 1000).toFixed(1) + 'k' : Math.round(item.profit)) : '';
-        return `<g style="cursor:pointer;" onclick="selectMpChartBar(${idx})">
-          <rect x="${xBase - 3}" y="${chartTop - 4}" width="${barGroupW - 2}" height="${chartH + 34}" fill="transparent" />
-          <rect x="${xBase}" y="${saleY}" width="${bw}" height="${saleH}" rx="4" fill="${colAccent}" opacity="0.88" />
-          <rect x="${xBase + bw + 2}" y="${profY}" width="${bw}" height="${profH}" rx="4" fill="${profColor}" />
-          ${shortVal ? `<text x="${xBase + bw + 2 + bw / 2}" y="${Math.max(12, profY - 4)}" text-anchor="middle" fill="${colEm}" font-size="9.5" font-weight="800">${shortVal}</text>` : ''}
-          <text x="${xBase + bw + 1}" y="${chartBottom + 16}" text-anchor="middle" fill="${colMuted}" font-size="10" font-weight="700">${esc(item.label)}</text>
-        </g>`;
-      }).join('');
-
-      box.innerHTML = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;min-width:100%;">
-        <line x1="8" y1="${chartBottom}" x2="${svgW - 8}" y2="${chartBottom}" stroke="${colBorder}" stroke-width="1.2" />
-        <line x1="8" y1="${chartTop + chartH * 0.5}" x2="${svgW - 8}" y2="${chartTop + chartH * 0.5}" stroke="${colBorder}" stroke-dasharray="4 4" stroke-width="0.8" opacity="0.6" />
-        ${barsSvg}
-      </svg>`;
-
-      // Default highlight highest profit bar
-      let bestIdx = 0;
-      series.forEach((x, idx) => { if ((x.profit || 0) > (series[bestIdx].profit || 0)) bestIdx = idx; });
-      selectMpChartBar(bestIdx);
-    }
-
-    function selectMpChartBar(idx) {
-      const it = mpChartSeries[idx];
-      const box = document.getElementById('mpChartDetail');
-      if (!it || !box) return;
-      const jumpBtn = it.jumpMonth
-        ? `<button type="button" class="btn xs" onclick="document.getElementById('mpMonthInput').value='${it.jumpMonth}'; setMpMode('month');">खोलें ${it.label} →</button>`
-        : '';
-      const estTag = it.isEst ? '~' : '';
-      box.innerHTML = `<span>📅 <b>${esc(it.key)}</b></span>` +
-        `<span>Sale: <b style="color:var(--accent);">${inr(it.actualSale)}</b></span>` +
-        `<span>Cost: <b style="color:var(--amber);">${estTag}${inr(it.cost || 0)}</b></span>` +
-        `<span>Profit: <b style="color:${(it.profit || 0) >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${estTag}${inr(it.profit || 0)}</b></span>` +
-        jumpBtn;
-    }
-
-    function setMpTopMode(mode) {
-      mpTopMode = mode || 'profit';
-      document.querySelectorAll('#mpTopModeChips .mp-chip').forEach(ch => {
-        ch.classList.toggle('active', ch.getAttribute('data-mptop') === mpTopMode);
-      });
-      renderMpTopBars();
-    }
-
-    function formatMpQty(m) {
-      const parts = [];
-      if (m.strips) parts.push(`${m.strips} Strip`);
-      if (m.tablets) parts.push(`${m.tablets} Tab`);
-      return parts.join(' ') || '—';
-    }
-
-    function getMpMarginBadge(m) {
-      if (!m.hasCost) return '<span class="mp-margin-pill nocost">No Cost</span>';
-      const mp = m.marginPct || 0;
-      const cls = mp >= 20 ? 'hi' : (mp >= 10 ? 'mid' : 'lo');
-      return `<span class="mp-margin-pill ${cls}">${mp.toFixed(1)}%</span>`;
-    }
-
-    function renderMpTopBars() {
-      const box = document.getElementById('mpTopBarsBox');
-      if (!box) return;
-      if (!mpCurrentState || !mpCurrentState.medList || !mpCurrentState.medList.length) {
-        box.innerHTML = '<span style="color:var(--muted);font-size:0.86rem;">दवाई-वाइज़ ग्राफ़ देखने के लिए ऊपर <b>"🔄 Exact Sync"</b> दबाएँ।</span>';
-        return;
-      }
-      let arr = [...mpCurrentState.medList];
-      let valFn = x => Math.max(0, x.netProfit || 0);
-      let barGrad = 'linear-gradient(90deg,#059669,#34d399)';
-      if (mpTopMode === 'profit') {
-        arr = arr.filter(x => x.hasCost).sort((a, b) => (b.netProfit || 0) - (a.netProfit || 0));
-        valFn = x => Math.max(0, x.netProfit || 0);
-      } else if (mpTopMode === 'qty') {
-        arr.sort((a, b) => (b.qtyEq || 0) - (a.qtyEq || 0));
-        valFn = x => x.qtyEq || 0;
-        barGrad = 'linear-gradient(90deg,#0284c7,#38bdf8)';
-      } else if (mpTopMode === 'sale') {
-        arr.sort((a, b) => (b.netSale10 || 0) - (a.netSale10 || 0));
-        valFn = x => x.netSale10 || 0;
-        barGrad = 'linear-gradient(90deg,#7c3aed,#c084fc)';
-      } else {
-        arr.sort((a, b) => {
-          if (a.hasCost !== b.hasCost) return a.hasCost ? 1 : -1;
-          return (a.marginPct || 0) - (b.marginPct || 0);
-        });
-        valFn = x => Math.max(1, x.netSale10 || 0);
-        barGrad = 'linear-gradient(90deg,#e11d48,#fbbf24)';
-      }
-      const top = arr.slice(0, 8);
-      document.getElementById('mpTopCountPill').textContent = `Top ${top.length}`;
-      const maxV = Math.max(...top.map(valFn), 1);
-      box.innerHTML = top.map((m, i) => {
-        const pct = Math.max(5, Math.min(100, Math.round((valFn(m) / maxV) * 100)));
-        const rightMain = mpTopMode === 'qty'
-          ? `${formatMpQty(m)}`
-          : (mpTopMode === 'sale' ? inr(m.netSale10) : (m.hasCost ? inr(m.netProfit) : 'Cost नहीं'));
-        const rightColor = (mpTopMode === 'profit' && m.hasCost && m.netProfit < 0) ? 'var(--rose)' : (mpTopMode === 'sale' ? 'var(--purple)' : (mpTopMode === 'qty' ? 'var(--accent)' : 'var(--emerald)'));
-        return `<div class="mp-top-item">
-          <div class="row" style="justify-content:space-between;gap:6px;">
-            <span style="font-size:0.88rem;"><strong>#${i + 1} ${esc(m.name)}</strong> ${getMpMarginBadge(m)}</span>
-            <strong style="color:${rightColor};font-size:0.92rem;">${rightMain}</strong>
-          </div>
-          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">
-            Qty: <b>${esc(formatMpQty(m))}</b> • 10% Sale: <b>${inr(m.netSale10)}</b> • Cost: <b>${m.hasCost ? inr(m.cost) : '—'}</b> • Profit: <b style="color:${m.hasCost && m.netProfit < 0 ? 'var(--rose)' : 'var(--emerald)'};">${m.hasCost ? inr(m.netProfit) : '—'}</b>
-          </div>
-          <div class="mp-top-bar"><div class="mp-top-fill" style="width:${pct}%;background:${barGrad};"></div></div>
-        </div>`;
-      }).join('');
-    }
-
-    function renderMpTable() {
-      const tbody = document.getElementById('mpTableBody');
-      const tfoot = document.getElementById('mpTableFoot');
-      if (!tbody || !tfoot) return;
-      if (!mpCurrentState || !mpCurrentState.medList || !mpCurrentState.medList.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);text-align:center;">दवाई-वाइज़ रिकॉर्ड के लिए ऊपर "🔄 Exact Sync" दबाएँ।</td></tr>';
-        tfoot.innerHTML = '';
-        document.getElementById('mpTblCountPill').textContent = '0 दवाइयाँ';
-        return;
-      }
-
-      const q = (document.getElementById('mpMedSearch').value || '').trim().toLowerCase();
-      const sortBy = document.getElementById('mpMedSort').value || 'profit_desc';
-      const onlyNoCost = document.getElementById('mpOnlyNoCostChk').checked;
-
-      let list = mpCurrentState.medList.filter(m => {
-        if (onlyNoCost && m.hasCost) return false;
-        return !q || m.name.toLowerCase().includes(q);
-      });
-
-      list.sort((a, b) => {
-        if (sortBy === 'profit_desc') return (b.hasCost ? b.netProfit : -1e9) - (a.hasCost ? a.netProfit : -1e9);
-        if (sortBy === 'profit_asc') return (a.hasCost ? a.netProfit : 1e9) - (b.hasCost ? b.netProfit : 1e9);
-        if (sortBy === 'sale_desc') return (b.netSale10 || 0) - (a.netSale10 || 0);
-        if (sortBy === 'qty_desc') return (b.qtyEq || 0) - (a.qtyEq || 0);
-        if (sortBy === 'margin_desc') return (b.hasCost ? b.marginPct : -1e9) - (a.hasCost ? a.marginPct : -1e9);
-        return a.name.localeCompare(b.name);
-      });
-
-      document.getElementById('mpTblCountPill').textContent = `${list.length} दवाइयाँ`;
-      let sumMrp = 0, sumS10 = 0, sumCost = 0, sumProf = 0, costedSale = 0;
-
-      tbody.innerHTML = list.length ? list.map(m => {
-        sumMrp += m.grossMrp || 0;
-        sumS10 += m.netSale10 || 0;
-        if (m.hasCost) {
-          sumCost += m.cost || 0;
-          sumProf += m.netProfit || 0;
-          costedSale += m.estActualSale || 0;
-        }
-        const profCol = !m.hasCost ? 'var(--muted)' : (m.netProfit >= 0 ? 'var(--emerald)' : 'var(--rose)');
-        return `<tr>
-          <td><strong>${esc(m.name)}</strong><span class="tbl-mode-sub">${m.daysCount} दिन बिकी</span></td>
-          <td>${esc(formatMpQty(m))}</td>
-          <td>${inr(m.grossMrp)}</td>
-          <td>${inr(m.netSale10)}</td>
-          <td style="color:var(--amber);">${m.hasCost ? inr(m.cost) : '—'}</td>
-          <td style="color:${profCol};font-weight:800;">${m.hasCost ? inr(m.netProfit) : '—'}${m.hasCost && Math.abs(m.extraShare || 0) > 0.5 ? `<span class="tbl-mode-sub">10% पर: ${inr(m.profit10)}</span>` : ''}</td>
-          <td>${getMpMarginBadge(m)}</td>
-        </tr>`;
-      }).join('') : '<tr><td colspan="7" style="color:var(--muted);text-align:center;">इस फ़िल्टर में कोई दवाई नहीं मिली।</td></tr>';
-
-      if (list.length) {
-        const totMgn = costedSale > 0 ? ((sumProf / costedSale) * 100).toFixed(1) + '%' : '—';
-        tfoot.innerHTML = `<tr>
-          <td>TOTAL (${list.length})</td>
-          <td>—</td>
-          <td>${inr(sumMrp)}</td>
-          <td>${inr(sumS10)}</td>
-          <td style="color:var(--amber);">${inr(sumCost)}</td>
-          <td style="color:${sumProf >= 0 ? 'var(--emerald)' : 'var(--rose)'};">${inr(sumProf)}</td>
-          <td>${totMgn}</td>
-        </tr>`;
-      } else {
-        tfoot.innerHTML = '';
-      }
-    }
-
-    function shareMedProfitWA() {
-      if (!mpCurrentState) return toast('पहले Medicine Profit डेटा लोड होने दें');
-      const st = mpCurrentState;
-      const pref = st.isEstimated ? '~' : '';
-      const netM = (st.dispActual > 0 && st.hasCostData) ? ((st.dispNetProfit / st.dispActual) * 100).toFixed(1) + '%' : '—';
-      const topProf = [...(st.medList || [])].filter(x => x.hasCost).sort((a, b) => (b.netProfit || 0) - (a.netProfit || 0)).slice(0, 5);
-      const topTxt = topProf.length
-        ? '\n\n*Top Profit Medicines:*\n' + topProf.map((m, i) => `${i + 1}. ${m.name} (${formatMpQty(m)}) — Profit ${inr(m.netProfit)}`).join('\n')
-        : '';
-      const txt = `*Mahajan ENT Clinic — Medicine Profit Report*\n📅 Period: ${st.bounds.label}\n━━━━━━━━━━━━━━\n🏷️ MRP Sale: ${inr(st.dispMrp)}\n➖ 10% छूट: -${inr(Math.max(0, st.baseDisc10))}\n➖ Extra Disc / Round-off: ${st.extraDisc >= 0 ? '-' : '+'}${inr(Math.abs(st.extraDisc))}\n💵 Actual Sale: ${inr(st.dispActual)}\n🏭 Purchase Cost: ${pref}${inr(st.dispCost)}\n\n*💰 Net Actual Profit: ${pref}${inr(st.dispNetProfit)} (${netM})*` + topTxt;
-      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
-    }
-
-
-    const MED_LUMPSUM_KEY = 'ent_med_lumpsum_v1';
-    function getAllMedLumpSums() { try { const a = JSON.parse(localStorage.getItem(MED_LUMPSUM_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-    function saveAllMedLumpSums(a) { try { localStorage.setItem(MED_LUMPSUM_KEY, JSON.stringify(a || [])); } catch (e) {} pushReportSettingsToCloud(); }
-    function getMatchingMedLumpSums(f, t) { if (!f || !t) return []; return getAllMedLumpSums().filter(e => e && e.from && e.to && e.to >= f && e.from <= t).sort((a,b) => String(b.from).localeCompare(String(a.from))); }
-    function computeLumpSummaryForRange(f, t, singleDayMode) {
-      const matches = getMatchingMedLumpSums(f, t);
-      let total=0, cash=0, upi=0, grandTotal=0, grandCash=0, grandUpi=0, noBillTotal=0;
-      let singleTotal=0, singleCash=0, singleUpi=0, singleGrandTotal=0, singleGrandCash=0, singleGrandUpi=0, singleNoBillTotal=0;
-      const multiMatches = [];
-      matches.forEach(e => {
-        const c = Number(e.cash)||0, u = Number(e.upi)||0, tr = Number(e.total)||(c+u);
-        if (tr <= 0) return;
-        const ec = (c===0&&u===0) ? (String(e.paidTo||'').toLowerCase()==='cash'?tr:0) : c;
-        const eu = (c===0&&u===0) ? (String(e.paidTo||'').toLowerCase()==='cash'?0:tr) : u;
-        const incG = (e.includeInGrand !== false), bInS = (e.billsInSheet !== false);
-        total += tr; cash += ec; upi += eu;
-        if (!bInS) noBillTotal += tr;
-        if (incG) { grandTotal += tr; grandCash += ec; grandUpi += eu; }
-        if (singleDayMode) {
-          if (e.from===f && e.to===t) { singleTotal+=tr; singleCash+=ec; singleUpi+=eu; if (!bInS) singleNoBillTotal+=tr; if (incG) { singleGrandTotal+=tr; singleGrandCash+=ec; singleGrandUpi+=eu; } }
-          else multiMatches.push(e);
-        }
-      });
-      return { count: matches.length, matches, multiMatches, total, cash, upi, grandTotal, grandCash, grandUpi, noBillTotal, singleTotal, singleCash, singleUpi, singleGrandTotal, singleGrandCash, singleGrandUpi, singleNoBillTotal };
-    }
-    function syncMlTotalFromSplit() {
-      const c = parseFloat(document.getElementById('mlCash').value)||0, u = parseFloat(document.getElementById('mlUpi').value)||0;
-      document.getElementById('mlTotal').value = (c+u).toFixed(2).replace(/\.00$/,'');
-    }
-    function openMedLumpSumModal(editId) {
-      const todayISO = fmtISO(new Date());
-      if (editId) {
-        const r = getAllMedLumpSums().find(x => x.id === editId); if (!r) return;
-        document.getElementById('medLumpModalTitle').textContent = '✏️ Edit Lump-Sum Medicine Entry';
-        document.getElementById('mlEditId').value = r.id;
-        document.getElementById('mlFrom').value = r.from || todayISO; document.getElementById('mlTo').value = r.to || r.from || todayISO;
-        document.getElementById('mlCash').value = r.cash || 0; document.getElementById('mlUpi').value = r.upi || 0;
-        document.getElementById('mlTotal').value = r.total || 0; document.getElementById('mlPaidTo').value = r.paidTo || 'Cash';
-        document.getElementById('mlBillsInSheet').checked = (r.billsInSheet !== false);
-        document.getElementById('mlIncludeInGrand').checked = (r.includeInGrand !== false);
-        document.getElementById('mlReason').value = r.reason || '';
-      } else {
-        document.getElementById('medLumpModalTitle').textContent = '➕ Lump-Sum Medicine Entry';
-        const defD = (currentActiveTab === 'daily' && document.getElementById('reportDate').value) ? document.getElementById('reportDate').value : todayISO;
-        document.getElementById('mlEditId').value = '';
-        document.getElementById('mlFrom').value = defD; document.getElementById('mlTo').value = defD;
-        document.getElementById('mlCash').value = 0; document.getElementById('mlUpi').value = 0;
-        document.getElementById('mlTotal').value = ''; document.getElementById('mlPaidTo').value = 'Cash';
-        document.getElementById('mlBillsInSheet').checked = true; document.getElementById('mlIncludeInGrand').checked = true;
-        document.getElementById('mlReason').value = '';
-      }
-      document.getElementById('medLumpModal').classList.add('open');
-    }
-    function closeMedLumpSumModal() { document.getElementById('medLumpModal').classList.remove('open'); }
-    function saveMedLumpSumEntry() {
-      let from = (document.getElementById('mlFrom').value||'').trim(), to = (document.getElementById('mlTo').value||'').trim() || from;
-      if (!from) return toast('कृपया From Date चुनें');
-      if (from > to) { const tmp = from; from = to; to = tmp; }
-      const cash = parseFloat(document.getElementById('mlCash').value)||0, upi = parseFloat(document.getElementById('mlUpi').value)||0;
-      let total = parseFloat(document.getElementById('mlTotal').value)||0; if (total <= 0) total = cash + upi;
-      if (total <= 0) return toast('कृपया Medicine Payment राशि (₹) डालें');
-      const paidTo = document.getElementById('mlPaidTo').value || 'Cash';
-      const billsInSheet = document.getElementById('mlBillsInSheet').checked;
-      const includeInGrand = document.getElementById('mlIncludeInGrand').checked;
-      const reason = (document.getElementById('mlReason').value||'').trim() || 'Leave / Absent Lump-Sum Medicine Sale';
-      const editId = document.getElementById('mlEditId').value;
-      const list = getAllMedLumpSums();
-      const rec = { id: editId || ('ml_' + Date.now() + '_' + Math.floor(Math.random()*999)), from, to, cash, upi, total, paidTo, billsInSheet, includeInGrand, reason, ts: Date.now() };
-      if (editId) { const idx = list.findIndex(x => x.id === editId); if (idx >= 0) list[idx] = rec; else list.push(rec); } else list.push(rec);
-      saveAllMedLumpSums(list); closeMedLumpSumModal();
-      if (dailyCache) renderDashboardData(dailyCache);
-      if (monthlyCache) renderMonthlyAnalytics(monthlyCache);
-      toast('✅ Lump-Sum Medicine Entry सेव हो गई & Extra Discount टैली हो गया!');
-    }
-    function deleteMedLumpSumEntry(id) {
-      if (!confirm('क्या आप इस Lump-Sum Medicine Entry को हटाना चाहते हैं?')) return;
-      saveAllMedLumpSums(getAllMedLumpSums().filter(x => x.id !== id));
-      if (dailyCache) renderDashboardData(dailyCache);
-      if (monthlyCache) renderMonthlyAnalytics(monthlyCache);
-      toast('🗑️ Lump-Sum Entry डिलीट हो गई');
-    }
-    function renderMedLumpListCard(f, t) {
-      const card = document.getElementById('medLumpListCard'), body = document.getElementById('medLumpListBody'), pill = document.getElementById('medLumpCountPill');
-      if (!card || !body || !pill) return;
-      const list = getMatchingMedLumpSums(f, t);
-      if (!list.length) { card.classList.add('hidden'); body.innerHTML = ''; return; }
-      const sum = list.reduce((s,e) => s + (Number(e.total)||0), 0);
-      card.classList.remove('hidden'); pill.textContent = `${list.length} entries • ${inr(sum)}`;
-      body.innerHTML = list.map(e => `<div class="med-lump-item"><div class="row" style="justify-content:space-between;gap:6px;"><strong>📅 ${esc(e.from===e.to?e.from:(e.from+' → '+e.to))}</strong><div class="row" style="gap:4px;"><strong style="color:var(--emerald);">+${inr(e.total)}</strong><button type="button" class="btn xs sec no-print" onclick="openMedLumpSumModal('${esc(e.id)}')">✏️</button><button type="button" class="btn xs sec no-print" style="color:var(--rose);" onclick="deleteMedLumpSumEntry('${esc(e.id)}')">🗑️</button></div></div><div style="margin-top:3px;"><b>कारण:</b> ${esc(e.reason)}</div><div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Account: <b>${esc(e.paidTo||'Cash')}</b> • ${e.billsInSheet!==false?'✅ बिल Sheet में (Extra Disc टैली)':'📦 बिना बिल के'}</div></div>`).join('');
-    }
-
     populateFontFamilyDropdown();
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
@@ -5378,7 +2841,7 @@
     applyRepDisplay();
     refreshDiagnosisOptions([]);
     updateOnlineStatus();
-    setToday(); applyShiftDoctorDefault(); addMedRow(); initOpdDraftListeners(); restoreOpdDraft(); initAndroidBackButton(); refreshAll(); syncReportSettingsFromCloud(); reconcilePendingOpdOnResume();
+    setToday(); applyShiftDoctorDefault(); addMedRow(); initOpdDraftListeners(); restoreOpdDraft(); initAndroidBackButton(); refreshAll(); syncReportSettingsFromCloud();
   </script>
 
 </body>
