@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark-blue">
+<html lang="en" data-theme="dark-blue">
 <head>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <meta charset="UTF-8" />
@@ -857,8 +857,8 @@
   </style>
 </head>
 <body>
-  <div id="offlineBar" class="offline-bar">⚠️ Internet band hai (Offline) — Purana saved data dikh raha hai</div>
-  <div id="ptrBar" class="ptr-bar">↓ Neeche khinchein refresh ke liye</div>
+  <div id="offlineBar" class="offline-bar">⚠️ Offline — Showing saved data</div>
+  <div id="ptrBar" class="ptr-bar">↓ Pull down to refresh</div>
 
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeSideDrawer()"></div>
   <aside id="sideDrawer" class="side-drawer no-print">
@@ -907,11 +907,11 @@
 
       <div class="card">
         <div class="row no-print" style="justify-content:space-between; margin-bottom:10px;">
-          <div style="flex:1; min-width:140px;"><label>तारीख चुनें (Daily Report)</label><input type="date" id="reportDate" onchange="loadDashboard()" /></div>
+          <div style="flex:1; min-width:140px;"><label data-i18n="pick_date">Select Date (Daily Report)</label><input type="date" id="reportDate" onchange="loadDashboard()" /></div>
           <div class="row" style="padding-top:14px; gap:6px;">
-            <button class="btn sm sec" onclick="setToday(); loadDashboard();">आज</button>
-            <button class="btn sm sec" onclick="setYesterday(); loadDashboard();">कल</button>
-            <button class="btn sm" onclick="loadDashboard()">देखें</button>
+            <button class="btn sm sec" onclick="setToday(); loadDashboard();" data-i18n="today">Today</button>
+            <button class="btn sm sec" onclick="setYesterday(); loadDashboard();" data-i18n="yesterday">Yesterday</button>
+            <button class="btn sm" onclick="loadDashboard()" data-i18n="view">View</button>
             <button class="btn sm wa" onclick="shareDailyWA()">📲 WA</button>
             <button class="btn sm pdf" onclick="printReport()">🖨️ PDF</button>
           </div>
@@ -976,7 +976,7 @@
       </div>
 
       <div class="card">
-        <div class="head"><h3 class="title">💳 Daily Account-Wise Breakup (गल्ला मिलान)</h3><span class="pill">Cash • UPI • HUF</span></div>
+        <div class="head"><h3 class="title">💳 Daily Account-Wise Breakup (Cash & UPI Tally)</h3><span class="pill">Cash • UPI • HUF</span></div>
         <div class="acc-vis-grid" id="dailyAccCards" style="margin-bottom:10px;"></div>
         <div style="overflow-x:auto;"><table><thead><tr><th>Account</th><th>Cons</th><th>Proc</th><th>Med</th><th>Cash</th><th>UPI</th><th>Total</th></tr></thead><tbody id="dailyAccBody"></tbody></table></div>
       </div>
@@ -987,19 +987,19 @@
       </div>
 
       <div class="card">
-        <div class="head"><h3 class="title">🏆 Top-Selling Medicines (आज)</h3><span class="pill">Top 5</span></div>
+        <div class="head"><h3 class="title">🏆 Top-Selling Medicines (Today)</h3><span class="pill">Top 5</span></div>
         <div id="topSoldList"><span style="color:var(--muted);font-size: 0.86rem;">लोड हो रहा है...</span></div>
       </div>
 
       <div class="card pdf-detail-section">
-        <div class="head"><h3 class="title">आज बिकी हुई दवाइयां (Daily Sales Sheet)</h3><span class="pill" id="soldCountPill">0 items</span></div>
-        <input type="text" id="soldFilter" class="no-print" oninput="renderSoldMeds()" placeholder="दवा का नाम खोजें..." style="margin-bottom:8px;" />
+        <div class="head"><h3 class="title">Medicines Sold (Daily Sales Sheet)</h3><span class="pill" id="soldCountPill">0 items</span></div>
+        <input type="text" id="soldFilter" class="no-print" oninput="renderSoldMeds()" placeholder="Search medicine name..." style="margin-bottom:8px;" />
         <div style="overflow-x:auto;"><table><thead><tr><th>Medicine</th><th>Qty</th><th>MRP Val</th><th>10% Sale</th></tr></thead><tbody id="soldMedsBody"></tbody></table></div>
       </div>
 
       <div class="card pdf-detail-section">
-        <div class="head"><h3 class="title">इस तारीख के पेशेंट्स</h3><span class="pill" id="dateBadge">Today</span></div>
-        <input type="text" id="patFilter" class="no-print" oninput="renderDatePatients()" placeholder="पेशेंट, प्रोसीजर या डॉक्टर खोजें..." style="margin-bottom:8px;" />
+        <div class="head"><h3 class="title">Patients on This Date</h3><span class="pill" id="dateBadge">Today</span></div>
+        <input type="text" id="patFilter" class="no-print" oninput="renderDatePatients()" placeholder="Search patient, procedure or doctor..." style="margin-bottom:8px;" />
         <div id="datePatientsList"></div>
       </div>
     </section>
@@ -1008,7 +1008,7 @@
     <section id="tab-opd" class="hidden">
       <div class="card no-print" id="patientFormCard">
         <div class="head">
-          <h3 class="title" id="formTitle">नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)</h3>
+          <h3 class="title" id="formTitle">New Patient Record (OPD + Procedure + Medicine)</h3>
           <div class="row" style="gap:5px;">
             <button type="button" class="btn xs" style="background:linear-gradient(135deg,#059669,#0284c7);color:#fff;" onclick="triggerAiRxScan()">🤖 AI Rx Scan</button>
             <button type="button" class="btn xs sec" onclick="openAiRxKeyModal()" title="Set Gemini API Key">🔑 Key</button>
@@ -1017,7 +1017,7 @@
         </div>
         <div id="aiRxStatusBox" class="hidden" style="margin-bottom:8px;"></div>
         <div id="opdDraftBanner" class="info-alert hidden" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span>📝 अधूरा ड्राफ़्ट अपने आप सेव है</span>
+          <span>📝 Unsaved draft auto-saved</span>
           <button type="button" class="btn xs sec" onclick="clearOpdDraft(true)">🗑️ Clear Draft</button>
         </div>
         <div id="saveGuardBanner" class="save-guard-banner hidden"></div>
@@ -1025,35 +1025,35 @@
         <form id="patientForm" onsubmit="submitPatient(event)">
           <div class="grid-2" style="margin-bottom:8px;">
             <div>
-              <label style="color:var(--accent);">Doctor Name (किस डॉक्टर ने देखा) *</label>
+              <label style="color:var(--accent);">Doctor Name *</label>
               <select id="pDoctor"><option value="Dr. Gaurav Mahajan">Dr. Gaurav Mahajan</option><option value="Dr. Jasjyot Kaur">Dr. Jasjyot Kaur</option></select>
             </div>
             <div>
-              <label style="color:var(--accent);">Visit Date (तारीख)</label>
+              <label style="color:var(--accent);">Visit Date</label>
               <input type="date" id="pEntryDate" onchange="if(!editingRowIndex) document.getElementById('reportDate').value=this.value;" />
             </div>
           </div>
           <div class="grid-2">
             <div>
-              <label>Mobile No. (पुराना मरीज़ Auto-Fill)</label>
-              <input type="tel" id="pMobile" placeholder="10 digit नंबर डालें" onblur="lookupRepeatPatient()" />
+              <label>Mobile No. (Auto-Fill Repeat Patient)</label>
+              <input type="tel" id="pMobile" placeholder="Enter 10-digit mobile" onblur="lookupRepeatPatient()" />
               <div id="repeatHint" style="font-size: 0.79rem;color:var(--emerald);margin-top:2px;font-weight:700;"></div>
               <button type="button" id="btnRepeatLastMeds" class="btn xs pur hidden" style="margin-top:4px;" onclick="repeatLastPatientMeds()">🔁 Repeat Last Meds</button>
             </div>
-            <div><label>Patient Name *</label><input type="text" id="pName" required placeholder="मरीज़ का नाम" /></div>
+            <div><label>Patient Name *</label><input type="text" id="pName" required placeholder="Patient name" /></div>
             <div><label>Age</label><input type="text" id="pAge" placeholder="जैसे: 28 Y" /></div>
             <div><label>Gender</label><select id="pGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
           </div>
           <div style="margin-top:8px;">
-            <label>Diagnosis / Notes (पुराने में से चुनें या नया टाइप करें)</label>
-            <input type="text" id="pDiagnosis" list="diagDatalist" placeholder="कीवर्ड टाइप करें या लिस्ट से चुनें..." style="margin-bottom:5px;" />
+            <label>Diagnosis / Notes (Select or Type New)</label>
+            <input type="text" id="pDiagnosis" list="diagDatalist" placeholder="Type keyword or pick from list..." style="margin-bottom:5px;" />
             <datalist id="diagDatalist"></datalist>
             <select id="diagQuickSelect" onchange="onDiagDropdownPick(this.value)">
-              <option value="">-- पुराने Diagnosis से चुनें --</option>
+              <option value="">-- Select from Past Diagnoses --</option>
             </select>
             <div class="row" style="margin-top:5px;gap:5px;">
               <select id="diagTemplateSel" style="flex:1;" onchange="applyDiagTemplate(this.value)">
-                <option value="">⚡ Favorite Rx Template लोड करें...</option>
+                <option value="">⚡ Load Favorite Rx Template...</option>
               </select>
               <button type="button" class="btn xs sec" onclick="saveCurrentAsDiagTemplate()">💾 Save Template</button>
             </div>
@@ -1067,7 +1067,7 @@
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--purple); font-size: 0.86rem;">1. Consultation Payment (कंसल्टेशन फीस)</label>
+            <label style="color:var(--purple); font-size: 0.86rem;">1. Consultation Payment</label>
             <div class="kpi-grid">
               <div>
                 <label>Amount (₹)</label><input type="number" step="0.01" id="cFee" value="0" />
@@ -1090,12 +1090,12 @@
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--rose); font-size: 0.86rem;">2. Procedure Payment (प्रोसीजर फीस - Optional)</label>
+            <label style="color:var(--rose); font-size: 0.86rem;">2. Procedure Payment (Optional)</label>
             <div class="grid-2" style="margin-bottom:6px;">
               <div>
                 <label>Procedure Name</label>
                 <select id="pProcSelect" onchange="toggleOtherProc()">
-                  <option value="">None (कोई नहीं)</option>
+                  <option value="">None</option>
                   <option value="Ear Cleaning">Ear Cleaning</option>
                   <option value="Laryngoscopy">Laryngoscopy</option>
                   <option value="Foreign Body Removal">Foreign Body Removal</option>
@@ -1105,7 +1105,7 @@
                   <option value="Other">Other</option>
                 </select>
               </div>
-              <div id="pProcOtherWrap" class="hidden"><label>Other Procedure Name</label><input type="text" id="pProcOther" placeholder="प्रोसीजर लिखें" /></div>
+              <div id="pProcOtherWrap" class="hidden"><label>Other Procedure Name</label><input type="text" id="pProcOther" placeholder="Enter procedure name" /></div>
             </div>
             <div id="extraProcRows"></div>
             <button type="button" class="btn xs sec" style="margin-bottom:6px;" onclick="addExtraProcRow()">+ Add Another Procedure</button>
@@ -1123,7 +1123,7 @@
           </div>
 
           <div class="pay-box">
-            <label style="color:var(--emerald); font-size: 0.86rem;">3. Medicine Payment (दवाई के पैसे)</label>
+            <label style="color:var(--emerald); font-size: 0.86rem;">3. Medicine Payment</label>
             <div class="kpi-grid">
               <div><label>Amount (₹)</label><input type="number" step="0.01" id="mFee" value="0" /></div>
               <div><label>Mode</label><select id="mMode" onchange="onPayModeSmartLink('m')"><option>Cash</option><option>UPI</option><option>Split</option><option>Card</option><option>Other</option></select></div>
@@ -1153,7 +1153,7 @@
           <span class="pill" id="histTabPill">0 records</span>
         </div>
         <div class="row">
-          <input type="text" id="historyQuery" placeholder="Invoice #, नाम, मोबाइल, प्रोसीजर या डायग्नोसिस से खोजें..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
+          <input type="text" id="historyQuery" placeholder="Search Invoice #, name, mobile, procedure or diagnosis..." style="flex:1;" onkeydown="if(event.key==='Enter'){event.preventDefault();searchHistoryTab();}" />
           <button class="btn sm pur" onclick="searchHistoryTab()">Search</button>
           <button class="btn sm sec" onclick="resetHistoryFilters()">All</button>
         </div>
@@ -1163,12 +1163,12 @@
         </div>
         <div class="row" style="margin-top:6px;gap:5px;justify-content:space-between;">
           <div class="row" style="gap:5px;">
-            <button type="button" class="btn xs sec" onclick="setHistQuickRange(1)">आज</button>
-            <button type="button" class="btn xs sec" onclick="setHistQuickRange(7)">7 दिन</button>
-            <button type="button" class="btn xs sec" onclick="setHistQuickRange(15)">15 दिन</button>
-            <button type="button" class="btn xs sec" onclick="setHistQuickMonth()">यह महीना</button>
+            <button type="button" class="btn xs sec" onclick="setHistQuickRange(1)" data-i18n="today">Today</button>
+            <button type="button" class="btn xs sec" onclick="setHistQuickRange(7)">7 Days</button>
+            <button type="button" class="btn xs sec" onclick="setHistQuickRange(15)">15 Days</button>
+            <button type="button" class="btn xs sec" onclick="setHistQuickMonth()">This Month</button>
           </div>
-          <button type="button" class="btn xs" onclick="openRangeReportFromHistory()" title="Is date range ko Reports mein kholein">📊 Report देखें</button>
+          <button type="button" class="btn xs" onclick="openRangeReportFromHistory()" title="Is date range ko Reports mein kholein">📊 View Report</button>
         </div>
         <div class="row" style="margin-top:6px;">
           <select id="histDoctorSel" onchange="applyHistoryFilters()" style="flex:1;">
@@ -1196,6 +1196,14 @@
           <button class="btn sec" onclick="refreshAll()">↻ Sync All Data</button>
         </div>
         <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label data-i18n="lang_label">🌐 App Language (Default: English)</label>
+            <select id="langSelect" onchange="applyAppLanguage(this.value)">
+              <option value="en">English (Default)</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="mix">Mix (Hinglish)</option>
+            </select>
+          </div>
           <div>
             <label>✍️ Font Family (36 Fonts — Hindi + English)</label>
             <select id="fontFamilySel" onchange="applyFontFamily(this.value)"></select>
@@ -1232,7 +1240,7 @@
       <div class="card">
         <div class="head"><h3 class="title">🔄 Update App &amp; Clear Cache</h3><span class="pill">Safe Reload</span></div>
         <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px 0;">
-          पुराना Cache और Service Worker साफ़ करके ऐप को फ्रेश वर्शन में रिफ्रेश करने के लिए नीचे बटन दबाएं (पहले जो बाहर Update बटन आता था, वह अब यहीं सुरक्षित है)।
+          Clear old cache and service worker to reload the latest version of the app cleanly.
         </p>
         <button class="btn" style="width:100%;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;" onclick="hardUpdateAndClearCache(this)">⚡ Update App &amp; Clear Cache</button>
       </div>
@@ -1247,9 +1255,9 @@
         </div>
 
         <div id="monthPickerRow" class="row no-print" style="justify-content:space-between; margin-bottom:10px;">
-          <div style="flex:1; min-width:140px;"><label>महीना चुनें (Monthly Report)</label><input type="month" id="reportMonth" onchange="loadMonthly()" /></div>
+          <div style="flex:1; min-width:140px;"><label>Select Month (Monthly Report)</label><input type="month" id="reportMonth" onchange="loadMonthly()" /></div>
           <div class="row" style="padding-top:14px; gap:6px;">
-            <button class="btn sm" onclick="loadMonthly()">देखें</button>
+            <button class="btn sm" onclick="loadMonthly()" data-i18n="view">View</button>
             <button class="btn sm wa" onclick="shareMonthlyWA()">📲 WA</button>
             <button class="btn sm pdf" onclick="printReport()">🖨️ PDF</button>
           </div>
@@ -1265,12 +1273,12 @@
           </div>
           <div class="row" style="justify-content:space-between;">
             <div class="row" style="gap:6px;">
-              <button class="btn sm sec" onclick="setQuickRange(7)">7 दिन</button>
-              <button class="btn sm sec" onclick="setQuickRange(15)">15 दिन</button>
-              <button class="btn sm sec" onclick="setQuickRangeMonth()">यह महीना</button>
+              <button class="btn sm sec" onclick="setQuickRange(7)">7 Days</button>
+              <button class="btn sm sec" onclick="setQuickRange(15)">15 Days</button>
+              <button class="btn sm sec" onclick="setQuickRangeMonth()">This Month</button>
             </div>
             <div class="row" style="gap:6px;">
-              <button class="btn sm" onclick="loadRange()">देखें</button>
+              <button class="btn sm" onclick="loadRange()" data-i18n="view">View</button>
               <button class="btn sm wa" onclick="shareMonthlyWA()">📲 WA</button>
               <button class="btn sm pdf" onclick="printReport()">🖨️ PDF</button>
             </div>
@@ -1298,10 +1306,10 @@
           <span>Extra Disc / Round-off: <strong id="mRoundDiff" style="color:var(--amber);">₹0 (0%)</strong></span>
         </div>
         <div class="cmp-box">
-          <span>Daily Avg (<span id="mActiveDays">0</span> दिन): <strong id="mDailyAvg" style="color:var(--cyan);">₹0</strong></span>
+          <span>Daily Avg (<span id="mActiveDays">0</span> days): <strong id="mDailyAvg" style="color:var(--cyan);">₹0</strong></span>
           <span>Highest Day: <strong id="mHighestDay" style="color:var(--emerald);">--</strong></span>
         </div>
-        <div class="cmp-box" id="prevMonthCmpBox"><span id="prevMonthCmpLabel">पिछले महीने से तुलना (vs Prev Month):</span><strong id="prevMonthCmpText">--</strong></div>
+        <div class="cmp-box" id="prevMonthCmpBox"><span id="prevMonthCmpLabel">Month-over-Month (vs Prev Month):</span><strong id="prevMonthCmpText">--</strong></div>
         <div id="monthlyRoundAlert" class="warn-alert hidden"></div>
         <div id="monthlyZeroDayAlert" class="info-alert hidden"></div>
         <div class="cmp-box">
@@ -1400,8 +1408,8 @@
         </div>
       </div>
       <div class="card">
-        <label>दवा खोजें</label>
-        <input type="text" id="stockFilter" class="no-print" oninput="renderStockTable()" placeholder="दवा का नाम टाइप करें..." />
+        <label>Search Medicine</label>
+        <input type="text" id="stockFilter" class="no-print" oninput="renderStockTable()" placeholder="Type medicine name..." />
         <div style="overflow-x:auto; margin-top:8px;"><table><thead><tr><th>Medicine</th><th>Stock</th><th>MRP</th><th>10% Off</th><th>Cost</th><th>Net Profit</th></tr></thead><tbody id="stockTableBody"></tbody></table></div>
       </div>
     </section>
@@ -1411,8 +1419,8 @@
       <div class="card">
         <div class="head"><h3 class="title">📦 Monthly Purchase vs Medicine Sales</h3><button class="btn sm pdf no-print" onclick="printReport()">🖨️ PDF</button></div>
         <div class="row no-print" style="justify-content:space-between; margin-bottom:10px;">
-          <div style="flex:1; min-width:140px;"><label>महीना चुनें (Stock-In & Paid)</label><input type="month" id="duesMonth" onchange="renderDuesMonthly(); renderUpcomingDuesAndMrCmp();" /></div>
-          <div class="row" style="padding-top:14px; gap:6px;"><button class="btn sm" onclick="renderDuesMonthly(); renderUpcomingDuesAndMrCmp();">देखें</button></div>
+          <div style="flex:1; min-width:140px;"><label>Select Month (Stock-In & Paid)</label><input type="month" id="duesMonth" onchange="renderDuesMonthly(); renderUpcomingDuesAndMrCmp();" /></div>
+          <div class="row" style="padding-top:14px; gap:6px;"><button class="btn sm" onclick="renderDuesMonthly(); renderUpcomingDuesAndMrCmp();" data-i18n="view">View</button></div>
         </div>
         <div class="kpi-grid">
           <div class="kpi cyan"><div class="kpi-l">Month Stock In</div><div class="kpi-v" id="dmStockIn">₹0</div></div>
@@ -1442,16 +1450,16 @@
             <button type="button" class="seg-btn" id="stPaid" onclick="setBillStatus('paid')">Paid</button>
             <button type="button" class="seg-btn" id="stUnpaid" onclick="setBillStatus('unpaid')">Unpaid</button>
           </div>
-          <input type="text" id="billSearch" oninput="renderBillsList()" placeholder="दवा, MR, बिल नंबर या Transaction/बंदे का नाम खोजें..." style="margin-bottom:6px;" />
+          <input type="text" id="billSearch" oninput="renderBillsList()" placeholder="Search medicine, MR, bill no. or transaction..." style="margin-bottom:6px;" />
           <div class="grid-2">
             <div><label>From Date (Stock In)</label><input type="date" id="billFrom" onchange="renderBillsList()" /></div>
             <div><label>To Date (Stock In)</label><input type="date" id="billTo" onchange="renderBillsList()" /></div>
           </div>
           <div class="row" style="justify-content:space-between; margin-top:6px;">
             <div class="row" style="gap:6px;">
-              <button class="btn xs sec" onclick="setBillQuickRange(7)">7 दिन</button>
-              <button class="btn xs sec" onclick="setBillQuickRange(15)">15 दिन</button>
-              <button class="btn xs sec" onclick="setBillQuickMonth()">यह महीना</button>
+              <button class="btn xs sec" onclick="setBillQuickRange(7)">7 Days</button>
+              <button class="btn xs sec" onclick="setBillQuickRange(15)">15 Days</button>
+              <button class="btn xs sec" onclick="setBillQuickMonth()">This Month</button>
             </div>
             <button class="btn xs sec" onclick="clearBillFilters()">Clear</button>
           </div>
@@ -1469,7 +1477,7 @@
           <button type="button" class="seg-btn active" id="mrScopeAll" onclick="setMRScope('all')">All-Time</button>
           <button type="button" class="seg-btn" id="mrScopeFilt" onclick="setMRScope('filtered')">Filtered / Month</button>
         </div>
-        <input type="text" id="mrFilter" class="no-print" oninput="renderMRList()" placeholder="MR या कंपनी का नाम खोजें..." style="margin-bottom:8px;" />
+        <input type="text" id="mrFilter" class="no-print" oninput="renderMRList()" placeholder="Search MR or company name..." style="margin-bottom:8px;" />
         <div id="mrSummaryList"></div>
       </div>
     </section>
@@ -1478,7 +1486,7 @@
       <!-- CONTROLS CARD -->
       <div class="card">
         <div class="head">
-          <h3 class="title">💊 Medicine Profit &amp; Sales</h3>
+          <h3 class="title" data-i18n="mp_title">💊 Medicine Sales &amp; Profit</h3>
           <div class="row" style="gap:5px;">
             <span class="pill" id="mpPeriodBadge">—</span>
             <button type="button" class="btn sm wa no-print" onclick="shareMedProfitWA()">📲 WA</button>
@@ -1487,20 +1495,20 @@
         </div>
 
         <div class="seg-row-4 no-print">
-          <button type="button" class="seg-btn" id="mpModeWeek" onclick="setMpMode('week')">📅 हफ़्ता</button>
-          <button type="button" class="seg-btn active" id="mpModeMonth" onclick="setMpMode('month')">📆 महीना</button>
-          <button type="button" class="seg-btn" id="mpModeRange" onclick="setMpMode('range')">🗓️ डेट रेंज</button>
-          <button type="button" class="seg-btn" id="mpModeYear" onclick="setMpMode('year')">📊 पूरा साल</button>
+          <button type="button" class="seg-btn" id="mpModeWeek" onclick="setMpMode('week')" data-i18n="mp_week">📅 Week</button>
+          <button type="button" class="seg-btn active" id="mpModeMonth" onclick="setMpMode('month')" data-i18n="mp_month">📆 Month</button>
+          <button type="button" class="seg-btn" id="mpModeRange" onclick="setMpMode('range')" data-i18n="mp_range">🗓️ Date Range</button>
+          <button type="button" class="seg-btn" id="mpModeYear" onclick="setMpMode('year')" data-i18n="mp_year">📊 Full Year</button>
         </div>
 
         <!-- WEEK CONTROLS -->
         <div id="mpWeekBox" class="no-print hidden">
           <div class="row" style="justify-content:space-between;gap:6px;">
             <div class="row" style="gap:5px;">
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(1)">आज</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(2)">कल से</button>
-              <button type="button" class="btn xs" onclick="setMpQuickDays(7)">पिछले 7 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpWeekCurrentMonSat()">यह हफ़्ता (Mon–Sat)</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(1)">Today</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(2)">Since Yesterday</button>
+              <button type="button" class="btn xs" onclick="setMpQuickDays(7)">Last 7 Days</button>
+              <button type="button" class="btn xs sec" onclick="setMpWeekCurrentMonSat()">This Week (Mon–Sat)</button>
             </div>
             <span id="mpWeekLabel" style="font-size:0.78rem;color:var(--muted);font-weight:700;"></span>
           </div>
@@ -1510,18 +1518,18 @@
         <div id="mpMonthBox" class="no-print">
           <div class="row" style="justify-content:space-between;gap:6px;">
             <div style="flex:1;min-width:150px;">
-              <label>महीना चुनें</label>
+              <label data-i18n="mp_pick_month">Select Month</label>
               <input type="month" id="mpMonthInput" onchange="loadMedProfit(false)" />
             </div>
             <div class="row" style="padding-top:15px;gap:5px;">
-              <button type="button" class="btn sm sec" onclick="shiftMpMonth(-1)">◀ पिछला</button>
-              <button type="button" class="btn sm sec" onclick="shiftMpMonth(0)">यह महीना</button>
-              <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
+              <button type="button" class="btn sm sec" onclick="shiftMpMonth(-1)">◀ Prev</button>
+              <button type="button" class="btn sm sec" onclick="shiftMpMonth(0)">This Month</button>
+              <button type="button" class="btn sm" onclick="loadMedProfit(false)">View</button>
             </div>
           </div>
         </div>
 
-        <!-- CUSTOM RANGE CONTROLS (UP TO 1 YEAR) -->
+        <!-- CUSTOM RANGE CONTROLS -->
         <div id="mpRangeBox" class="no-print hidden">
           <div class="grid-2" style="margin-bottom:6px;">
             <div><label>From Date</label><input type="date" id="mpFromInput" /></div>
@@ -1529,13 +1537,13 @@
           </div>
           <div class="row" style="justify-content:space-between;gap:5px;">
             <div class="row" style="gap:5px;">
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(7)">7 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(15)">15 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(30)">30 दिन</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(90)">3 महीने</button>
-              <button type="button" class="btn xs sec" onclick="setMpQuickDays(365)">1 साल</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(7)">7D</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(15)">15D</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(30)">30D</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(90)">3M</button>
+              <button type="button" class="btn xs sec" onclick="setMpQuickDays(365)">1Y</button>
             </div>
-            <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
+            <button type="button" class="btn sm" onclick="loadMedProfit(false)">View</button>
           </div>
         </div>
 
@@ -1543,11 +1551,11 @@
         <div id="mpYearBox" class="no-print hidden">
           <div class="row" style="justify-content:space-between;gap:6px;">
             <div style="flex:1;min-width:130px;">
-              <label>साल चुनें (Jan – Dec)</label>
+              <label>Select Year (Jan – Dec)</label>
               <select id="mpYearInput" onchange="loadMedProfit(false)"></select>
             </div>
             <div class="row" style="padding-top:15px;gap:5px;">
-              <button type="button" class="btn sm" onclick="loadMedProfit(false)">देखें</button>
+              <button type="button" class="btn sm" onclick="loadMedProfit(false)">View</button>
             </div>
           </div>
         </div>
@@ -1555,13 +1563,13 @@
         <!-- SYNC STATUS BAR -->
         <div class="mp-sync-bar no-print" id="mpSyncBar">
           <div class="row" style="justify-content:space-between;gap:6px;">
-            <span id="mpSyncText">⏳ डेटा तैयार हो रहा है...</span>
+            <span id="mpSyncText">⏳ Preparing data...</span>
             <div class="row" style="gap:5px;align-items:center;">
               <label style="margin:0;display:inline-flex;align-items:center;gap:4px;font-size:0.74rem;cursor:pointer;">
-                <input type="checkbox" id="mpSkipSunChk" checked style="width:auto;margin:0;" /> रविवार छोड़ें
+                <input type="checkbox" id="mpSkipSunChk" checked style="width:auto;margin:0;" /> Skip Sundays
               </label>
               <button type="button" class="btn xs" id="mpSyncBtn" onclick="syncMpMissingDays(false)">🔄 Exact Sync</button>
-              <button type="button" class="btn xs sec" id="mpForceBtn" onclick="syncMpMissingDays(true)" title="आज व सभी तारीख़ें फिर से लाएँ">↻</button>
+              <button type="button" class="btn xs sec" id="mpForceBtn" onclick="syncMpMissingDays(true)" title="Force refresh all dates">↻</button>
               <button type="button" class="btn xs hidden" id="mpCancelSyncBtn" style="background:var(--rose);color:#fff;" onclick="cancelMpSync()">■ Stop</button>
             </div>
           </div>
@@ -1572,40 +1580,98 @@
         </div>
       </div>
 
-      <!-- 1. HERO NET PROFIT CARD (MAIN FOCUS) -->
+      <!-- 1. MEDICINE COLLECTION (CASH vs PAYTM/UPI & ACCOUNT-WISE — STRICTLY FROM YOUR ENTRIES) -->
+      <div class="card" id="mpCollectionCard" style="border-color:var(--accent);">
+        <div class="head">
+          <h3 class="title" data-i18n="mp_col_title">💳 Medicine Collection (Your Entries)</h3>
+          <span class="pill" id="mpColSourcePill">OPD + Lump-Sum</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi cyan">
+            <div class="kpi-l" data-i18n="mp_col_total">Total Medicine Collected</div>
+            <div class="kpi-v" id="mpColTotal">₹0</div>
+            <div class="kpi-sub" id="mpColTotalSub">OPD: ₹0 • Lump: ₹0</div>
+          </div>
+          <div class="kpi emerald">
+            <div class="kpi-l" data-i18n="mp_col_cash">💵 Cash Received</div>
+            <div class="kpi-v" id="mpColCash">₹0</div>
+            <div class="kpi-sub" id="mpColCashPct">0% of total</div>
+          </div>
+          <div class="kpi indigo">
+            <div class="kpi-l" data-i18n="mp_col_upi">📱 Paytm / UPI Received</div>
+            <div class="kpi-v" id="mpColUpi">₹0</div>
+            <div class="kpi-sub" id="mpColUpiPct">0% of total</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="split-meta">
+            <span style="color:var(--emerald);" id="mpColSplitCash">Cash: ₹0 (0%)</span>
+            <span style="color:var(--indigo);" id="mpColSplitUpi">Paytm/UPI: ₹0 (0%)</span>
+          </div>
+          <div class="split-bar">
+            <div class="split-cash" id="mpColBarCash" style="width:50%"></div>
+            <div class="split-upi" id="mpColBarUpi" style="width:50%"></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--muted);margin-bottom:6px;" data-i18n="mp_col_acc_lbl">🏦 Account-Wise Medicine Collection (Who Received How Much):</div>
+          <div class="acc-vis-grid" id="mpColAccGrid">
+            <span style="font-size:0.82rem;color:var(--muted);">Loading account breakdown...</span>
+          </div>
+        </div>
+        <div class="row no-print" style="margin-top:10px;justify-content:space-between;gap:6px;">
+          <button type="button" class="btn sm" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;" onclick="openMedLumpSumModal()">💊 + Add Lump-Sum Medicine</button>
+          <span id="mpLumpInlineBadge" class="mp-badge warn hidden"></span>
+        </div>
+      </div>
+
+      <!-- 1B. LUMP-SUM ENTRIES LIST IN THIS PERIOD -->
+      <div class="card hidden" id="mpLumpListCard">
+        <div class="head">
+          <h3 class="title">📝 Lump-Sum Medicine Entries (This Period)</h3>
+          <div class="row" style="gap:5px;">
+            <span class="pill" id="mpLumpCountPill">0 entries</span>
+            <button type="button" class="btn xs sec no-print" onclick="openMedLumpSumModal()">+ Add</button>
+          </div>
+        </div>
+        <div id="mpLumpListBody"></div>
+      </div>
+
+      <!-- 2. HERO NET PROFIT CARD -->
       <div class="mp-hero-card">
         <div class="mp-hero-top">
           <div>
-            <div class="mp-hero-lbl">💰 असली शुद्ध मुनाफ़ा (Net Actual Profit — 10% + Extra छूट के बाद)</div>
+            <div class="mp-hero-lbl" data-i18n="mp_hero_lbl">💰 Net Actual Profit (Actual Sale − Purchase Cost)</div>
             <div class="mp-hero-val" id="mpHeroProfit">₹0</div>
           </div>
-          <div id="mpHeroSourceBadge" class="mp-badge info">लोड हो रहा...</div>
+          <div id="mpHeroSourceBadge" class="mp-badge info">Loading...</div>
         </div>
         <div class="mp-hero-badges">
           <span class="mp-badge ok" id="mpHeroMargin">Net Margin: 0%</span>
-          <span class="mp-badge info" id="mpHeroRoi">Cost पर Return: 0%</span>
+          <span class="mp-badge info" id="mpHeroRoi">ROI on Cost: 0%</span>
           <span class="mp-badge" id="mpHeroCompare">—</span>
         </div>
 
         <div class="kpi-grid" style="margin-top:12px;">
-          <div class="kpi cyan"><div class="kpi-l">असली बिक्री (Actual Sale)</div><div class="kpi-v" id="mpKpiActual">₹0</div><div class="kpi-sub" id="mpKpiActualSub">मरीज़ से आए</div></div>
-          <div class="kpi amber"><div class="kpi-l">ख़रीद लागत (Cost)</div><div class="kpi-v" id="mpKpiCost">₹0</div><div class="kpi-sub" id="mpKpiCostSub">बिकी दवा की लागत</div></div>
-          <div class="kpi purple"><div class="kpi-l">कुल छूट (10% + Extra)</div><div class="kpi-v" id="mpKpiTotDisc">₹0</div><div class="kpi-sub" id="mpKpiTotDiscSub">0% of MRP</div></div>
-          <div class="kpi rose"><div class="kpi-l">Extra Disc / Round-off</div><div class="kpi-v" id="mpKpiExtraDisc">₹0</div><div class="kpi-sub" id="mpKpiExtraDiscSub">10% से अतिरिक्त</div></div>
-          <div class="kpi emerald"><div class="kpi-l">10% Off पर प्रॉफ़िट</div><div class="kpi-v" id="mpKpiProfit10">₹0</div><div class="kpi-sub">बिना Extra छूट के</div></div>
-          <div class="kpi indigo"><div class="kpi-l">MRP बिक्री (Gross)</div><div class="kpi-v" id="mpKpiMrp">₹0</div><div class="kpi-sub" id="mpKpiQtySub">0 items</div></div>
+          <div class="kpi cyan"><div class="kpi-l">Actual Med Sale</div><div class="kpi-v" id="mpKpiActual">₹0</div><div class="kpi-sub" id="mpKpiActualSub">Collected from patients</div></div>
+          <div class="kpi amber"><div class="kpi-l">Purchase Cost</div><div class="kpi-v" id="mpKpiCost">₹0</div><div class="kpi-sub" id="mpKpiCostSub">Cost of sold meds</div></div>
+          <div class="kpi purple"><div class="kpi-l">Total Discount</div><div class="kpi-v" id="mpKpiTotDisc">₹0</div><div class="kpi-sub" id="mpKpiTotDiscSub">0% of MRP</div></div>
+          <div class="kpi rose"><div class="kpi-l">Extra Disc / Round-Off</div><div class="kpi-v" id="mpKpiExtraDisc">₹0</div><div class="kpi-sub" id="mpKpiExtraDiscSub">Beyond 10%</div></div>
+          <div class="kpi emerald"><div class="kpi-l">Profit @ 10% Off</div><div class="kpi-v" id="mpKpiProfit10">₹0</div><div class="kpi-sub">Before extra discount</div></div>
+          <div class="kpi indigo"><div class="kpi-l">Gross MRP Value</div><div class="kpi-v" id="mpKpiMrp">₹0</div><div class="kpi-sub" id="mpKpiQtySub">0 items</div></div>
         </div>
         <div class="cmp-box" id="mpPurchaseCompareBox" style="margin-top:10px;">
-          <span>📦 इस अवधि में Stock-In ख़रीद बिल: <strong id="mpStockInPurch" style="color:var(--amber);">—</strong></span>
+          <span>📦 Stock-In Purchase Bills (Period): <strong id="mpStockInPurch" style="color:var(--amber);">—</strong></span>
           <span id="mpCostCoveragePill" style="font-size:0.76rem;font-weight:700;color:var(--muted);">Cost coverage: —</span>
         </div>
         <div id="mpNoteAlert" class="info-alert hidden"></div>
+        <div id="mpMissingPayAlert" class="warn-alert hidden" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"></div>
       </div>
 
-      <!-- 2. VISUAL BREAKDOWN: MRP -> DISCOUNTS -> COST -> PROFIT -->
+      <!-- 3. SIMPLE VISUAL BREAKDOWN: MRP -> PROFIT -->
       <div class="card">
         <div class="head">
-          <h3 class="title">📊 पूरा हिसाब (MRP से Net Profit तक)</h3>
+          <h3 class="title" data-i18n="mp_wf_title">📊 Step-by-Step Breakdown (MRP to Net Profit)</h3>
           <span class="pill" id="mpWfRatioPill">100% MRP</span>
         </div>
         <div class="mp-stack-bar">
@@ -1615,65 +1681,65 @@
           <div class="mp-seg extrad" id="mpBarExtra" style="width:0%"></div>
         </div>
         <div class="mp-legend" id="mpStackLegend">
-          <span><i class="mp-dot" style="background:#f59e0b;"></i>ख़रीद लागत (0%)</span>
-          <span><i class="mp-dot" style="background:#10b981;"></i>Net Profit (0%)</span>
-          <span><i class="mp-dot" style="background:#8b5cf6;"></i>10% छूट (0%)</span>
-          <span><i class="mp-dot" style="background:#f43f5e;"></i>Extra छूट (0%)</span>
+          <span><i class="mp-dot" style="background:#f59e0b;"></i>Cost (0%)</span>
+          <span><i class="mp-dot" style="background:#10b981;"></i>Profit (0%)</span>
+          <span><i class="mp-dot" style="background:#8b5cf6;"></i>10% Disc (0%)</span>
+          <span><i class="mp-dot" style="background:#f43f5e;"></i>Extra Disc (0%)</span>
         </div>
         <div class="mp-waterfall" id="mpWaterfallBox"></div>
       </div>
 
-      <!-- 3. VISUAL TREND CHART (DAILY / WEEKLY / MONTHLY 12-BAR SVG) -->
+      <!-- 4. VISUAL TREND CHART -->
       <div class="card">
         <div class="head">
-          <h3 class="title" id="mpChartTitle">📈 Sale vs Profit ट्रेंड</h3>
+          <h3 class="title" id="mpChartTitle">📈 Sale vs Profit Trend</h3>
           <span class="pill" id="mpChartPill">—</span>
         </div>
         <div class="mp-legend" style="margin-bottom:4px;">
-          <span><i class="mp-dot" style="background:#38bdf8;"></i>Actual Sale (बिक्री)</span>
-          <span><i class="mp-dot" style="background:#10b981;"></i>Net Profit (मुनाफ़ा)</span>
-          <span style="font-size:0.72rem;color:var(--muted);">• किसी बार पर टैप करके डिटेल देखें</span>
+          <span><i class="mp-dot" style="background:#38bdf8;"></i>Actual Sale</span>
+          <span><i class="mp-dot" style="background:#10b981;"></i>Net Profit</span>
+          <span style="font-size:0.72rem;color:var(--muted);">• Tap any bar to see details</span>
         </div>
-        <div class="mp-chart-wrap" id="mpChartBox"><span style="color:var(--muted);font-size:0.84rem;">डेटा लोड हो रहा है...</span></div>
-        <div class="mp-chart-detail" id="mpChartDetail">📊 किसी दिन या महीने की बार पर क्लिक करें</div>
+        <div class="mp-chart-wrap" id="mpChartBox"><span style="color:var(--muted);font-size:0.84rem;">Loading chart...</span></div>
+        <div class="mp-chart-detail" id="mpChartDetail">📊 Tap any day or month bar</div>
       </div>
 
-      <!-- 4. SECONDARY: TOP MEDICINES VISUAL BARS -->
+      <!-- 5. TOP MEDICINES VISUAL BARS -->
       <div class="card">
         <div class="head">
-          <h3 class="title">🏆 सबसे ज़्यादा कमाई &amp; बिक्री वाली दवाइयाँ</h3>
+          <h3 class="title">🏆 Top Medicines (Profit &amp; Sales)</h3>
           <span class="pill" id="mpTopCountPill">Top 8</span>
         </div>
         <div class="mp-chip-row no-print" id="mpTopModeChips">
-          <button type="button" class="mp-chip active" data-mptop="profit" onclick="setMpTopMode('profit')">💰 सबसे ज़्यादा प्रॉफ़िट</button>
-          <button type="button" class="mp-chip" data-mptop="qty" onclick="setMpTopMode('qty')">📦 सबसे ज़्यादा बिकी (Qty)</button>
-          <button type="button" class="mp-chip" data-mptop="sale" onclick="setMpTopMode('sale')">💵 सबसे ज़्यादा Sale</button>
-          <button type="button" class="mp-chip" data-mptop="lowmargin" onclick="setMpTopMode('lowmargin')">⚠️ कम मार्जिन / बिना Cost</button>
+          <button type="button" class="mp-chip active" data-mptop="profit" onclick="setMpTopMode('profit')">💰 Top Profit</button>
+          <button type="button" class="mp-chip" data-mptop="qty" onclick="setMpTopMode('qty')">📦 Top Qty Sold</button>
+          <button type="button" class="mp-chip" data-mptop="sale" onclick="setMpTopMode('sale')">💵 Top Sale ₹</button>
+          <button type="button" class="mp-chip" data-mptop="lowmargin" onclick="setMpTopMode('lowmargin')">⚠️ Low Margin / No Cost</button>
         </div>
-        <div id="mpTopBarsBox"><span style="color:var(--muted);font-size:0.86rem;">Exact medicine-wise डेटा सिंक होते ही यहाँ दवाइयाँ दिखेंगी।</span></div>
+        <div id="mpTopBarsBox"><span style="color:var(--muted);font-size:0.86rem;">Tap "🔄 Exact Sync" to load medicine-wise bars.</span></div>
       </div>
 
-      <!-- 5. SECONDARY: FULL MEDICINE-WISE PROFIT & SALES TABLE -->
+      <!-- 6. FULL MEDICINE-WISE TABLE -->
       <div class="card pdf-detail-section">
         <div class="head">
-          <h3 class="title">📋 दवाई-वाइज़ पूरा प्रॉफ़िट चार्ट</h3>
-          <span class="pill" id="mpTblCountPill">0 दवाइयाँ</span>
+          <h3 class="title">📋 Medicine-Wise Profit &amp; Sales Table</h3>
+          <span class="pill" id="mpTblCountPill">0 medicines</span>
         </div>
         <div class="grid-2 no-print" style="margin-bottom:8px;">
-          <input type="text" id="mpMedSearch" oninput="renderMpTable()" placeholder="🔍 दवा का नाम खोजें..." />
+          <input type="text" id="mpMedSearch" oninput="renderMpTable()" placeholder="🔍 Search medicine..." />
           <select id="mpMedSort" onchange="renderMpTable()">
-            <option value="profit_desc">Sort: प्रॉफ़िट (ज़्यादा → कम)</option>
-            <option value="profit_asc">Sort: प्रॉफ़िट (कम → ज़्यादा)</option>
-            <option value="sale_desc">Sort: Sale ₹ (ज़्यादा → कम)</option>
-            <option value="qty_desc">Sort: Qty बिकी (ज़्यादा → कम)</option>
-            <option value="margin_desc">Sort: Margin % (ज़्यादा → कम)</option>
-            <option value="name_asc">Sort: नाम (A → Z)</option>
+            <option value="profit_desc">Sort: Profit (High → Low)</option>
+            <option value="profit_asc">Sort: Profit (Low → High)</option>
+            <option value="sale_desc">Sort: Sale ₹ (High → Low)</option>
+            <option value="qty_desc">Sort: Qty Sold (High → Low)</option>
+            <option value="margin_desc">Sort: Margin % (High → Low)</option>
+            <option value="name_asc">Sort: Name (A → Z)</option>
           </select>
         </div>
         <div class="no-print" style="margin-bottom:8px;font-size:0.8rem;font-weight:700;">
           <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
             <input type="checkbox" id="mpOnlyNoCostChk" style="width:auto;margin:0;" onchange="renderMpTable()" />
-            सिर्फ़ वही दवाइयाँ दिखाएँ जिनकी Purchase Cost दर्ज नहीं है
+            Show only medicines missing Purchase Cost
           </label>
         </div>
         <div style="overflow-x:auto;">
@@ -1701,7 +1767,7 @@
   <!-- THEME PICKER MODAL -->
   <div id="themeModal" class="modal-bg" onclick="if(event.target===this) closeThemeModal()">
     <div class="modal">
-      <div class="head"><h3 class="title">🎨 App Theme चुनें (24 Themes)</h3><button class="btn sm sec" onclick="closeThemeModal()">✕</button></div>
+      <div class="head"><h3 class="title">🎨 Choose App Theme (24 Themes)</h3><button class="btn sm sec" onclick="closeThemeModal()">✕</button></div>
       <label style="margin-top:4px;">☀️ Light Mode Themes (12)</label>
       <div class="theme-grid" id="lightThemesGrid"></div>
       <label style="margin-top:12px;">🌙 Dark Mode Themes (12)</label>
@@ -1724,8 +1790,8 @@
   <!-- CUSTOM PDF PRINT FILTER MODAL (Feature 51) -->
   <div id="pdfFilterModal" class="modal-bg" onclick="if(event.target===this) closePdfFilterModal()">
     <div class="modal">
-      <div class="head"><h3 class="title">🖨️ PDF Print Option चुनें</h3><button class="btn sm sec" onclick="closePdfFilterModal()">✕</button></div>
-      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px 0;">डॉक्टर को भेजने के लिए सिर्फ़ 1-पेज समरी या पूरी डिटेल चुनें:</p>
+      <div class="head"><h3 class="title">🖨️ Choose PDF Print Option</h3><button class="btn sm sec" onclick="closePdfFilterModal()">✕</button></div>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 10px 0;">Choose a 1-page summary or the full detailed report:</p>
       <div class="row" style="flex-direction:column;">
         <button class="btn" style="width:100%;" onclick="executePrintReport(true)">📄 Summary + Doctor + Account Only (1-Page)</button>
         <button class="btn sec" style="width:100%;" onclick="executePrintReport(false)">📑 Full Report (With Patient & Sales List)</button>
@@ -1737,7 +1803,7 @@
   <div id="adjModal" class="modal-bg" onclick="if(event.target===this) closeAdjustmentModal()">
     <div class="modal">
       <div class="head"><h3 class="title">➕ Leave / Manual Lump-Sum Adjustment</h3><button class="btn sm sec" onclick="closeAdjustmentModal()">✕</button></div>
-      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px 0;">छुट्टी या छूटे हुए दिनों का कुल कैश/ऑनलाइन इस महीने में जोड़ें:</p>
+      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px 0;">Add total Cash/Online for leave or missed days to this month:</p>
       <div class="grid-2">
         <div><label>Cash Adjustment (₹)</label><input type="number" id="adjCash" value="0" /></div>
         <div><label>Online/UPI Adjustment (₹)</label><input type="number" id="adjOnline" value="0" /></div>
@@ -1896,7 +1962,7 @@
     (function initPullToRefresh() {
       let startY = 0, pulling = false, dist = 0; const bar = document.getElementById('ptrBar');
       window.addEventListener('touchstart', e => { if (window.scrollY <= 0) { startY = e.touches[0].clientY; pulling = true; dist = 0; } }, { passive: true });
-      window.addEventListener('touchmove', e => { if (!pulling) return; dist = e.touches[0].clientY - startY; if (dist > 10 && window.scrollY <= 0) { bar.style.height = Math.min(54, Math.round(dist * 0.45)) + 'px'; bar.textContent = dist > 75 ? '↻ Chhod dein refresh ke liye' : '↓ Neeche khinchein refresh ke liye'; } else { bar.style.height = '0px'; } }, { passive: true });
+      window.addEventListener('touchmove', e => { if (!pulling) return; dist = e.touches[0].clientY - startY; if (dist > 10 && window.scrollY <= 0) { bar.style.height = Math.min(54, Math.round(dist * 0.45)) + 'px'; bar.textContent = dist > 75 ? '↻ Chhod dein refresh ke liye' : '↓ Pull down to refresh'; } else { bar.style.height = '0px'; } }, { passive: true });
       window.addEventListener('touchend', () => { if (!pulling) return; pulling = false; bar.style.height = '0px'; if (dist > 75) refreshAll(); dist = 0; });
     })();
 
@@ -2054,7 +2120,7 @@
     }
     function applyShiftDoctorDefault() { if (editingRowIndex) return; const hr = new Date().getHours(); const docSel = document.getElementById('pDoctor'); if (docSel) docSel.value = (hr >= 9 && hr < 16) ? 'Dr. Jasjyot Kaur' : 'Dr. Gaurav Mahajan'; }
     function toggleSplitBox(prefix) { const mode = document.getElementById(prefix + 'Mode').value; const box = document.getElementById(prefix + 'SplitBox'); if (box) box.classList.toggle('hidden', mode !== 'Split'); }
-    function refreshDiagnosisOptions(patientsList) { const set = new Set(); try { JSON.parse(localStorage.getItem('ent_past_diagnoses') || '[]').forEach(x => { if (x && x.trim()) set.add(x.trim()); }); } catch (e) {} (patientsList || []).forEach(p => { if (p && p.diagnosis && p.diagnosis.trim()) set.add(p.diagnosis.trim()); }); const arr = Array.from(set).sort((a, b) => a.localeCompare(b)); try { localStorage.setItem('ent_past_diagnoses', JSON.stringify(arr.slice(0, 120))); } catch (e) {} const dl = document.getElementById('diagDatalist'); const sel = document.getElementById('diagQuickSelect'); if (dl) dl.innerHTML = arr.map(d => `<option value="${esc(d)}"></option>`).join(''); if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">-- पुराने Diagnosis से चुनें --</option>' + arr.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join(''); if (cur) sel.value = cur; } }
+    function refreshDiagnosisOptions(patientsList) { const set = new Set(); try { JSON.parse(localStorage.getItem('ent_past_diagnoses') || '[]').forEach(x => { if (x && x.trim()) set.add(x.trim()); }); } catch (e) {} (patientsList || []).forEach(p => { if (p && p.diagnosis && p.diagnosis.trim()) set.add(p.diagnosis.trim()); }); const arr = Array.from(set).sort((a, b) => a.localeCompare(b)); try { localStorage.setItem('ent_past_diagnoses', JSON.stringify(arr.slice(0, 120))); } catch (e) {} const dl = document.getElementById('diagDatalist'); const sel = document.getElementById('diagQuickSelect'); if (dl) dl.innerHTML = arr.map(d => `<option value="${esc(d)}"></option>`).join(''); if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">-- Select from Past Diagnoses --</option>' + arr.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join(''); if (cur) sel.value = cur; } }
     function onDiagDropdownPick(val) { if (val) document.getElementById('pDiagnosis').value = val; }
     function toggleOtherProc() { const w = document.getElementById('pProcOtherWrap'); if (w) w.classList.toggle('hidden', document.getElementById('pProcSelect').value !== 'Other'); }
     function buildCountOpts(includeHalf, maxN, defaultVal, includeCustom) {
@@ -2910,7 +2976,7 @@
       editingOriginalDate = '';
       editingOriginalMedsRaw = '';
       editingMedsRestoreFailed = false;
-      document.getElementById('formTitle').textContent = 'नया पेशेंट रिकॉर्ड (OPD + Procedure + Medicine)';
+      document.getElementById('formTitle').textContent = 'New Patient Record (OPD + Procedure + Medicine)';
       document.getElementById('cancelEditBtn').classList.add('hidden');
       document.getElementById('savePatBtn').textContent = 'Save Patient Record';
       document.getElementById('repeatHint').textContent = '';
@@ -2963,6 +3029,9 @@
         } else if (dayLump.multiMatches.length > 0) {
           const m = dayLump.multiMatches[0];
           dNoteEl.innerHTML = `<span>ℹ️ Multi-day Lump-Sum Medicine Entry (${esc(m.from)} → ${esc(m.to)}: ${inr(m.total)}) सेव है — Monthly/Range में टैली होगा।</span><button type="button" class="btn xs sec no-print" onclick="switchTab('monthly')">देखें →</button>`;
+          dNoteEl.classList.remove('hidden');
+        } else if (effExp10 > 0 && effMedActual === 0) {
+          dNoteEl.innerHTML = `<span>⚠️ इस तारीख़ को दवाई का बिल (<b>${inr(effExp10)}</b>) बना है, पर Medicine पेमेंट <b>₹0</b> है (Missing Entry)।</span><button type="button" class="btn xs no-print" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;" onclick="openMedLumpSumModal(null, '${esc(dtIso)}', '${esc(dtIso)}', ${Math.round(effExp10)})">➕ Lump-Sum डालें</button>`;
           dNoteEl.classList.remove('hidden');
         } else { dNoteEl.classList.add('hidden'); }
       }
@@ -3161,7 +3230,7 @@
         document.getElementById('mMedsCmp').innerHTML = `vs ${prevYm}: ${pctBadge(curMed, prevMed)}`;
         document.getElementById('mPatCmp').innerHTML = `vs ${prevYm}: ${pctBadge(d.patientCount, prev.patientCount)}`;
         document.getElementById('mGrandCmp').innerHTML = `vs ${prevYm}: ${pctBadge(curGrand, prevGrand)}`;
-        document.getElementById('prevMonthCmpLabel').textContent = 'पिछले महीने से तुलना (vs Prev Month):';
+        document.getElementById('prevMonthCmpLabel').textContent = 'Month-over-Month (vs Prev Month):';
         document.getElementById('prevMonthCmpText').innerHTML = `${inr(prevGrand)} → ${inr(curGrand)} (${pctBadge(curGrand, prevGrand)})`;
       } else {
         ['mConsultCmp','mProcCmp','mMedsCmp','mPatCmp','mGrandCmp'].forEach(id => { document.getElementById(id).innerHTML = ''; });
@@ -3334,7 +3403,7 @@
       'Sinusitis / Cold': [{ name: 'Sinarest', frequency: '1-0-1', timing: 'After Food', doseNum: '1', doseUnit: 'Tab', durNum: '5', durUnit: 'Days' }, { name: 'Otrivin Nasal Drops', frequency: '1-1-1', timing: 'After Steam', doseNum: '2', doseUnit: 'Drops', durNum: '5', durUnit: 'Days' }]
     };
     function getAllRxTemplates() { let custom = {}; try { custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); } catch (e) {} return Object.assign({}, DEFAULT_RX_TEMPLATES, custom); }
-    function populateDiagTemplatesDropdown() { const sel = document.getElementById('diagTemplateSel'); if (!sel) return; const all = getAllRxTemplates(); sel.innerHTML = '<option value="">⚡ Favorite Rx Template लोड करें...</option>' + Object.keys(all).map(k => `<option value="${esc(k)}">${esc(k)} (${all[k].length} meds)</option>`).join(''); }
+    function populateDiagTemplatesDropdown() { const sel = document.getElementById('diagTemplateSel'); if (!sel) return; const all = getAllRxTemplates(); sel.innerHTML = '<option value="">⚡ Load Favorite Rx Template...</option>' + Object.keys(all).map(k => `<option value="${esc(k)}">${esc(k)} (${all[k].length} meds)</option>`).join(''); }
     function applyDiagTemplate(key) { if (!key) return; const all = getAllRxTemplates(); if (!all[key]) return; if (!document.getElementById('pDiagnosis').value.trim()) document.getElementById('pDiagnosis').value = key; document.getElementById('medRows').innerHTML = ''; all[key].forEach(m => addMedRow(m)); toast('✓ Template loaded: ' + key); }
     function saveCurrentAsDiagTemplate() { const diag = (document.getElementById('pDiagnosis').value || '').trim() || prompt('Template / Diagnosis ka naam likhein:'); if (!diag) return; const meds = []; document.querySelectorAll('#medRows .med-card').forEach(r => { const name = r.querySelector('.m-name').value.trim(); if (!name) return; const isOint = r.querySelector('.m-oint-box') && !r.querySelector('.m-oint-box').classList.contains('hidden'); const fSel = r.querySelector('.m-freq').value; meds.push({ name, baseFrequency: fSel, frequency: fSel === 'Custom' ? r.querySelector('.m-freq-custom').value.trim() : fSel, timing: r.querySelector('.m-time').value, doseNum: getCardDoseQty(r), doseUnit: r.querySelector('.m-dose-unit').value, durNum: r.querySelector('.m-dur-num').value, durUnit: r.querySelector('.m-dur-unit').value, isOintment: isOint, ointmentQty: (r.querySelector('.m-oint-qty') && r.querySelector('.m-oint-qty').value) || '1' }); }); if (!meds.length) return toast('Pehle kam se kam 1 medicine bharein'); const custom = JSON.parse(localStorage.getItem('ent_rx_templates') || '{}'); custom[diag] = meds; localStorage.setItem('ent_rx_templates', JSON.stringify(custom)); populateDiagTemplatesDropdown(); pushReportSettingsToCloud(); toast('✓ Rx Template saved: ' + diag); }
 
@@ -3661,7 +3730,7 @@
       let zeroWorkDays = 0;
       for (let d = 1; d <= daysInMo; d++) { const iso = `${ym}-${String(d).padStart(2, '0')}`; if (iso > todayIso) break; if (new Date(iso).getDay() !== 0 && !recordedSet.has(iso)) zeroWorkDays++; }
       const zEl = document.getElementById('monthlyZeroDayAlert');
-      if (zeroWorkDays > 0 && days.length > 0) { zEl.textContent = `ℹ️ Note: Is mahine mein ${zeroWorkDays} working day(s) ki local entry nahi mili.`; zEl.classList.remove('hidden'); } else { zEl.classList.add('hidden'); }
+      if (zeroWorkDays > 0 && days.length > 0) { zEl.innerHTML = `<div class="row" style="justify-content:space-between;gap:6px;"><span>ℹ️ इस महीने में <b>${zeroWorkDays} working day(s)</b> की एंट्री मिसिंग है।</span><button type="button" class="btn xs no-print" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;" onclick="openMedLumpSumModal()">➕ Lump-Sum डालें</button></div>`; zEl.classList.remove('hidden'); } else { zEl.classList.add('hidden'); }
     }
 
     function renderUpcomingDuesAndMrCmp() {
@@ -3880,7 +3949,7 @@
     // ==========================================
     // CLOUD AUTO-SYNC FOR REPORT APP SETTINGS (App_Settings TAB)
     // ==========================================
-    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'ent_med_lumpsum_v1', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact', 'clinic_rep_compact_size', 'clinic_rep_font_family'];
+    const REPORT_CLOUD_KEYS = ['ent_rx_templates', 'ent_past_diagnoses', 'ent_med_lumpsum_v1', 'clinic_theme', 'clinic_rep_font', 'clinic_rep_compact', 'clinic_rep_compact_size', 'clinic_rep_font_family', 'clinic_rep_lang'];
     let _repCloudTimer = null;
 
     function pushReportSettingsToCloud() {
@@ -4594,6 +4663,7 @@
       let syncedMrp = 0, syncedExp10 = 0, syncedActual = 0;
       let syncedCostedMrp = 0, syncedCostedSale10 = 0, syncedCostedCost = 0;
       let missingDays = [];
+      let missingPayDays = [];
 
       allDates.forEach(dt => {
         const c = cacheGet('dash_' + dt);
@@ -4668,6 +4738,7 @@
         syncedCostedSale10 += dCostedSale10;
         syncedCostedCost += dCostedCost;
 
+        if (dExpUse > 0 && dActual === 0) { missingPayDays.push({ date: dt, exp10: dExpUse }); }
         if (dActual > 0 || dMrp > 0 || dMeds.length > 0) {
           daySeries.push({
             key: dt,
@@ -4836,6 +4907,7 @@
         summaryInfo,
         allDates,
         missingDays,
+        missingPayDays,
         syncedDays,
         medList,
         costedCount,
@@ -4945,6 +5017,7 @@
 
     function renderMedProfitUI(st) {
       if (!st) return;
+      renderMpCollectionCard(st.bounds);
       const pref = st.isEstimated ? '~' : '';
       const heroValEl = document.getElementById('mpHeroProfit');
       heroValEl.textContent = st.hasCostData ? (pref + inr(st.dispNetProfit)) : 'Cost मिसिंग';
@@ -5009,6 +5082,20 @@
       const noteEl = document.getElementById('mpNoteAlert');
       if (st.profitScopeNote) { noteEl.textContent = st.profitScopeNote; noteEl.classList.remove('hidden'); }
       else { noteEl.classList.add('hidden'); }
+      const mpMissEl = document.getElementById('mpMissingPayAlert');
+      if (mpMissEl) {
+        const mpd = Array.isArray(st.missingPayDays) ? st.missingPayDays : [];
+        if (mpd.length > 0) {
+          const dList = mpd.map(x => x.date).sort();
+          const fD = dList[0], tD = dList[dList.length - 1];
+          const estSum = Math.round(mpd.reduce((s, x) => s + (Number(x.exp10) || 0), 0));
+          const preview = dList.slice(0, 4).map(x => x.slice(5)).join(', ') + (dList.length > 4 ? ` +${dList.length - 4}` : '');
+          mpMissEl.innerHTML = `<span>⚠️ <b>${mpd.length} दिन</b> दवाई बिकी (${inr(estSum)}), पर पेमेंट एंट्री ₹0 है (${esc(preview)})</span><button type="button" class="btn xs no-print" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#050811;" onclick="openMedLumpSumModal(null, '${esc(fD)}', '${esc(tD)}', ${estSum})">➕ Lump-Sum डालें</button>`;
+          mpMissEl.classList.remove('hidden');
+        } else {
+          mpMissEl.classList.add('hidden');
+        }
+      }
 
       // 2. Stacked Bar + Waterfall
       const mrpBase = Math.max(st.dispMrp, 1);
@@ -5309,7 +5396,7 @@
       const c = parseFloat(document.getElementById('mlCash').value)||0, u = parseFloat(document.getElementById('mlUpi').value)||0;
       document.getElementById('mlTotal').value = (c+u).toFixed(2).replace(/\.00$/,'');
     }
-    function openMedLumpSumModal(editId) {
+    function openMedLumpSumModal(editId, preFrom, preTo, preAmount) {
       const todayISO = fmtISO(new Date());
       if (editId) {
         const r = getAllMedLumpSums().find(x => x.id === editId); if (!r) return;
@@ -5325,9 +5412,9 @@
         document.getElementById('medLumpModalTitle').textContent = '➕ Lump-Sum Medicine Entry';
         const defD = (currentActiveTab === 'daily' && document.getElementById('reportDate').value) ? document.getElementById('reportDate').value : todayISO;
         document.getElementById('mlEditId').value = '';
-        document.getElementById('mlFrom').value = defD; document.getElementById('mlTo').value = defD;
-        document.getElementById('mlCash').value = 0; document.getElementById('mlUpi').value = 0;
-        document.getElementById('mlTotal').value = ''; document.getElementById('mlPaidTo').value = 'Cash';
+        document.getElementById('mlFrom').value = preFrom || defD; document.getElementById('mlTo').value = preTo || preFrom || defD;
+        document.getElementById('mlCash').value = preAmount ? preAmount : 0; document.getElementById('mlUpi').value = 0;
+        document.getElementById('mlTotal').value = preAmount ? preAmount : ''; document.getElementById('mlPaidTo').value = 'Cash';
         document.getElementById('mlBillsInSheet').checked = true; document.getElementById('mlIncludeInGrand').checked = true;
         document.getElementById('mlReason').value = '';
       }
@@ -5352,6 +5439,7 @@
       saveAllMedLumpSums(list); closeMedLumpSumModal();
       if (dailyCache) renderDashboardData(dailyCache);
       if (monthlyCache) renderMonthlyAnalytics(monthlyCache);
+      if (currentActiveTab === 'medprofit' || mpInitialized) loadMedProfit(false);
       toast('✅ Lump-Sum Medicine Entry सेव हो गई & Extra Discount टैली हो गया!');
     }
     function deleteMedLumpSumEntry(id) {
@@ -5359,6 +5447,7 @@
       saveAllMedLumpSums(getAllMedLumpSums().filter(x => x.id !== id));
       if (dailyCache) renderDashboardData(dailyCache);
       if (monthlyCache) renderMonthlyAnalytics(monthlyCache);
+      if (currentActiveTab === 'medprofit' || mpInitialized) loadMedProfit(false);
       toast('🗑️ Lump-Sum Entry डिलीट हो गई');
     }
     function renderMedLumpListCard(f, t) {
@@ -5371,7 +5460,230 @@
       body.innerHTML = list.map(e => `<div class="med-lump-item"><div class="row" style="justify-content:space-between;gap:6px;"><strong>📅 ${esc(e.from===e.to?e.from:(e.from+' → '+e.to))}</strong><div class="row" style="gap:4px;"><strong style="color:var(--emerald);">+${inr(e.total)}</strong><button type="button" class="btn xs sec no-print" onclick="openMedLumpSumModal('${esc(e.id)}')">✏️</button><button type="button" class="btn xs sec no-print" style="color:var(--rose);" onclick="deleteMedLumpSumEntry('${esc(e.id)}')">🗑️</button></div></div><div style="margin-top:3px;"><b>कारण:</b> ${esc(e.reason)}</div><div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Account: <b>${esc(e.paidTo||'Cash')}</b> • ${e.billsInSheet!==false?'✅ बिल Sheet में (Extra Disc टैली)':'📦 बिना बिल के'}</div></div>`).join('');
     }
 
+
+    // ==============================================================
+    // APP LANGUAGE SWITCHER (DEFAULT: ENGLISH | HINDI | MIX)
+    // ==============================================================
+    const I18N_DICT = {
+      en: {
+        lang_label: '🌐 App Language (Default: English)',
+        pick_date: 'Select Date (Daily Report)',
+        today: 'Today',
+        yesterday: 'Yesterday',
+        view: 'View',
+        mp_title: '💊 Medicine Sales & Profit',
+        mp_week: '📅 Week',
+        mp_month: '📆 Month',
+        mp_range: '🗓️ Date Range',
+        mp_year: '📊 Full Year',
+        mp_pick_month: 'Select Month',
+        mp_col_title: '💳 Medicine Collection (Your Entries)',
+        mp_col_total: 'Total Medicine Collected',
+        mp_col_cash: '💵 Cash Received',
+        mp_col_upi: '📱 Paytm / UPI Received',
+        mp_col_acc_lbl: '🏦 Account-Wise Medicine Collection (Who Received How Much):',
+        mp_hero_lbl: '💰 Net Actual Profit (Actual Sale − Purchase Cost)',
+        mp_wf_title: '📊 Step-by-Step Breakdown (MRP to Net Profit)'
+      },
+      hi: {
+        lang_label: '🌐 ऐप की भाषा (Language)',
+        pick_date: 'तारीख चुनें (Daily Report)',
+        today: 'आज',
+        yesterday: 'कल',
+        view: 'देखें',
+        mp_title: '💊 दवाई बिक्री और मुनाफ़ा',
+        mp_week: '📅 हफ़्ता',
+        mp_month: '📆 महीना',
+        mp_range: '🗓️ डेट रेंज',
+        mp_year: '📊 पूरा साल',
+        mp_pick_month: 'महीना चुनें',
+        mp_col_title: '💳 दवाई कलेक्शन (आपकी एंट्री के हिसाब से)',
+        mp_col_total: 'कुल दवाई कलेक्शन',
+        mp_col_cash: '💵 कैश (Cash)',
+        mp_col_upi: '📱 पेटीएम / UPI',
+        mp_col_acc_lbl: '🏦 अकाउंट-वाइज़ दवाई कलेक्शन (किसके खाते में कितना आया):',
+        mp_hero_lbl: '💰 असली शुद्ध मुनाफ़ा (Actual Sale − ख़रीद लागत)',
+        mp_wf_title: '📊 पूरा हिसाब (MRP से Net Profit तक)'
+      },
+      mix: {
+        lang_label: '🌐 App Language (English / Hindi / Mix)',
+        pick_date: 'Date Chunein (Daily Report)',
+        today: 'Aaj',
+        yesterday: 'Kal',
+        view: 'Dekhein',
+        mp_title: '💊 Medicine Sale & Profit',
+        mp_week: '📅 Hafta (Week)',
+        mp_month: '📆 Mahina (Month)',
+        mp_range: '🗓️ Date Range',
+        mp_year: '📊 Poora Saal',
+        mp_pick_month: 'Mahina Chunein',
+        mp_col_title: '💳 Medicine Collection (Aapki Entries)',
+        mp_col_total: 'Total Medicine Aaya',
+        mp_col_cash: '💵 Cash Aaya',
+        mp_col_upi: '📱 Paytm / UPI Aaya',
+        mp_col_acc_lbl: '🏦 Account-Wise Medicine Collection (Kiske Account Mein Kitna Aaya):',
+        mp_hero_lbl: '💰 Net Actual Profit (Actual Sale − Purchase Cost)',
+        mp_wf_title: '📊 Poora Hisaab (MRP se Net Profit tak)'
+      }
+    };
+
+    function applyAppLanguage(lang, skipCloud) {
+      const l = (lang && I18N_DICT[lang]) ? lang : 'en';
+      try { localStorage.setItem('clinic_rep_lang', l); } catch (e) {}
+      document.documentElement.setAttribute('lang', l === 'hi' ? 'hi' : 'en');
+      const sel = document.getElementById('langSelect');
+      if (sel && sel.value !== l) sel.value = l;
+      const dict = I18N_DICT[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      if (!skipCloud) {
+        pushReportSettingsToCloud();
+        toast('Language: ' + (l === 'en' ? 'English' : (l === 'hi' ? 'हिंदी' : 'Mix (Hinglish)')));
+      }
+    }
+
+    // ==============================================================
+    // MEDICINE COLLECTION BREAKDOWN (CASH / PAYTM / ACCOUNT-WISE)
+    // ==============================================================
+    function computeMedCollectionFromEntries(fromISO, toISO) {
+      const res = { opdTotal: 0, lumpTotal: 0, total: 0, cash: 0, upi: 0, accounts: {}, entryCount: 0 };
+      const seenKeys = new Set();
+      const addAcc = (accName, amt, modeKind) => {
+        const k = String(accName || '').trim() || (modeKind === 'cash' ? 'Cash' : 'Online/UPI');
+        const v = Number(amt) || 0;
+        if (v <= 0) return;
+        if (!res.accounts[k]) res.accounts[k] = { total: 0, cash: 0, upi: 0 };
+        res.accounts[k].total += v;
+        if (modeKind === 'cash') res.accounts[k].cash += v;
+        else res.accounts[k].upi += v;
+      };
+
+      const processPatient = (p) => {
+        if (!p) return;
+        const dt = normalizeDateISO(p.date);
+        if (!dt || dt < fromISO || dt > toISO) return;
+        const amt = Number(p.medAmount) || 0;
+        if (amt <= 0) return;
+        const dedupKey = `${dt}|${String(p.patientName||'').trim().toLowerCase()}|${String(p.mobile||'').replace(/\D/g,'')}|${amt}|${p.rowIndex||''}`;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+        res.entryCount++;
+        res.opdTotal += amt;
+
+        const m = String(p.medMode || '').trim().toLowerCase();
+        const pt = String(p.medPaidTo || '').trim();
+        const isSplit = (m === 'split');
+        const isOnline = m.includes('upi') || m.includes('online') || m.includes('paytm') || m.includes('card') || m.includes('qr') || (!m && pt && pt.toLowerCase() !== 'cash');
+
+        if (isSplit) {
+          const cVal = Number(p.medCash) || 0;
+          const uVal = (Number(p.medOnline) > 0) ? Number(p.medOnline) : Math.max(0, amt - cVal);
+          res.cash += cVal;
+          res.upi += uVal;
+          if (cVal > 0) addAcc('Cash', cVal, 'cash');
+          if (uVal > 0) addAcc((pt && pt.toLowerCase() !== 'cash') ? pt : 'Paytm / UPI', uVal, 'upi');
+        } else if (isOnline) {
+          res.upi += amt;
+          addAcc((pt && pt.toLowerCase() !== 'cash') ? pt : 'Paytm / UPI', amt, 'upi');
+        } else {
+          res.cash += amt;
+          addAcc('Cash', amt, 'cash');
+        }
+      };
+
+      // 1. Collect from cached daily dashboards in range
+      const dates = enumerateDatesISO(fromISO, toISO, false);
+      dates.forEach(dt => {
+        const c = cacheGet('dash_' + dt);
+        const pts = (c && c.data && Array.isArray(c.data.patients)) ? c.data.patients : [];
+        pts.forEach(p => { if (!p.date) p.date = dt; processPatient(p); });
+      });
+
+      // 2. Also merge from history_all cache for any unsynced dates
+      const hAll = (historyCacheAll && historyCacheAll.length) ? historyCacheAll : ((cacheGet('history_all') || {}).data || []);
+      hAll.forEach(processPatient);
+
+      // 3. Add Lump-Sum Medicine Entries in range
+      const lumps = getMatchingMedLumpSums(fromISO, toISO);
+      lumps.forEach(e => {
+        const c = Number(e.cash) || 0, u = Number(e.upi) || 0, tr = Number(e.total) || (c + u);
+        if (tr <= 0) return;
+        const ec = (c === 0 && u === 0) ? (String(e.paidTo || '').toLowerCase() === 'cash' ? tr : 0) : c;
+        const eu = (c === 0 && u === 0) ? (String(e.paidTo || '').toLowerCase() === 'cash' ? 0 : tr) : u;
+        res.lumpTotal += tr;
+        res.cash += ec;
+        res.upi += eu;
+        if (ec > 0) addAcc('Cash', ec, 'cash');
+        if (eu > 0) addAcc((e.paidTo && e.paidTo.toLowerCase() !== 'cash' && !e.paidTo.toLowerCase().includes('mixed')) ? e.paidTo : 'Paytm / UPI', eu, 'upi');
+      });
+
+      res.total = res.opdTotal + res.lumpTotal;
+      return res;
+    }
+
+    function renderMpCollectionCard(bounds) {
+      const col = computeMedCollectionFromEntries(bounds.from, bounds.to);
+      const totEl = document.getElementById('mpColTotal');
+      if (!totEl) return;
+      totEl.textContent = inr(col.total);
+      document.getElementById('mpColTotalSub').textContent = `OPD (${col.entryCount}): ${inr(col.opdTotal)} • Lump-Sum: ${inr(col.lumpTotal)}`;
+      document.getElementById('mpColCash').textContent = inr(col.cash);
+      document.getElementById('mpColUpi').textContent = inr(col.upi);
+      const cp = col.total > 0 ? Math.round((col.cash / col.total) * 100) : 0;
+      const up = col.total > 0 ? (100 - cp) : 0;
+      document.getElementById('mpColCashPct').textContent = `${cp}% of total`;
+      document.getElementById('mpColUpiPct').textContent = `${up}% of total`;
+      document.getElementById('mpColSplitCash').textContent = `Cash: ${inr(col.cash)} (${cp}%)`;
+      document.getElementById('mpColSplitUpi').textContent = `Paytm/UPI: ${inr(col.upi)} (${up}%)`;
+      document.getElementById('mpColBarCash').style.width = (col.total > 0 ? cp : 50) + '%';
+      document.getElementById('mpColBarUpi').style.width = (col.total > 0 ? up : 50) + '%';
+
+      const accBox = document.getElementById('mpColAccGrid');
+      const preferred = ['Cash', 'HUF', 'Dr. Jasjyot Kaur', 'Dr. Gaurav Mahajan', 'Ajay'];
+      const keys = Object.keys(col.accounts);
+      const ordered = [...preferred.filter(k => keys.includes(k)), ...keys.filter(k => !preferred.includes(k))];
+      if (ordered.length) {
+        accBox.innerHTML = ordered.map(k => {
+          const a = col.accounts[k];
+          const cls = accClassName(k);
+          const icon = cls === 'huf' ? '🏦' : (cls === 'ajay' ? '📱' : (cls === 'jas' ? '☀️' : (cls === 'gau' ? '🌙' : (cls === 'cash' ? '💵' : '💳'))));
+          const sub = [];
+          if (a.cash > 0) sub.push(`Cash: <b>${inr(a.cash)}</b>`);
+          if (a.upi > 0) sub.push(`UPI: <b>${inr(a.upi)}</b>`);
+          return `<div class="acc-vis-card ${cls}">
+            <div class="acc-vis-head"><span>${icon} ${esc(k)}</span></div>
+            <div class="acc-vis-amt">${inr(a.total)}</div>
+            <div class="acc-vis-lines">${sub.join(' • ')}</div>
+          </div>`;
+        }).join('');
+      } else {
+        accBox.innerHTML = '<span style="font-size:0.82rem;color:var(--muted);">No medicine entries found in this period yet. Tap "🔄 Exact Sync" to load all days.</span>';
+      }
+
+      // Also render Lump-Sum list card inside Medicine Profit tab
+      const lumps = getMatchingMedLumpSums(bounds.from, bounds.to);
+      const lCard = document.getElementById('mpLumpListCard');
+      const lBody = document.getElementById('mpLumpListBody');
+      const lPill = document.getElementById('mpLumpCountPill');
+      const lBadge = document.getElementById('mpLumpInlineBadge');
+      if (lBadge) {
+        if (col.lumpTotal > 0) { lBadge.textContent = `📝 Lump-Sum: +${inr(col.lumpTotal)} (${lumps.length})`; lBadge.classList.remove('hidden'); }
+        else { lBadge.classList.add('hidden'); }
+      }
+      if (lCard && lBody && lPill) {
+        if (!lumps.length) { lCard.classList.add('hidden'); lBody.innerHTML = ''; }
+        else {
+          lCard.classList.remove('hidden');
+          lPill.textContent = `${lumps.length} entries • ${inr(col.lumpTotal)}`;
+          lBody.innerHTML = lumps.map(e => `<div class="med-lump-item"><div class="row" style="justify-content:space-between;gap:6px;"><strong>📅 ${esc(e.from===e.to?e.from:(e.from+' → '+e.to))}</strong><div class="row" style="gap:4px;"><strong style="color:var(--emerald);">+${inr(e.total)}</strong><button type="button" class="btn xs sec no-print" onclick="openMedLumpSumModal('${esc(e.id)}')">✏️</button><button type="button" class="btn xs sec no-print" style="color:var(--rose);" onclick="deleteMedLumpSumEntry('${esc(e.id)}')">🗑️</button></div></div><div style="margin-top:3px;"><b>Reason:</b> ${esc(e.reason)}</div><div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Account: <b>${esc(e.paidTo||'Cash')}</b> • ${e.billsInSheet!==false?'✅ Bills in Sheet (Extra Disc Tallied)':'📦 No Bill in Sheet'}</div></div>`).join('');
+        }
+      }
+    }
+
     populateFontFamilyDropdown();
+    applyAppLanguage(localStorage.getItem('clinic_rep_lang') || 'en', true);
     populateDiagTemplatesDropdown();
     checkSundayWeeklySummary();
     applyTheme(localStorage.getItem('clinic_theme') || 'dark-blue');
