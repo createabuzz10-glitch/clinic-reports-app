@@ -2987,9 +2987,9 @@
       renderSoldMeds(); renderTopMeds(soldMedsCache, 'topSoldList');
       let dayPts = Array.isArray(d.patients) ? d.patients : [];
       if (!dayPts.length) {
-        const dtIso = document.getElementById('reportDate').value;
+        const dtIso2 = document.getElementById('reportDate').value;
         const hAll = (historyCacheAll && historyCacheAll.length) ? historyCacheAll : ((cacheGet('history_all') || {}).data || []);
-        dayPts = hAll.filter(r => normalizeDateISO(r.date) === dtIso);
+        dayPts = hAll.filter(r => normalizeDateISO(r.date) === dtIso2);
         if (dayPts.length) d.patients = dayPts;
       }
       datePatientsCache = dayPts;
