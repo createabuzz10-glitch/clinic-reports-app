@@ -4665,6 +4665,22 @@
       let missingDays = [];
       let missingPayDays = [];
 
+      const matchingLumps = getMatchingMedLumpSums(bounds.from, bounds.to);
+      const singleDayLumpByDate = {};
+      let lumpInSheetTotal = 0, lumpNoBillTotal = 0;
+      matchingLumps.forEach(e => {
+        const tot = Number(e.total) || ((Number(e.cash) || 0) + (Number(e.upi) || 0));
+        if (tot <= 0) return;
+        if (e.billsInSheet !== false) {
+          lumpInSheetTotal += tot;
+          if (e.from === e.to) singleDayLumpByDate[e.from] = (singleDayLumpByDate[e.from] || 0) + tot;
+        } else {
+          lumpNoBillTotal += tot;
+        }
+      });
+      const lumpActualTotal = lumpInSheetTotal + lumpNoBillTotal;
+      const isDateCoveredByLump = (dt) => matchingLumps.some(e => e && e.from && e.to && dt >= e.from && dt <= e.to && ((Number(e.total) || ((Number(e.cash) || 0) + (Number(e.upi) || 0))) > 0));
+
       allDates.forEach(dt => {
         const c = cacheGet('dash_' + dt);
         if (!c || !c.data) {
@@ -4674,7 +4690,8 @@
         syncedDays++;
         const d = c.data;
         const dMeds = Array.isArray(d.soldMedicines) ? d.soldMedicines : [];
-        const dActual = Number(d.medicineTotal) || 0;
+        const dActualRaw = Number(d.medicineTotal) || 0;
+        const dActual = dActualRaw + (singleDayLumpByDate[dt] || 0);
         let dMrp = 0, dExp10 = 0, dCostedMrp = 0, dCostedSale10 = 0, dCostedCost = 0;
 
         dMeds.forEach(m => {
@@ -4733,12 +4750,12 @@
 
         syncedMrp += dMrp;
         syncedExp10 += dExpUse;
-        syncedActual += dActual;
+        syncedActual += dActualRaw;
         syncedCostedMrp += dCostedMrp;
         syncedCostedSale10 += dCostedSale10;
         syncedCostedCost += dCostedCost;
 
-        if (dExpUse > 0 && dActual === 0) { missingPayDays.push({ date: dt, exp10: dExpUse }); }
+        if (dExpUse > 0 && dActual === 0 && !isDateCoveredByLump(dt)) { missingPayDays.push({ date: dt, exp10: dExpUse }); }
         if (dActual > 0 || dMrp > 0 || dMeds.length > 0) {
           daySeries.push({
             key: dt,
@@ -4755,7 +4772,7 @@
       });
 
       // Finalize per-medicine Profit after proportional Extra Discount share!
-      const globalExtraDisc = syncedExp10 - syncedActual;
+      const globalExtraDisc = syncedExp10 - (syncedActual + lumpInSheetTotal);
       const medList = Object.keys(medAgg).map(k => {
         const r = medAgg[k];
         const profit10 = r.hasCost ? (r.netSale10 - r.cost) : null;
@@ -4801,7 +4818,7 @@
         // All days in period synced!
         dispMrp = syncedMrp;
         dispExp10 = syncedExp10;
-        dispActual = syncedActual || (summaryInfo.summaryActual || 0);
+        dispActual = (syncedActual || (summaryInfo.summaryActual || 0)) + lumpInSheetTotal;
         if (costedCount === totalMedCount && totalMedCount > 0) {
           dispCost = syncedCostedCost;
           dispProfit10 = syncedCostedSale10 - syncedCostedCost;
@@ -4822,7 +4839,7 @@
       } else {
         // Use Summary API totals for exact Sale + Extra Disc, and weighted costRatio for labeled "~अनुमानित" Profit
         isEstimated = true;
-        dispActual = summaryInfo.summaryActual || syncedActual;
+        dispActual = (summaryInfo.summaryActual || syncedActual) + lumpInSheetTotal;
         dispExp10 = summaryInfo.summaryExp10 || (syncedExp10 > 0 ? syncedExp10 : dispActual);
         dispMrp = dispExp10 > 0 ? (dispExp10 / 0.9) : syncedMrp;
         if (exactSyncedCostRatio !== null && dispMrp > 0) {
@@ -4836,6 +4853,19 @@
           }
         } else {
           profitScopeNote = `⚠️ Stock डेटा में Purchase Price उपलब्ध नहीं मिली, इसलिए अभी केवल Sale & Discount दिख रहा है।`;
+        }
+      }
+
+      if (lumpNoBillTotal > 0) {
+        const nbMrp = lumpNoBillTotal / 0.9;
+        dispMrp += nbMrp;
+        dispExp10 += lumpNoBillTotal;
+        dispActual += lumpNoBillTotal;
+        if (exactSyncedCostRatio !== null) {
+          const nbCost = nbMrp * exactSyncedCostRatio;
+          dispCost += nbCost;
+          dispProfit10 += (lumpNoBillTotal - nbCost);
+          dispNetProfit += (lumpNoBillTotal - nbCost);
         }
       }
 
@@ -4928,7 +4958,9 @@
         profitScopeNote,
         chartSeries,
         chartModeLabel,
-        hasCostData: (dispCost > 0 || costedCount > 0 || exactSyncedCostRatio !== null)
+        hasCostData: (dispCost > 0 || costedCount > 0 || exactSyncedCostRatio !== null),
+        matchingLumps,
+        lumpActual: lumpActualTotal
       };
     }
 
@@ -5121,7 +5153,8 @@
         `<div class="mp-wf-row wf-d10"><span>(-) बेस 10% स्टैंडर्ड छूट</span><strong>-${inr(Math.max(0, st.baseDisc10))}</strong></div>`,
         `<div class="mp-wf-row wf-exp"><span>(=) 10% छूट के बाद बनती बिक्री</span><strong>${inr(st.dispExp10)}</strong></div>`,
         `<div class="mp-wf-row wf-extra${exGainCls}"><span>(${st.extraDisc < 0 ? '+' : '-'}) Extra Discount / Round-off</span><strong>${exSign}${inr(Math.abs(st.extraDisc))}</strong></div>`,
-        `<div class="mp-wf-row wf-actual"><span>(=) असली कलेक्शन (Actual Med Sale)</span><strong>${inr(st.dispActual)}</strong></div>`,
+        (st.lumpActual > 0 ? `<div class="mp-wf-row" style="border-left:4px solid var(--amber);color:var(--amber);"><span>(Included) Lump-Sum Medicine (${st.matchingLumps.length} entry)</span><strong>+${inr(st.lumpActual)}</strong></div>` : ''),
+        `<div class="mp-wf-row wf-actual"><span>(=) Actual Med Sale (Total Collected)</span><strong>${inr(st.dispActual)}</strong></div>`,
         `<div class="mp-wf-row wf-cost"><span>(-) ख़रीद लागत (Purchase Cost)</span><strong>${st.hasCostData ? ('-' + pref + inr(st.dispCost)) : '—'}</strong></div>`,
         `<div class="mp-wf-row wf-profit${st.dispNetProfit < 0 ? ' loss' : ''}"><span>(=) असली शुद्ध मुनाफ़ा (Net Actual Profit)</span><strong>${st.hasCostData ? (pref + inr(st.dispNetProfit) + ' (' + netMargin.toFixed(1) + '%)') : '—'}</strong></div>`
       ].join('');
